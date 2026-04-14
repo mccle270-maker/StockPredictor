@@ -1,0 +1,82 @@
+{
+  "tickers_evaluated": 1,
+  "tickers_degrading": [],
+  "results": [
+    {
+      "ticker": "AAPL",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.32643943540542614,
+        "direction_accuracy": 0.47317073170731705
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 47.32% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "regime_vix_high": 0.051549170166254044,
+        "gbm_p05_ret_5d": 0.03593165799975395,
+        "gbm_exp_ret_5d": 0.032538238912820816,
+        "rel_momentum_5d": 0.031785525381565094,
+        "regime_bear": 0.029934419319033623,
+        "regime_vix_medium": 0.029325388371944427,
+        "gbm_exp_ret_1d": 0.029004432260990143,
+        "cumret_5d": 0.026497650891542435,
+        "cpi": 0.026065798476338387,
+        "macdhist": 0.025707880035042763,
+        "gbm_p95_ret_5d": 0.025464564561843872,
+        "gbm_p05_ret_1d": 0.024960631504654884,
+        "atr_pct_14": 0.024151669815182686,
+        "vol_20d": 0.0239056795835495,
+        "beta_60_spx": 0.023607265204191208
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T17:58:18.267716",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T17:58:18.643067",
+          "stage": "layer2_features",
+          "completeness_score": 0.8566,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 496,
+            "feature_columns": 93,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 40,
+            "fundamental_feature_columns": 35,
+            "headline_feature_columns": 5
+          }
+        }
+      }
+    }
+  ]
+}

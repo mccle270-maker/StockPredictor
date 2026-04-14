@@ -1,0 +1,2312 @@
+{
+  "1w": {
+    "cutoff_date": "2026-04-07",
+    "horizon_days": 5,
+    "modes": {
+      "Conservative": {
+        "portfolio_return": -0.006826400015372734,
+        "rows": [
+          {
+            "ticker": "COST",
+            "action": "Buy",
+            "target_weight": 0.17091598926690016,
+            "confidence_score": 0.9605788757228944,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "",
+            "actual_return": -0.03790921921418078,
+            "weighted_return": -0.006479291704327487,
+            "scenario_returns": {
+              "buy_shares": -0.03790921921418078,
+              "short_shares": 0.03790921921418078,
+              "buy_call": -1.0,
+              "buy_put": 3.6277750654018295,
+              "covered_call": -0.03549899210694623,
+              "covered_put": 0.0398086739843136,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.028622256253149903,
+              "long_straddle": 1.1688889048310454
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.6277750654018295
+            ]
+          },
+          {
+            "ticker": "XOM",
+            "action": "Buy",
+            "target_weight": 0.16345741244971218,
+            "confidence_score": 0.9186603205059264,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "",
+            "actual_return": -0.09383198096516376,
+            "weighted_return": -0.015337532813596316,
+            "scenario_returns": {
+              "buy_shares": -0.09383198096516376,
+              "short_shares": 0.09383198096516376,
+              "buy_call": -1.0,
+              "buy_put": 3.965434678770337,
+              "covered_call": -0.08221217517397504,
+              "covered_put": 0.047262127601549055,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.07383965822939645,
+              "long_straddle": 1.4127934281998407
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.965434678770337
+            ]
+          },
+          {
+            "ticker": "NVDA",
+            "action": "Buy",
+            "target_weight": 0.14377125856983017,
+            "confidence_score": 0.80802056326405,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "",
+            "actual_return": 0.06294216732172941,
+            "weighted_return": 0.009049274612957875,
+            "scenario_returns": {
+              "buy_shares": 0.06294216732172941,
+              "short_shares": -0.06294216732172941,
+              "buy_call": 1.7568991079089749,
+              "buy_put": -1.0,
+              "covered_call": 0.03430884180843216,
+              "covered_put": -0.04984032344207856,
+              "call_spread": 1.5954958486488144,
+              "short_stock_plus_call_hedge": -0.022830783738571107,
+              "long_straddle": 0.4123272367782877
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              1.7568991079089749
+            ]
+          },
+          {
+            "ticker": "MSFT",
+            "action": "Hold",
+            "target_weight": 0.1408842322322705,
+            "confidence_score": 0.7917949513396746,
+            "equity_strategy": "Reduce longs / avoid entry",
+            "options_strategy": "Buy standalone put",
+            "hedge_strategy": "Protect downside without naked short exposure",
+            "pair_trade": "",
+            "actual_return": 0.03244782293373438,
+            "weighted_return": 0.0,
+            "scenario_returns": {
+              "buy_shares": 0.03244782293373438,
+              "short_shares": -0.03244782293373438,
+              "buy_call": 1.1839150623901409,
+              "buy_put": -1.0,
+              "covered_call": 0.026925297962835965,
+              "covered_put": -0.02639974538644374,
+              "call_spread": 1.940645593022395,
+              "short_stock_plus_call_hedge": -0.01485763960903429,
+              "long_straddle": 0.13374686649595138
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.940645593022395
+            ]
+          },
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.13816996852831756,
+            "confidence_score": 0.7765402967673215,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "",
+            "actual_return": 0.017134154080467034,
+            "weighted_return": 0.002367425530057474,
+            "scenario_returns": {
+              "buy_shares": 0.017134154080467034,
+              "short_shares": -0.017134154080467034,
+              "buy_call": 0.22549136395639097,
+              "buy_put": -1.0,
+              "covered_call": 0.023293471367264354,
+              "covered_put": -0.011805356235538987,
+              "call_spread": 0.648390057790831,
+              "short_stock_plus_call_hedge": -0.013981456405495129,
+              "long_straddle": -0.3622750218063923
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.648390057790831
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.12819604439045473,
+            "confidence_score": 0.7204850331492842,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "",
+            "actual_return": -0.013365233891593054,
+            "weighted_return": -0.0017133701172554732,
+            "scenario_returns": {
+              "buy_shares": -0.013365233891593054,
+              "short_shares": 0.013365233891593054,
+              "buy_call": -1.0,
+              "buy_put": -0.518092218257635,
+              "covered_call": 0.006741208842526134,
+              "covered_put": 0.032076096283505114,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.01546406345702045,
+              "long_straddle": -0.7637119330850217
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.032076096283505114
+            ]
+          },
+          {
+            "ticker": "JPM",
+            "action": "Buy",
+            "target_weight": 0.11460509456251461,
+            "confidence_score": 0.6441014287730886,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "",
+            "actual_return": 0.04613315400134499,
+            "weighted_return": 0.005287094476791192,
+            "scenario_returns": {
+              "buy_shares": 0.04613315400134499,
+              "short_shares": -0.04613315400134499,
+              "buy_call": 2.2534388311251665,
+              "buy_put": -1.0,
+              "covered_call": 0.026331481722477408,
+              "covered_put": -0.04064303481015927,
+              "call_spread": 1.7585051361147452,
+              "short_stock_plus_call_hedge": -0.014179812929013984,
+              "long_straddle": 0.6920696136686513
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              2.2534388311251665
+            ]
+          }
+        ]
+      },
+      "Risky": {
+        "portfolio_return": 0.012334764346608205,
+        "rows": [
+          {
+            "ticker": "COST",
+            "action": "Buy",
+            "target_weight": 0.0882492673790846,
+            "confidence_score": 0.9605788757228944,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund COST partly with short MSFT",
+            "actual_return": -0.03790921921418078,
+            "weighted_return": -0.003345460822564571,
+            "scenario_returns": {
+              "buy_shares": -0.03790921921418078,
+              "short_shares": 0.03790921921418078,
+              "buy_call": -1.0,
+              "buy_put": 3.6277750654018295,
+              "covered_call": -0.03549899210694623,
+              "covered_put": 0.0398086739843136,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.028622256253149903,
+              "long_straddle": 1.1688889048310454
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.6277750654018295
+            ]
+          },
+          {
+            "ticker": "XOM",
+            "action": "Buy",
+            "target_weight": 0.08439817104438414,
+            "confidence_score": 0.9186603205059264,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund XOM partly with short MSFT",
+            "actual_return": -0.09383198096516376,
+            "weighted_return": -0.007919247578931289,
+            "scenario_returns": {
+              "buy_shares": -0.09383198096516376,
+              "short_shares": 0.09383198096516376,
+              "buy_call": -1.0,
+              "buy_put": 3.965434678770337,
+              "covered_call": -0.08221217517397504,
+              "covered_put": 0.047262127601549055,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.07383965822939645,
+              "long_straddle": 1.4127934281998407
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.965434678770337
+            ]
+          },
+          {
+            "ticker": "NVDA",
+            "action": "Buy",
+            "target_weight": 0.07423359448918201,
+            "confidence_score": 0.80802056326405,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund NVDA partly with short MSFT",
+            "actual_return": 0.06294216732172941,
+            "weighted_return": 0.004672423325231505,
+            "scenario_returns": {
+              "buy_shares": 0.06294216732172941,
+              "short_shares": -0.06294216732172941,
+              "buy_call": 1.7568991079089749,
+              "buy_put": -1.0,
+              "covered_call": 0.03430884180843216,
+              "covered_put": -0.04984032344207856,
+              "call_spread": 1.5954958486488144,
+              "short_stock_plus_call_hedge": -0.022830783738571107,
+              "long_straddle": 0.4123272367782877
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              1.7568991079089749
+            ]
+          },
+          {
+            "ticker": "MSFT",
+            "action": "Short",
+            "target_weight": 0.07274293255470435,
+            "confidence_score": 0.7917949513396746,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short MSFT to fund more COST",
+            "actual_return": 0.03244782293373438,
+            "weighted_return": -0.0023603497952156293,
+            "scenario_returns": {
+              "buy_shares": 0.03244782293373438,
+              "short_shares": -0.03244782293373438,
+              "buy_call": 1.1839150623901409,
+              "buy_put": -1.0,
+              "covered_call": 0.026925297962835965,
+              "covered_put": -0.02639974538644374,
+              "call_spread": 1.940645593022395,
+              "short_stock_plus_call_hedge": -0.01485763960903429,
+              "long_straddle": 0.13374686649595138
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.940645593022395
+            ]
+          },
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.07134147336779681,
+            "confidence_score": 0.7765402967673215,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund TJX partly with short MSFT",
+            "actual_return": 0.017134154080467034,
+            "weighted_return": 0.001222375797011366,
+            "scenario_returns": {
+              "buy_shares": 0.017134154080467034,
+              "short_shares": -0.017134154080467034,
+              "buy_call": 0.22549136395639097,
+              "buy_put": -1.0,
+              "covered_call": 0.023293471367264354,
+              "covered_put": -0.011805356235538987,
+              "call_spread": 0.648390057790831,
+              "short_stock_plus_call_hedge": -0.013981456405495129,
+              "long_straddle": -0.3622750218063923
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.648390057790831
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.06619162459217133,
+            "confidence_score": 0.7204850331492842,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund DG partly with short MSFT",
+            "actual_return": -0.013365233891593054,
+            "weighted_return": -0.0008846665443388925,
+            "scenario_returns": {
+              "buy_shares": -0.013365233891593054,
+              "short_shares": 0.013365233891593054,
+              "buy_call": -1.0,
+              "buy_put": -0.518092218257635,
+              "covered_call": 0.006741208842526134,
+              "covered_put": 0.032076096283505114,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.01546406345702045,
+              "long_straddle": -0.7637119330850217
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.032076096283505114
+            ]
+          },
+          {
+            "ticker": "JPM",
+            "action": "Buy",
+            "target_weight": 0.05917419239962989,
+            "confidence_score": 0.6441014287730886,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund JPM partly with short MSFT",
+            "actual_return": 0.04613315400134499,
+            "weighted_return": 0.002729892130877344,
+            "scenario_returns": {
+              "buy_shares": 0.04613315400134499,
+              "short_shares": -0.04613315400134499,
+              "buy_call": 2.2534388311251665,
+              "buy_put": -1.0,
+              "covered_call": 0.026331481722477408,
+              "covered_put": -0.04064303481015927,
+              "call_spread": 1.7585051361147452,
+              "short_stock_plus_call_hedge": -0.014179812929013984,
+              "long_straddle": 0.6920696136686513
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              2.2534388311251665
+            ]
+          },
+          {
+            "ticker": "AAPL",
+            "action": "Buy",
+            "target_weight": 0.052010485994830095,
+            "confidence_score": 0.5661256534641326,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund AAPL partly with short MSFT",
+            "actual_return": 0.018067061143984153,
+            "weighted_return": 0.0009396766305969269,
+            "scenario_returns": {
+              "buy_shares": 0.018067061143984153,
+              "short_shares": -0.018067061143984153,
+              "buy_call": 0.25413352044942467,
+              "buy_put": -1.0,
+              "covered_call": 0.024595786880406482,
+              "covered_put": -0.012391865014002306,
+              "call_spread": 1.0988466500068736,
+              "short_stock_plus_call_hedge": -0.014406010882724621,
+              "long_straddle": -0.348153260287994
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.0988466500068736
+            ]
+          },
+          {
+            "ticker": "LLY",
+            "action": "Buy",
+            "target_weight": 0.048976857150042616,
+            "confidence_score": 0.5331050984880905,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund LLY partly with short MSFT",
+            "actual_return": -0.001653975448130729,
+            "weighted_return": -8.100651925277643e-05,
+            "scenario_returns": {
+              "buy_shares": -0.001653975448130729,
+              "short_shares": 0.001653975448130729,
+              "buy_call": -1.0,
+              "buy_put": -0.924821125636358,
+              "covered_call": 0.012908174630204062,
+              "covered_put": 0.015000070828624937,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.02144184958027128,
+              "long_straddle": -0.9633235265270054
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.015000070828624937
+            ]
+          },
+          {
+            "ticker": "CME",
+            "action": "Short",
+            "target_weight": 0.042521520202320605,
+            "confidence_score": 0.46283980913425626,
+            "equity_strategy": "Hold cash",
+            "options_strategy": "No options setup",
+            "hedge_strategy": "No hedge needed",
+            "pair_trade": "Pair trade: short CME to fund more COST",
+            "actual_return": -0.04362805074376974,
+            "weighted_return": 0.0018551310410890736,
+            "scenario_returns": {
+              "buy_shares": -0.04362805074376974,
+              "short_shares": 0.04362805074376974,
+              "buy_call": -1.0,
+              "buy_put": 1.5854165694444229,
+              "covered_call": -0.03389021649852258,
+              "covered_put": 0.027228945979808777,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.025658090863704096,
+              "long_straddle": 0.2520738840488991
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.5854165694444229
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Short",
+            "target_weight": 0.04252101875022081,
+            "confidence_score": 0.46283435090997227,
+            "equity_strategy": "Hold cash",
+            "options_strategy": "No options setup",
+            "hedge_strategy": "No hedge needed",
+            "pair_trade": "Pair trade: short MPC to fund more COST",
+            "actual_return": -0.08756417569880193,
+            "weighted_return": 0.003723317956736386,
+            "scenario_returns": {
+              "buy_shares": -0.08756417569880193,
+              "short_shares": 0.08756417569880193,
+              "buy_call": -1.0,
+              "buy_put": 2.989588446634859,
+              "covered_call": -0.07305209605738287,
+              "covered_put": 0.03181118170374794,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.06452071298925502,
+              "long_straddle": 0.9462323420833957
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              2.989588446634859
+            ]
+          },
+          {
+            "ticker": "UNH",
+            "action": "Buy",
+            "target_weight": 0.04252035092739357,
+            "confidence_score": 0.4628270817674669,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund UNH partly with short MSFT",
+            "actual_return": 0.02063497221590338,
+            "weighted_return": 0.0008774062599972278,
+            "scenario_returns": {
+              "buy_shares": 0.02063497221590338,
+              "short_shares": -0.02063497221590338,
+              "buy_call": -0.2934975380070046,
+              "buy_put": -1.0,
+              "covered_call": 0.040475294087962695,
+              "covered_put": -0.001566220346109079,
+              "call_spread": 1.2697393899101665,
+              "short_stock_plus_call_hedge": -0.029207219119510984,
+              "long_straddle": -0.6399986234773657
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.2697393899101665
+            ]
+          },
+          {
+            "ticker": "EOG",
+            "action": "Buy",
+            "target_weight": 0.04252024109987079,
+            "confidence_score": 0.4628258863128021,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund EOG partly with short MSFT",
+            "actual_return": -0.05040560216321144,
+            "weighted_return": -0.002143258356763919,
+            "scenario_returns": {
+              "buy_shares": -0.05040560216321144,
+              "short_shares": 0.05040560216321144,
+              "buy_call": -1.0,
+              "buy_put": 1.764966750501494,
+              "covered_call": -0.03941011018276421,
+              "covered_put": 0.028430463435035996,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.03108021860144044,
+              "long_straddle": 0.3421638124438242
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.764966750501494
+            ]
+          },
+          {
+            "ticker": "WMT",
+            "action": "Buy",
+            "target_weight": 0.04251999600896695,
+            "confidence_score": 0.46282321853830544,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund WMT partly with short MSFT",
+            "actual_return": 0.020899665278798274,
+            "weighted_return": 0.0008886536842432478,
+            "scenario_returns": {
+              "buy_shares": 0.020899665278798274,
+              "short_shares": -0.020899665278798274,
+              "buy_call": 0.4380111211943582,
+              "buy_put": -1.0,
+              "covered_call": 0.02664051147188701,
+              "covered_put": -0.015119462914469136,
+              "call_spread": 1.4847597979282254,
+              "short_stock_plus_call_hedge": -0.014533729934883804,
+              "long_straddle": -0.25284075270287315
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.4847597979282254
+            ]
+          },
+          {
+            "ticker": "AMZN",
+            "action": "Buy",
+            "target_weight": 0.04251979441491033,
+            "confidence_score": 0.46282102421989335,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund AMZN partly with short MSFT",
+            "actual_return": 0.12218739767039333,
+            "weighted_return": 0.005195383029038017,
+            "scenario_returns": {
+              "buy_shares": 0.12218739767039333,
+              "short_shares": -0.12218739767039333,
+              "buy_call": 4.986600636975359,
+              "buy_put": -1.0,
+              "covered_call": 0.0320125523648241,
+              "covered_put": -0.11129484496285293,
+              "call_spread": 1.364645832007551,
+              "short_stock_plus_call_hedge": -0.020410146772731258,
+              "long_straddle": 2.0758310183265403
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              4.986600636975359
+            ]
+          },
+          {
+            "ticker": "MS",
+            "action": "Buy",
+            "target_weight": 0.04251978077856706,
+            "confidence_score": 0.462820875790522,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund MS partly with short MSFT",
+            "actual_return": 0.08852342219319587,
+            "weighted_return": 0.003763996505423226,
+            "scenario_returns": {
+              "buy_shares": 0.08852342219319587,
+              "short_shares": -0.08852342219319587,
+              "buy_call": 3.856404451775585,
+              "buy_put": -1.0,
+              "covered_call": 0.0299761709362011,
+              "covered_put": -0.07958062270744753,
+              "call_spread": 1.4065829531573715,
+              "short_stock_plus_call_hedge": -0.01822818158418206,
+              "long_straddle": 1.503414478630029
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.856404451775585
+            ]
+          },
+          {
+            "ticker": "GS",
+            "action": "Buy",
+            "target_weight": 0.04251976780030846,
+            "confidence_score": 0.46282073452429473,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund GS partly with short MSFT",
+            "actual_return": 0.052629751779204925,
+            "weighted_return": 0.0022378048250396645,
+            "scenario_returns": {
+              "buy_shares": 0.052629751779204925,
+              "short_shares": -0.052629751779204925,
+              "buy_call": 1.5737849802214225,
+              "buy_put": -1.0,
+              "covered_call": 0.032048556827496064,
+              "covered_put": -0.04170263610390905,
+              "call_spread": 1.3683255602686843,
+              "short_stock_plus_call_hedge": -0.02044838717439288,
+              "long_straddle": 0.3223062614008322
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              1.5737849802214225
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Buy",
+            "target_weight": 0.042518931045615674,
+            "confidence_score": 0.4628116265859976,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund SLB partly with short MSFT",
+            "actual_return": 0.02264150943396226,
+            "weighted_return": 0.000962692778391298,
+            "scenario_returns": {
+              "buy_shares": 0.02264150943396226,
+              "short_shares": -0.02264150943396226,
+              "buy_call": -0.3082611083348753,
+              "buy_put": -1.0,
+              "covered_call": 0.04496509661784943,
+              "covered_put": -0.0009068680261309636,
+              "call_spread": 0.8679900458148592,
+              "short_stock_plus_call_hedge": -0.032731294577727985,
+              "long_straddle": -0.6482451527233538
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.8679900458148592
+            ]
+          }
+        ]
+      },
+      "Model-Driven": {
+        "portfolio_return": 0.012334764346608205,
+        "rows": [
+          {
+            "ticker": "COST",
+            "action": "Buy",
+            "target_weight": 0.08824926737908459,
+            "confidence_score": 0.9605788757228944,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund COST partly with short MSFT",
+            "actual_return": -0.03790921921418078,
+            "weighted_return": -0.0033454608225645705,
+            "scenario_returns": {
+              "buy_shares": -0.03790921921418078,
+              "short_shares": 0.03790921921418078,
+              "buy_call": -1.0,
+              "buy_put": 3.6277750654018295,
+              "covered_call": -0.03549899210694623,
+              "covered_put": 0.0398086739843136,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.028622256253149903,
+              "long_straddle": 1.1688889048310454
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.6277750654018295
+            ]
+          },
+          {
+            "ticker": "XOM",
+            "action": "Buy",
+            "target_weight": 0.08439817104438413,
+            "confidence_score": 0.9186603205059264,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund XOM partly with short MSFT",
+            "actual_return": -0.09383198096516376,
+            "weighted_return": -0.007919247578931287,
+            "scenario_returns": {
+              "buy_shares": -0.09383198096516376,
+              "short_shares": 0.09383198096516376,
+              "buy_call": -1.0,
+              "buy_put": 3.965434678770337,
+              "covered_call": -0.08221217517397504,
+              "covered_put": 0.047262127601549055,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.07383965822939645,
+              "long_straddle": 1.4127934281998407
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.965434678770337
+            ]
+          },
+          {
+            "ticker": "NVDA",
+            "action": "Buy",
+            "target_weight": 0.074233594489182,
+            "confidence_score": 0.80802056326405,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund NVDA partly with short MSFT",
+            "actual_return": 0.06294216732172941,
+            "weighted_return": 0.004672423325231504,
+            "scenario_returns": {
+              "buy_shares": 0.06294216732172941,
+              "short_shares": -0.06294216732172941,
+              "buy_call": 1.7568991079089749,
+              "buy_put": -1.0,
+              "covered_call": 0.03430884180843216,
+              "covered_put": -0.04984032344207856,
+              "call_spread": 1.5954958486488144,
+              "short_stock_plus_call_hedge": -0.022830783738571107,
+              "long_straddle": 0.4123272367782877
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              1.7568991079089749
+            ]
+          },
+          {
+            "ticker": "MSFT",
+            "action": "Short",
+            "target_weight": 0.07274293255470433,
+            "confidence_score": 0.7917949513396746,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short MSFT to fund more COST",
+            "actual_return": 0.03244782293373438,
+            "weighted_return": -0.002360349795215629,
+            "scenario_returns": {
+              "buy_shares": 0.03244782293373438,
+              "short_shares": -0.03244782293373438,
+              "buy_call": 1.1839150623901409,
+              "buy_put": -1.0,
+              "covered_call": 0.026925297962835965,
+              "covered_put": -0.02639974538644374,
+              "call_spread": 1.940645593022395,
+              "short_stock_plus_call_hedge": -0.01485763960903429,
+              "long_straddle": 0.13374686649595138
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.940645593022395
+            ]
+          },
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.0713414733677968,
+            "confidence_score": 0.7765402967673215,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund TJX partly with short MSFT",
+            "actual_return": 0.017134154080467034,
+            "weighted_return": 0.0012223757970113657,
+            "scenario_returns": {
+              "buy_shares": 0.017134154080467034,
+              "short_shares": -0.017134154080467034,
+              "buy_call": 0.22549136395639097,
+              "buy_put": -1.0,
+              "covered_call": 0.023293471367264354,
+              "covered_put": -0.011805356235538987,
+              "call_spread": 0.648390057790831,
+              "short_stock_plus_call_hedge": -0.013981456405495129,
+              "long_straddle": -0.3622750218063923
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.648390057790831
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.06619162459217132,
+            "confidence_score": 0.7204850331492842,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund DG partly with short MSFT",
+            "actual_return": -0.013365233891593054,
+            "weighted_return": -0.0008846665443388923,
+            "scenario_returns": {
+              "buy_shares": -0.013365233891593054,
+              "short_shares": 0.013365233891593054,
+              "buy_call": -1.0,
+              "buy_put": -0.518092218257635,
+              "covered_call": 0.006741208842526134,
+              "covered_put": 0.032076096283505114,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.01546406345702045,
+              "long_straddle": -0.7637119330850217
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.032076096283505114
+            ]
+          },
+          {
+            "ticker": "JPM",
+            "action": "Buy",
+            "target_weight": 0.05917419239962988,
+            "confidence_score": 0.6441014287730886,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund JPM partly with short MSFT",
+            "actual_return": 0.04613315400134499,
+            "weighted_return": 0.0027298921308773435,
+            "scenario_returns": {
+              "buy_shares": 0.04613315400134499,
+              "short_shares": -0.04613315400134499,
+              "buy_call": 2.2534388311251665,
+              "buy_put": -1.0,
+              "covered_call": 0.026331481722477408,
+              "covered_put": -0.04064303481015927,
+              "call_spread": 1.7585051361147452,
+              "short_stock_plus_call_hedge": -0.014179812929013984,
+              "long_straddle": 0.6920696136686513
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              2.2534388311251665
+            ]
+          },
+          {
+            "ticker": "AAPL",
+            "action": "Buy",
+            "target_weight": 0.05201048599483008,
+            "confidence_score": 0.5661256534641326,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund AAPL partly with short MSFT",
+            "actual_return": 0.018067061143984153,
+            "weighted_return": 0.0009396766305969265,
+            "scenario_returns": {
+              "buy_shares": 0.018067061143984153,
+              "short_shares": -0.018067061143984153,
+              "buy_call": 0.25413352044942467,
+              "buy_put": -1.0,
+              "covered_call": 0.024595786880406482,
+              "covered_put": -0.012391865014002306,
+              "call_spread": 1.0988466500068736,
+              "short_stock_plus_call_hedge": -0.014406010882724621,
+              "long_straddle": -0.348153260287994
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.0988466500068736
+            ]
+          },
+          {
+            "ticker": "LLY",
+            "action": "Buy",
+            "target_weight": 0.04897685715004261,
+            "confidence_score": 0.5331050984880905,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund LLY partly with short MSFT",
+            "actual_return": -0.001653975448130729,
+            "weighted_return": -8.100651925277641e-05,
+            "scenario_returns": {
+              "buy_shares": -0.001653975448130729,
+              "short_shares": 0.001653975448130729,
+              "buy_call": -1.0,
+              "buy_put": -0.924821125636358,
+              "covered_call": 0.012908174630204062,
+              "covered_put": 0.015000070828624937,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.02144184958027128,
+              "long_straddle": -0.9633235265270054
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.015000070828624937
+            ]
+          },
+          {
+            "ticker": "CME",
+            "action": "Short",
+            "target_weight": 0.0425215202023206,
+            "confidence_score": 0.46283980913425626,
+            "equity_strategy": "Hold cash",
+            "options_strategy": "No options setup",
+            "hedge_strategy": "No hedge needed",
+            "pair_trade": "Pair trade: short CME to fund more COST",
+            "actual_return": -0.04362805074376974,
+            "weighted_return": 0.0018551310410890732,
+            "scenario_returns": {
+              "buy_shares": -0.04362805074376974,
+              "short_shares": 0.04362805074376974,
+              "buy_call": -1.0,
+              "buy_put": 1.5854165694444229,
+              "covered_call": -0.03389021649852258,
+              "covered_put": 0.027228945979808777,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.025658090863704096,
+              "long_straddle": 0.2520738840488991
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.5854165694444229
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Short",
+            "target_weight": 0.0425210187502208,
+            "confidence_score": 0.46283435090997227,
+            "equity_strategy": "Hold cash",
+            "options_strategy": "No options setup",
+            "hedge_strategy": "No hedge needed",
+            "pair_trade": "Pair trade: short MPC to fund more COST",
+            "actual_return": -0.08756417569880193,
+            "weighted_return": 0.0037233179567363857,
+            "scenario_returns": {
+              "buy_shares": -0.08756417569880193,
+              "short_shares": 0.08756417569880193,
+              "buy_call": -1.0,
+              "buy_put": 2.989588446634859,
+              "covered_call": -0.07305209605738287,
+              "covered_put": 0.03181118170374794,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.06452071298925502,
+              "long_straddle": 0.9462323420833957
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              2.989588446634859
+            ]
+          },
+          {
+            "ticker": "UNH",
+            "action": "Buy",
+            "target_weight": 0.04252035092739356,
+            "confidence_score": 0.4628270817674669,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund UNH partly with short MSFT",
+            "actual_return": 0.02063497221590338,
+            "weighted_return": 0.0008774062599972277,
+            "scenario_returns": {
+              "buy_shares": 0.02063497221590338,
+              "short_shares": -0.02063497221590338,
+              "buy_call": -0.2934975380070046,
+              "buy_put": -1.0,
+              "covered_call": 0.040475294087962695,
+              "covered_put": -0.001566220346109079,
+              "call_spread": 1.2697393899101665,
+              "short_stock_plus_call_hedge": -0.029207219119510984,
+              "long_straddle": -0.6399986234773657
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.2697393899101665
+            ]
+          },
+          {
+            "ticker": "EOG",
+            "action": "Buy",
+            "target_weight": 0.04252024109987078,
+            "confidence_score": 0.4628258863128021,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund EOG partly with short MSFT",
+            "actual_return": -0.05040560216321144,
+            "weighted_return": -0.002143258356763918,
+            "scenario_returns": {
+              "buy_shares": -0.05040560216321144,
+              "short_shares": 0.05040560216321144,
+              "buy_call": -1.0,
+              "buy_put": 1.764966750501494,
+              "covered_call": -0.03941011018276421,
+              "covered_put": 0.028430463435035996,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.03108021860144044,
+              "long_straddle": 0.3421638124438242
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.764966750501494
+            ]
+          },
+          {
+            "ticker": "WMT",
+            "action": "Buy",
+            "target_weight": 0.04251999600896694,
+            "confidence_score": 0.46282321853830544,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund WMT partly with short MSFT",
+            "actual_return": 0.020899665278798274,
+            "weighted_return": 0.0008886536842432476,
+            "scenario_returns": {
+              "buy_shares": 0.020899665278798274,
+              "short_shares": -0.020899665278798274,
+              "buy_call": 0.4380111211943582,
+              "buy_put": -1.0,
+              "covered_call": 0.02664051147188701,
+              "covered_put": -0.015119462914469136,
+              "call_spread": 1.4847597979282254,
+              "short_stock_plus_call_hedge": -0.014533729934883804,
+              "long_straddle": -0.25284075270287315
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.4847597979282254
+            ]
+          },
+          {
+            "ticker": "AMZN",
+            "action": "Buy",
+            "target_weight": 0.04251979441491032,
+            "confidence_score": 0.46282102421989335,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund AMZN partly with short MSFT",
+            "actual_return": 0.12218739767039333,
+            "weighted_return": 0.005195383029038016,
+            "scenario_returns": {
+              "buy_shares": 0.12218739767039333,
+              "short_shares": -0.12218739767039333,
+              "buy_call": 4.986600636975359,
+              "buy_put": -1.0,
+              "covered_call": 0.0320125523648241,
+              "covered_put": -0.11129484496285293,
+              "call_spread": 1.364645832007551,
+              "short_stock_plus_call_hedge": -0.020410146772731258,
+              "long_straddle": 2.0758310183265403
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              4.986600636975359
+            ]
+          },
+          {
+            "ticker": "MS",
+            "action": "Buy",
+            "target_weight": 0.04251978077856706,
+            "confidence_score": 0.462820875790522,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund MS partly with short MSFT",
+            "actual_return": 0.08852342219319587,
+            "weighted_return": 0.003763996505423226,
+            "scenario_returns": {
+              "buy_shares": 0.08852342219319587,
+              "short_shares": -0.08852342219319587,
+              "buy_call": 3.856404451775585,
+              "buy_put": -1.0,
+              "covered_call": 0.0299761709362011,
+              "covered_put": -0.07958062270744753,
+              "call_spread": 1.4065829531573715,
+              "short_stock_plus_call_hedge": -0.01822818158418206,
+              "long_straddle": 1.503414478630029
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.856404451775585
+            ]
+          },
+          {
+            "ticker": "GS",
+            "action": "Buy",
+            "target_weight": 0.04251976780030845,
+            "confidence_score": 0.46282073452429473,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund GS partly with short MSFT",
+            "actual_return": 0.052629751779204925,
+            "weighted_return": 0.002237804825039664,
+            "scenario_returns": {
+              "buy_shares": 0.052629751779204925,
+              "short_shares": -0.052629751779204925,
+              "buy_call": 1.5737849802214225,
+              "buy_put": -1.0,
+              "covered_call": 0.032048556827496064,
+              "covered_put": -0.04170263610390905,
+              "call_spread": 1.3683255602686843,
+              "short_stock_plus_call_hedge": -0.02044838717439288,
+              "long_straddle": 0.3223062614008322
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              1.5737849802214225
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Buy",
+            "target_weight": 0.04251893104561566,
+            "confidence_score": 0.4628116265859976,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund SLB partly with short MSFT",
+            "actual_return": 0.02264150943396226,
+            "weighted_return": 0.0009626927783912977,
+            "scenario_returns": {
+              "buy_shares": 0.02264150943396226,
+              "short_shares": -0.02264150943396226,
+              "buy_call": -0.3082611083348753,
+              "buy_put": -1.0,
+              "covered_call": 0.04496509661784943,
+              "covered_put": -0.0009068680261309636,
+              "call_spread": 0.8679900458148592,
+              "short_stock_plus_call_hedge": -0.032731294577727985,
+              "long_straddle": -0.6482451527233538
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.8679900458148592
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "2w": {
+    "cutoff_date": "2026-03-30",
+    "horizon_days": 10,
+    "modes": {
+      "Conservative": {
+        "portfolio_return": -0.01046460146538655,
+        "rows": [
+          {
+            "ticker": "EOG",
+            "action": "Hold",
+            "target_weight": 0.2256328743509605,
+            "confidence_score": 0.865180405316601,
+            "equity_strategy": "Reduce longs / avoid entry",
+            "options_strategy": "Buy standalone put",
+            "hedge_strategy": "Protect downside without naked short exposure",
+            "pair_trade": "",
+            "actual_return": -0.08626325972379734,
+            "weighted_return": 0.0,
+            "scenario_returns": {
+              "buy_shares": -0.08626325972379734,
+              "short_shares": 0.08626325972379734,
+              "buy_call": -1.0,
+              "buy_put": 3.4665954473983605,
+              "covered_call": -0.07334661504191926,
+              "covered_put": 0.04562210821765402,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.06476090107421148,
+              "long_straddle": 1.1135011187287331
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.4665954473983605
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Hold",
+            "target_weight": 0.20882875338334364,
+            "confidence_score": 0.8007456626773796,
+            "equity_strategy": "Reduce longs / avoid entry",
+            "options_strategy": "Buy standalone put",
+            "hedge_strategy": "Protect downside without naked short exposure",
+            "pair_trade": "",
+            "actual_return": -0.0007762468464971306,
+            "weighted_return": 0.0,
+            "scenario_returns": {
+              "buy_shares": -0.0007762468464971306,
+              "short_shares": 0.0007762468464971306,
+              "buy_call": -1.0,
+              "buy_put": -0.9836177613789651,
+              "covered_call": 0.03980576307110966,
+              "covered_put": 0.038498596450108516,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.048796575348430335,
+              "long_straddle": -0.9919938453035531
+            },
+            "best_realized_strategy": [
+              "covered_call",
+              0.03980576307110966
+            ]
+          },
+          {
+            "ticker": "MSFT",
+            "action": "Buy",
+            "target_weight": 0.19550342181212052,
+            "confidence_score": 0.7496502015087361,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "",
+            "actual_return": 0.07078783151326062,
+            "weighted_return": 0.01383926328350231,
+            "scenario_returns": {
+              "buy_shares": 0.07078783151326062,
+              "short_shares": -0.07078783151326062,
+              "buy_call": 2.7517995358231224,
+              "buy_put": -1.0,
+              "covered_call": 0.03042810650139225,
+              "covered_put": -0.06211197970301857,
+              "call_spread": 1.6250386958949008,
+              "short_stock_plus_call_hedge": -0.018867700909219888,
+              "long_straddle": 0.9914417742139443
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              2.7517995358231224
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Hold",
+            "target_weight": 0.1883704479037943,
+            "confidence_score": 0.7222990928776452,
+            "equity_strategy": "Reduce longs / avoid entry",
+            "options_strategy": "Buy standalone put",
+            "hedge_strategy": "Protect downside without naked short exposure",
+            "pair_trade": "",
+            "actual_return": -0.08659650840267574,
+            "weighted_return": 0.0,
+            "scenario_returns": {
+              "buy_shares": -0.08659650840267574,
+              "short_shares": 0.08659650840267574,
+              "buy_call": -1.0,
+              "buy_put": 1.6004065145494777,
+              "covered_call": -0.06003176398397768,
+              "covered_put": 0.05299914268672401,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.051105985084740124,
+              "long_straddle": 0.2588226659318136
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.6004065145494777
+            ]
+          },
+          {
+            "ticker": "XOM",
+            "action": "Buy",
+            "target_weight": 0.18166450254978092,
+            "confidence_score": 0.6965854084861066,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "",
+            "actual_return": -0.13378433545226565,
+            "weighted_return": -0.02430386474888886,
+            "scenario_returns": {
+              "buy_shares": -0.13378433545226565,
+              "short_shares": 0.13378433545226565,
+              "buy_call": -1.0,
+              "buy_put": 5.8250931386773805,
+              "covered_call": -0.12059226103514491,
+              "covered_put": 0.03913872841328103,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.11199312189566724,
+              "long_straddle": 2.232048539551157
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              5.8250931386773805
+            ]
+          }
+        ]
+      },
+      "Risky": {
+        "portfolio_return": 0.058560493239217803,
+        "rows": [
+          {
+            "ticker": "EOG",
+            "action": "Short",
+            "target_weight": 0.08670799346275047,
+            "confidence_score": 0.865180405316601,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short EOG to fund more MSFT",
+            "actual_return": -0.08626325972379734,
+            "weighted_return": 0.007479714160206566,
+            "scenario_returns": {
+              "buy_shares": -0.08626325972379734,
+              "short_shares": 0.08626325972379734,
+              "buy_call": -1.0,
+              "buy_put": 3.4665954473983605,
+              "covered_call": -0.07334661504191926,
+              "covered_put": 0.04562210821765402,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.06476090107421148,
+              "long_straddle": 1.1135011187287331
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.4665954473983605
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Short",
+            "target_weight": 0.08025037235944875,
+            "confidence_score": 0.8007456626773796,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short SLB to fund more MSFT",
+            "actual_return": -0.0007762468464971306,
+            "weighted_return": 6.229409847424259e-05,
+            "scenario_returns": {
+              "buy_shares": -0.0007762468464971306,
+              "short_shares": 0.0007762468464971306,
+              "buy_call": -1.0,
+              "buy_put": -0.9836177613789651,
+              "covered_call": 0.03980576307110966,
+              "covered_put": 0.038498596450108516,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.048796575348430335,
+              "long_straddle": -0.9919938453035531
+            },
+            "best_realized_strategy": [
+              "covered_call",
+              0.03980576307110966
+            ]
+          },
+          {
+            "ticker": "MSFT",
+            "action": "Buy",
+            "target_weight": 0.07512960808212357,
+            "confidence_score": 0.7496502015087361,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund MSFT partly with short EOG",
+            "actual_return": 0.07078783151326062,
+            "weighted_return": 0.005318262038574667,
+            "scenario_returns": {
+              "buy_shares": 0.07078783151326062,
+              "short_shares": -0.07078783151326062,
+              "buy_call": 2.7517995358231224,
+              "buy_put": -1.0,
+              "covered_call": 0.03042810650139225,
+              "covered_put": -0.06211197970301857,
+              "call_spread": 1.6250386958949008,
+              "short_stock_plus_call_hedge": -0.018867700909219888,
+              "long_straddle": 0.9914417742139443
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              2.7517995358231224
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Short",
+            "target_weight": 0.07238849220177054,
+            "confidence_score": 0.7222990928776452,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short MPC to fund more MSFT",
+            "actual_return": -0.08659650840267574,
+            "weighted_return": 0.00626859067320765,
+            "scenario_returns": {
+              "buy_shares": -0.08659650840267574,
+              "short_shares": 0.08659650840267574,
+              "buy_call": -1.0,
+              "buy_put": 1.6004065145494777,
+              "covered_call": -0.06003176398397768,
+              "covered_put": 0.05299914268672401,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.051105985084740124,
+              "long_straddle": 0.2588226659318136
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.6004065145494777
+            ]
+          },
+          {
+            "ticker": "XOM",
+            "action": "Buy",
+            "target_weight": 0.06981147824673435,
+            "confidence_score": 0.6965854084861066,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund XOM partly with short EOG",
+            "actual_return": -0.13378433545226565,
+            "weighted_return": -0.009339682224179654,
+            "scenario_returns": {
+              "buy_shares": -0.13378433545226565,
+              "short_shares": 0.13378433545226565,
+              "buy_call": -1.0,
+              "buy_put": 5.8250931386773805,
+              "covered_call": -0.12059226103514491,
+              "covered_put": 0.03913872841328103,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.11199312189566724,
+              "long_straddle": 2.232048539551157
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              5.8250931386773805
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.05910692884936547,
+            "confidence_score": 0.5897744212116076,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund DG partly with short EOG",
+            "actual_return": 0.01485064494229471,
+            "weighted_return": 0.0008777760139714026,
+            "scenario_returns": {
+              "buy_shares": 0.01485064494229471,
+              "short_shares": -0.01485064494229471,
+              "buy_call": -0.5738540040207779,
+              "buy_put": -1.0,
+              "covered_call": 0.04078060172004595,
+              "covered_put": 0.00864240874363564,
+              "call_spread": 0.43795469458413755,
+              "short_stock_plus_call_hedge": -0.03484872574754581,
+              "long_straddle": -0.7800167483573767
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.43795469458413755
+            ]
+          },
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.046386216891351376,
+            "confidence_score": 0.46284597680609396,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund TJX partly with short EOG",
+            "actual_return": 0.02882084857821443,
+            "weighted_return": 0.0013368901331418505,
+            "scenario_returns": {
+              "buy_shares": 0.02882084857821443,
+              "short_shares": -0.02882084857821443,
+              "buy_call": 0.8232433636316353,
+              "buy_put": -1.0,
+              "covered_call": 0.02761168654519748,
+              "covered_put": -0.0227495832277658,
+              "call_spread": 1.396343554676018,
+              "short_stock_plus_call_hedge": -0.015807461117427344,
+              "long_straddle": -0.02054993720829624
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.396343554676018
+            ]
+          },
+          {
+            "ticker": "WMT",
+            "action": "Buy",
+            "target_weight": 0.04638564434059289,
+            "confidence_score": 0.4628402638414928,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund WMT partly with short EOG",
+            "actual_return": 0.012550607287449278,
+            "weighted_return": 0.0005821680058940755,
+            "scenario_returns": {
+              "buy_shares": 0.012550607287449278,
+              "short_shares": -0.012550607287449278,
+              "buy_call": -0.39444681659909653,
+              "buy_put": -1.0,
+              "covered_call": 0.0247291486576438,
+              "covered_put": -0.002232229947835278,
+              "call_spread": 0.5652168068892492,
+              "short_stock_plus_call_hedge": -0.020725854692006874,
+              "long_straddle": -0.6803397128011885
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.5652168068892492
+            ]
+          },
+          {
+            "ticker": "NVDA",
+            "action": "Buy",
+            "target_weight": 0.0463847267804715,
+            "confidence_score": 0.46283110834145147,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund NVDA partly with short EOG",
+            "actual_return": 0.14615244899194768,
+            "weighted_return": 0.006779241414788291,
+            "scenario_returns": {
+              "buy_shares": 0.14615244899194768,
+              "short_shares": -0.14615244899194768,
+              "buy_call": 3.957642748099829,
+              "buy_put": -1.0,
+              "covered_call": 0.04064354245938272,
+              "covered_put": -0.1277595885951154,
+              "call_spread": 1.2428519484573295,
+              "short_stock_plus_call_hedge": -0.029480230104915225,
+              "long_straddle": 1.5744172923742583
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.957642748099829
+            ]
+          },
+          {
+            "ticker": "AAPL",
+            "action": "Buy",
+            "target_weight": 0.04638465859494538,
+            "confidence_score": 0.4628304279799442,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund AAPL partly with short EOG",
+            "actual_return": 0.04642582005433238,
+            "weighted_return": 0.002153445813210576,
+            "scenario_returns": {
+              "buy_shares": 0.04642582005433238,
+              "short_shares": -0.04642582005433238,
+              "buy_call": 1.8715115397960511,
+              "buy_put": -1.0,
+              "covered_call": 0.027937739217411925,
+              "covered_put": -0.0400561922275625,
+              "call_spread": 1.3874756524487146,
+              "short_stock_plus_call_hedge": -0.016167728881086026,
+              "long_straddle": 0.5400285696173565
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              1.8715115397960511
+            ]
+          },
+          {
+            "ticker": "COST",
+            "action": "Buy",
+            "target_weight": 0.04638412608511034,
+            "confidence_score": 0.46282511454739306,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund COST partly with short EOG",
+            "actual_return": -0.021854743221818684,
+            "weighted_return": -0.0010137131651585484,
+            "scenario_returns": {
+              "buy_shares": -0.021854743221818684,
+              "short_shares": 0.021854743221818684,
+              "buy_call": -1.0,
+              "buy_put": 0.6164717544967372,
+              "covered_call": -0.014331491142157794,
+              "covered_put": 0.024503520875560812,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.006145334696693424,
+              "long_straddle": -0.25230363995807603
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              0.6164717544967372
+            ]
+          },
+          {
+            "ticker": "CME",
+            "action": "Buy",
+            "target_weight": 0.046383502413506895,
+            "confidence_score": 0.4628188914942568,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund CME partly with short EOG",
+            "actual_return": -0.0018482424894146199,
+            "weighted_return": -8.572795996850901e-05,
+            "scenario_returns": {
+              "buy_shares": -0.0018482424894146199,
+              "short_shares": 0.0018482424894146199,
+              "buy_call": -1.0,
+              "buy_put": -0.9124425849029913,
+              "covered_call": 0.012787587948545967,
+              "covered_put": 0.014492629306050608,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.021450058348667717,
+              "long_straddle": -0.9583796858791781
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.014492629306050608
+            ]
+          },
+          {
+            "ticker": "JPM",
+            "action": "Buy",
+            "target_weight": 0.04638344285404443,
+            "confidence_score": 0.46281829720441314,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund JPM partly with short EOG",
+            "actual_return": 0.09638087183282251,
+            "weighted_return": 0.004470476660880704,
+            "scenario_returns": {
+              "buy_shares": 0.09638087183282251,
+              "short_shares": -0.09638087183282251,
+              "buy_call": 4.434448386268171,
+              "buy_put": -1.0,
+              "covered_call": 0.02937453757258135,
+              "covered_put": -0.0886858897230048,
+              "call_spread": 1.4254592433006423,
+              "short_stock_plus_call_hedge": -0.017735171075754286,
+              "long_straddle": 1.895976180069197
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              4.434448386268171
+            ]
+          },
+          {
+            "ticker": "AMZN",
+            "action": "Buy",
+            "target_weight": 0.04638324925454289,
+            "confidence_score": 0.46281636545062066,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund AMZN partly with short EOG",
+            "actual_return": 0.19377954715103263,
+            "weighted_return": 0.008988125035938793,
+            "scenario_returns": {
+              "buy_shares": 0.19377954715103263,
+              "short_shares": -0.19377954715103263,
+              "buy_call": 5.4023056004524665,
+              "buy_put": -1.0,
+              "covered_call": 0.04141535037875535,
+              "covered_put": -0.17464392607044651,
+              "call_spread": 1.3009237819054176,
+              "short_stock_plus_call_hedge": -0.030267150499241696,
+              "long_straddle": 2.3212753725261037
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              5.4023056004524665
+            ]
+          },
+          {
+            "ticker": "MS",
+            "action": "Buy",
+            "target_weight": 0.046382945214629163,
+            "confidence_score": 0.46281333171214645,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund MS partly with short EOG",
+            "actual_return": 0.15766875039464545,
+            "weighted_return": 0.00731314101161388,
+            "scenario_returns": {
+              "buy_shares": 0.15766875039464545,
+              "short_shares": -0.15766875039464545,
+              "buy_call": 5.354651767251361,
+              "buy_put": -1.0,
+              "covered_call": 0.036095290326290205,
+              "covered_put": -0.1436345404821615,
+              "call_spread": 1.4086773064675193,
+              "short_stock_plus_call_hedge": -0.024811548479680673,
+              "long_straddle": 2.3239805475212436
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              5.354651767251361
+            ]
+          },
+          {
+            "ticker": "UNH",
+            "action": "Buy",
+            "target_weight": 0.04638249571010316,
+            "confidence_score": 0.4628088465142718,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund UNH partly with short EOG",
+            "actual_return": 0.19974024981855676,
+            "weighted_return": 0.009264451280344142,
+            "scenario_returns": {
+              "buy_shares": 0.19974024981855676,
+              "short_shares": -0.19974024981855676,
+              "buy_call": 7.714548864351304,
+              "buy_put": -1.0,
+              "covered_call": 0.03788688953911892,
+              "covered_put": -0.18926974360377175,
+              "call_spread": 1.597262550175924,
+              "short_stock_plus_call_hedge": -0.02292032013678147,
+              "long_straddle": 3.5758186916736805
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              7.714548864351304
+            ]
+          },
+          {
+            "ticker": "LLY",
+            "action": "Buy",
+            "target_weight": 0.04638215180497591,
+            "confidence_score": 0.46280541499699746,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund LLY partly with short EOG",
+            "actual_return": 0.04840801687287821,
+            "weighted_return": 0.0022452679871756724,
+            "scenario_returns": {
+              "buy_shares": 0.04840801687287821,
+              "short_shares": -0.04840801687287821,
+              "buy_call": 0.7993037358141666,
+              "buy_put": -1.0,
+              "covered_call": 0.04638626423953555,
+              "covered_put": -0.036705019447644524,
+              "call_spread": 1.6860130161004072,
+              "short_stock_plus_call_hedge": -0.02690374943893179,
+              "long_straddle": -0.06218943055982935
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.6860130161004072
+            ]
+          },
+          {
+            "ticker": "GS",
+            "action": "Buy",
+            "target_weight": 0.046381966853533026,
+            "confidence_score": 0.46280356953433677,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund GS partly with short EOG",
+            "actual_return": 0.1263372956909361,
+            "weighted_return": 0.0058597722611019995,
+            "scenario_returns": {
+              "buy_shares": 0.1263372956909361,
+              "short_shares": -0.1263372956909361,
+              "buy_call": 3.6068395044410173,
+              "buy_put": -1.0,
+              "covered_call": 0.05087694779360846,
+              "covered_put": -0.11586078696227649,
+              "call_spread": 1.821737981187355,
+              "short_stock_plus_call_hedge": -0.02742385437329571,
+              "long_straddle": 1.399189267789649
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.6068395044410173
+            ]
+          }
+        ]
+      },
+      "Model-Driven": {
+        "portfolio_return": 0.05856049323921779,
+        "rows": [
+          {
+            "ticker": "EOG",
+            "action": "Short",
+            "target_weight": 0.08670799346275046,
+            "confidence_score": 0.865180405316601,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short EOG to fund more MSFT",
+            "actual_return": -0.08626325972379734,
+            "weighted_return": 0.007479714160206564,
+            "scenario_returns": {
+              "buy_shares": -0.08626325972379734,
+              "short_shares": 0.08626325972379734,
+              "buy_call": -1.0,
+              "buy_put": 3.4665954473983605,
+              "covered_call": -0.07334661504191926,
+              "covered_put": 0.04562210821765402,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.06476090107421148,
+              "long_straddle": 1.1135011187287331
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.4665954473983605
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Short",
+            "target_weight": 0.08025037235944874,
+            "confidence_score": 0.8007456626773796,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short SLB to fund more MSFT",
+            "actual_return": -0.0007762468464971306,
+            "weighted_return": 6.229409847424258e-05,
+            "scenario_returns": {
+              "buy_shares": -0.0007762468464971306,
+              "short_shares": 0.0007762468464971306,
+              "buy_call": -1.0,
+              "buy_put": -0.9836177613789651,
+              "covered_call": 0.03980576307110966,
+              "covered_put": 0.038498596450108516,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.048796575348430335,
+              "long_straddle": -0.9919938453035531
+            },
+            "best_realized_strategy": [
+              "covered_call",
+              0.03980576307110966
+            ]
+          },
+          {
+            "ticker": "MSFT",
+            "action": "Buy",
+            "target_weight": 0.07512960808212357,
+            "confidence_score": 0.7496502015087361,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund MSFT partly with short EOG",
+            "actual_return": 0.07078783151326062,
+            "weighted_return": 0.005318262038574667,
+            "scenario_returns": {
+              "buy_shares": 0.07078783151326062,
+              "short_shares": -0.07078783151326062,
+              "buy_call": 2.7517995358231224,
+              "buy_put": -1.0,
+              "covered_call": 0.03042810650139225,
+              "covered_put": -0.06211197970301857,
+              "call_spread": 1.6250386958949008,
+              "short_stock_plus_call_hedge": -0.018867700909219888,
+              "long_straddle": 0.9914417742139443
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              2.7517995358231224
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Short",
+            "target_weight": 0.07238849220177053,
+            "confidence_score": 0.7222990928776452,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short MPC to fund more MSFT",
+            "actual_return": -0.08659650840267574,
+            "weighted_return": 0.0062685906732076494,
+            "scenario_returns": {
+              "buy_shares": -0.08659650840267574,
+              "short_shares": 0.08659650840267574,
+              "buy_call": -1.0,
+              "buy_put": 1.6004065145494777,
+              "covered_call": -0.06003176398397768,
+              "covered_put": 0.05299914268672401,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.051105985084740124,
+              "long_straddle": 0.2588226659318136
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.6004065145494777
+            ]
+          },
+          {
+            "ticker": "XOM",
+            "action": "Buy",
+            "target_weight": 0.06981147824673434,
+            "confidence_score": 0.6965854084861066,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Use covered calls only when upside target is modest",
+            "pair_trade": "Pair trade: fund XOM partly with short EOG",
+            "actual_return": -0.13378433545226565,
+            "weighted_return": -0.009339682224179652,
+            "scenario_returns": {
+              "buy_shares": -0.13378433545226565,
+              "short_shares": 0.13378433545226565,
+              "buy_call": -1.0,
+              "buy_put": 5.8250931386773805,
+              "covered_call": -0.12059226103514491,
+              "covered_put": 0.03913872841328103,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.11199312189566724,
+              "long_straddle": 2.232048539551157
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              5.8250931386773805
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.05910692884936546,
+            "confidence_score": 0.5897744212116076,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund DG partly with short EOG",
+            "actual_return": 0.01485064494229471,
+            "weighted_return": 0.0008777760139714025,
+            "scenario_returns": {
+              "buy_shares": 0.01485064494229471,
+              "short_shares": -0.01485064494229471,
+              "buy_call": -0.5738540040207779,
+              "buy_put": -1.0,
+              "covered_call": 0.04078060172004595,
+              "covered_put": 0.00864240874363564,
+              "call_spread": 0.43795469458413755,
+              "short_stock_plus_call_hedge": -0.03484872574754581,
+              "long_straddle": -0.7800167483573767
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.43795469458413755
+            ]
+          },
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.046386216891351376,
+            "confidence_score": 0.46284597680609396,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund TJX partly with short EOG",
+            "actual_return": 0.02882084857821443,
+            "weighted_return": 0.0013368901331418505,
+            "scenario_returns": {
+              "buy_shares": 0.02882084857821443,
+              "short_shares": -0.02882084857821443,
+              "buy_call": 0.8232433636316353,
+              "buy_put": -1.0,
+              "covered_call": 0.02761168654519748,
+              "covered_put": -0.0227495832277658,
+              "call_spread": 1.396343554676018,
+              "short_stock_plus_call_hedge": -0.015807461117427344,
+              "long_straddle": -0.02054993720829624
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.396343554676018
+            ]
+          },
+          {
+            "ticker": "WMT",
+            "action": "Buy",
+            "target_weight": 0.04638564434059289,
+            "confidence_score": 0.4628402638414928,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund WMT partly with short EOG",
+            "actual_return": 0.012550607287449278,
+            "weighted_return": 0.0005821680058940755,
+            "scenario_returns": {
+              "buy_shares": 0.012550607287449278,
+              "short_shares": -0.012550607287449278,
+              "buy_call": -0.39444681659909653,
+              "buy_put": -1.0,
+              "covered_call": 0.0247291486576438,
+              "covered_put": -0.002232229947835278,
+              "call_spread": 0.5652168068892492,
+              "short_stock_plus_call_hedge": -0.020725854692006874,
+              "long_straddle": -0.6803397128011885
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.5652168068892492
+            ]
+          },
+          {
+            "ticker": "NVDA",
+            "action": "Buy",
+            "target_weight": 0.046384726780471494,
+            "confidence_score": 0.46283110834145147,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund NVDA partly with short EOG",
+            "actual_return": 0.14615244899194768,
+            "weighted_return": 0.00677924141478829,
+            "scenario_returns": {
+              "buy_shares": 0.14615244899194768,
+              "short_shares": -0.14615244899194768,
+              "buy_call": 3.957642748099829,
+              "buy_put": -1.0,
+              "covered_call": 0.04064354245938272,
+              "covered_put": -0.1277595885951154,
+              "call_spread": 1.2428519484573295,
+              "short_stock_plus_call_hedge": -0.029480230104915225,
+              "long_straddle": 1.5744172923742583
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.957642748099829
+            ]
+          },
+          {
+            "ticker": "AAPL",
+            "action": "Buy",
+            "target_weight": 0.04638465859494537,
+            "confidence_score": 0.4628304279799442,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund AAPL partly with short EOG",
+            "actual_return": 0.04642582005433238,
+            "weighted_return": 0.0021534458132105756,
+            "scenario_returns": {
+              "buy_shares": 0.04642582005433238,
+              "short_shares": -0.04642582005433238,
+              "buy_call": 1.8715115397960511,
+              "buy_put": -1.0,
+              "covered_call": 0.027937739217411925,
+              "covered_put": -0.0400561922275625,
+              "call_spread": 1.3874756524487146,
+              "short_stock_plus_call_hedge": -0.016167728881086026,
+              "long_straddle": 0.5400285696173565
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              1.8715115397960511
+            ]
+          },
+          {
+            "ticker": "COST",
+            "action": "Buy",
+            "target_weight": 0.04638412608511034,
+            "confidence_score": 0.46282511454739306,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund COST partly with short EOG",
+            "actual_return": -0.021854743221818684,
+            "weighted_return": -0.0010137131651585484,
+            "scenario_returns": {
+              "buy_shares": -0.021854743221818684,
+              "short_shares": 0.021854743221818684,
+              "buy_call": -1.0,
+              "buy_put": 0.6164717544967372,
+              "covered_call": -0.014331491142157794,
+              "covered_put": 0.024503520875560812,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.006145334696693424,
+              "long_straddle": -0.25230363995807603
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              0.6164717544967372
+            ]
+          },
+          {
+            "ticker": "CME",
+            "action": "Buy",
+            "target_weight": 0.04638350241350689,
+            "confidence_score": 0.4628188914942568,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund CME partly with short EOG",
+            "actual_return": -0.0018482424894146199,
+            "weighted_return": -8.5727959968509e-05,
+            "scenario_returns": {
+              "buy_shares": -0.0018482424894146199,
+              "short_shares": 0.0018482424894146199,
+              "buy_call": -1.0,
+              "buy_put": -0.9124425849029913,
+              "covered_call": 0.012787587948545967,
+              "covered_put": 0.014492629306050608,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.021450058348667717,
+              "long_straddle": -0.9583796858791781
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.014492629306050608
+            ]
+          },
+          {
+            "ticker": "JPM",
+            "action": "Buy",
+            "target_weight": 0.04638344285404442,
+            "confidence_score": 0.46281829720441314,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund JPM partly with short EOG",
+            "actual_return": 0.09638087183282251,
+            "weighted_return": 0.004470476660880703,
+            "scenario_returns": {
+              "buy_shares": 0.09638087183282251,
+              "short_shares": -0.09638087183282251,
+              "buy_call": 4.434448386268171,
+              "buy_put": -1.0,
+              "covered_call": 0.02937453757258135,
+              "covered_put": -0.0886858897230048,
+              "call_spread": 1.4254592433006423,
+              "short_stock_plus_call_hedge": -0.017735171075754286,
+              "long_straddle": 1.895976180069197
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              4.434448386268171
+            ]
+          },
+          {
+            "ticker": "AMZN",
+            "action": "Buy",
+            "target_weight": 0.04638324925454288,
+            "confidence_score": 0.46281636545062066,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund AMZN partly with short EOG",
+            "actual_return": 0.19377954715103263,
+            "weighted_return": 0.008988125035938791,
+            "scenario_returns": {
+              "buy_shares": 0.19377954715103263,
+              "short_shares": -0.19377954715103263,
+              "buy_call": 5.4023056004524665,
+              "buy_put": -1.0,
+              "covered_call": 0.04141535037875535,
+              "covered_put": -0.17464392607044651,
+              "call_spread": 1.3009237819054176,
+              "short_stock_plus_call_hedge": -0.030267150499241696,
+              "long_straddle": 2.3212753725261037
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              5.4023056004524665
+            ]
+          },
+          {
+            "ticker": "MS",
+            "action": "Buy",
+            "target_weight": 0.04638294521462916,
+            "confidence_score": 0.46281333171214645,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund MS partly with short EOG",
+            "actual_return": 0.15766875039464545,
+            "weighted_return": 0.0073131410116138796,
+            "scenario_returns": {
+              "buy_shares": 0.15766875039464545,
+              "short_shares": -0.15766875039464545,
+              "buy_call": 5.354651767251361,
+              "buy_put": -1.0,
+              "covered_call": 0.036095290326290205,
+              "covered_put": -0.1436345404821615,
+              "call_spread": 1.4086773064675193,
+              "short_stock_plus_call_hedge": -0.024811548479680673,
+              "long_straddle": 2.3239805475212436
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              5.354651767251361
+            ]
+          },
+          {
+            "ticker": "UNH",
+            "action": "Buy",
+            "target_weight": 0.04638249571010316,
+            "confidence_score": 0.4628088465142718,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund UNH partly with short EOG",
+            "actual_return": 0.19974024981855676,
+            "weighted_return": 0.009264451280344142,
+            "scenario_returns": {
+              "buy_shares": 0.19974024981855676,
+              "short_shares": -0.19974024981855676,
+              "buy_call": 7.714548864351304,
+              "buy_put": -1.0,
+              "covered_call": 0.03788688953911892,
+              "covered_put": -0.18926974360377175,
+              "call_spread": 1.597262550175924,
+              "short_stock_plus_call_hedge": -0.02292032013678147,
+              "long_straddle": 3.5758186916736805
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              7.714548864351304
+            ]
+          },
+          {
+            "ticker": "LLY",
+            "action": "Buy",
+            "target_weight": 0.0463821518049759,
+            "confidence_score": 0.46280541499699746,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund LLY partly with short EOG",
+            "actual_return": 0.04840801687287821,
+            "weighted_return": 0.002245267987175672,
+            "scenario_returns": {
+              "buy_shares": 0.04840801687287821,
+              "short_shares": -0.04840801687287821,
+              "buy_call": 0.7993037358141666,
+              "buy_put": -1.0,
+              "covered_call": 0.04638626423953555,
+              "covered_put": -0.036705019447644524,
+              "call_spread": 1.6860130161004072,
+              "short_stock_plus_call_hedge": -0.02690374943893179,
+              "long_straddle": -0.06218943055982935
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.6860130161004072
+            ]
+          },
+          {
+            "ticker": "GS",
+            "action": "Buy",
+            "target_weight": 0.04638196685353302,
+            "confidence_score": 0.46280356953433677,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund GS partly with short EOG",
+            "actual_return": 0.1263372956909361,
+            "weighted_return": 0.005859772261101999,
+            "scenario_returns": {
+              "buy_shares": 0.1263372956909361,
+              "short_shares": -0.1263372956909361,
+              "buy_call": 3.6068395044410173,
+              "buy_put": -1.0,
+              "covered_call": 0.05087694779360846,
+              "covered_put": -0.11586078696227649,
+              "call_spread": 1.821737981187355,
+              "short_stock_plus_call_hedge": -0.02742385437329571,
+              "long_straddle": 1.399189267789649
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.6068395044410173
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

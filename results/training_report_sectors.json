@@ -1,0 +1,146 @@
+{
+  "tickers_evaluated": 5,
+  "tickers_degrading": [],
+  "results": [
+    {
+      "ticker": "AAPL",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.3106658070995755,
+        "direction_accuracy": 0.47317073170731705
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 47.32% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "regime_vix_high": 0.051116570830345154,
+        "gbm_p05_ret_5d": 0.035323843359947205,
+        "rel_momentum_5d": 0.033170588314533234,
+        "regime_vix_medium": 0.03195566684007645,
+        "cpi": 0.029784873127937317,
+        "atr_14": 0.028205187991261482,
+        "vol_20d": 0.028193287551403046,
+        "gbm_exp_ret_5d": 0.027187995612621307,
+        "macdhist": 0.02680639922618866,
+        "fed_funds": 0.02633366547524929,
+        "gbm_exp_ret_1d": 0.02598959021270275,
+        "regime_bear": 0.025928445160388947,
+        "macd": 0.022705597802996635,
+        "gbm_prob_up_1d": 0.022433631122112274,
+        "ret_5d": 0.022364409640431404
+      }
+    },
+    {
+      "ticker": "XLK",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.5836684908898949,
+        "direction_accuracy": 0.4585365853658536
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 45.85% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "gbm_exp_ret_5d": 0.06317243725061417,
+        "gbm_sig_60d": 0.03601889684796333,
+        "vol_ratio_10_60": 0.035053037106990814,
+        "bull_streak": 0.03504050150513649,
+        "gbm_mu_60d": 0.03178280219435692,
+        "mfi14": 0.02998330630362034,
+        "gbm_p95_ret_1d": 0.029795529320836067,
+        "atr_14": 0.028959697112441063,
+        "oas": 0.028339553624391556,
+        "gbm_prob_up_5d": 0.027690207585692406,
+        "vix": 0.025695960968732834,
+        "gbm_prob_up_1d": 0.02567967027425766,
+        "beta_60_spx": 0.024461274966597557,
+        "atr_pct_14": 0.02441788837313652,
+        "vol_10d": 0.02386588789522648
+      }
+    },
+    {
+      "ticker": "JPM",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.42294479799546103,
+        "direction_accuracy": 0.47560975609756095
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 47.56% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "gbm_mu_60d": 0.03511977195739746,
+        "gbm_exp_ret_5d": 0.034789346158504486,
+        "macdsignal": 0.03269995003938675,
+        "regime_bull": 0.03200984746217728,
+        "fed_funds": 0.03099672868847847,
+        "gbm_exp_ret_1d": 0.030445154756307602,
+        "cpi": 0.03020343743264675,
+        "beta_60_spx": 0.030142035335302353,
+        "gbm_p05_ret_5d": 0.02990279346704483,
+        "t10y": 0.028498508036136627,
+        "atr_14": 0.028000451624393463,
+        "gbm_prob_up_1d": 0.0274904016405344,
+        "corr_20_spx": 0.026820017024874687,
+        "gbm_p95_ret_5d": 0.02584674209356308,
+        "gbm_p95_ret_1d": 0.02500060759484768
+      }
+    },
+    {
+      "ticker": "XOM",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.389583121710523,
+        "direction_accuracy": 0.5048780487804878
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 50.49% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "gbm_exp_ret_5d": 0.034522172063589096,
+        "beta_60_spx": 0.03427088260650635,
+        "cpi": 0.032311614602804184,
+        "rsi14": 0.029689807444810867,
+        "atr_14": 0.028103657066822052,
+        "oas": 0.02747269906103611,
+        "vol_60d": 0.027255868539214134,
+        "ret_5d": 0.027081217616796494,
+        "gbm_exp_ret_1d": 0.026716167107224464,
+        "macdhist": 0.02635950781404972,
+        "ret_20d": 0.026311120018363,
+        "fed_funds": 0.025936415418982506,
+        "bb_width": 0.02453671768307686,
+        "regime_bear": 0.024415388703346252,
+        "gbm_p95_ret_1d": 0.02421635016798973
+      }
+    },
+    {
+      "ticker": "UNH",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.24615227647575794,
+        "direction_accuracy": 0.4414634146341464
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 44.15% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "regime_bull": 0.09158008545637131,
+        "bb_width": 0.047298792749643326,
+        "gbm_p05_ret_1d": 0.0409386120736599,
+        "oas": 0.033532995730638504,
+        "atr_14": 0.033179327845573425,
+        "beta_60_spx": 0.03127998858690262,
+        "gbm_sig_60d": 0.02897701784968376,
+        "mfi14": 0.026298560202121735,
+        "corr_20_spx": 0.02551053836941719,
+        "cumret_10d": 0.02537953294813633,
+        "macd": 0.024681810289621353,
+        "atr_pct_14": 0.02419423684477806,
+        "gbm_p95_ret_1d": 0.022834451869130135,
+        "gbm_p95_ret_5d": 0.020344600081443787,
+        "macdsignal": 0.020341645926237106
+      }
+    }
+  ]
+}

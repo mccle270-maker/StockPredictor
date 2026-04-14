@@ -1,0 +1,4789 @@
+{
+  "tickers_evaluated": 8,
+  "tickers_degrading": [],
+  "results": [
+    {
+      "ticker": "XOM",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.22976418968028386,
+        "direction_accuracy": 0.5756097560975609
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 57.56% vs baseline 0.00%; baseline Sharpe 0.00",
+      "asset_type": "stock",
+      "top_features": {
+        "fund_cash": 0.13880155980587006,
+        "fund_stockholders_equity": 0.10173548758029938,
+        "regime_bear": 0.09155509620904922,
+        "atr_14": 0.08296676725149155,
+        "oas": 0.08115025609731674,
+        "fund_net_income": 0.07878255099058151,
+        "rsi14": 0.07819970697164536,
+        "macd": 0.07216435670852661,
+        "gbm_mu_60d": 0.06975730508565903,
+        "fund_total_liabilities": 0.06926461309194565,
+        "fund_total_assets": 0.0680394098162651,
+        "bb_width": 0.06758283078670502
+      },
+      "feature_selection": {
+        "approved_features": [
+          "atr_14",
+          "rsi14",
+          "macd",
+          "bb_width",
+          "oas",
+          "fund_net_income",
+          "fund_total_liabilities",
+          "fund_cash",
+          "fund_total_assets",
+          "gbm_mu_60d",
+          "regime_bear",
+          "fund_stockholders_equity"
+        ],
+        "pre_permutation_approved_features": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "atr_pct_14",
+          "rsi14",
+          "macd",
+          "macdhist",
+          "bb_pctb",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bull",
+          "regime_bear",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "rel_momentum_5d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_cash",
+          "fund_net_income",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_total_assets",
+          "fund_current_assets",
+          "fund_total_liabilities",
+          "fund_current_liabilities",
+          "fund_stockholders_equity",
+          "fund_current_ratio",
+          "fund_debt_to_equity"
+        ],
+        "correlation_threshold": 0.9,
+        "correlation_dropped": [
+          "cumret_3d",
+          "cumret_5d",
+          "cumret_10d",
+          "macdsignal",
+          "high_low_ratio",
+          "gbm_sig_60d",
+          "gbm_prob_up_1d",
+          "gbm_exp_ret_1d",
+          "gbm_p05_ret_1d",
+          "gbm_p95_ret_1d",
+          "gbm_prob_up_5d",
+          "gbm_exp_ret_5d",
+          "gbm_p05_ret_5d",
+          "gbm_p95_ret_5d",
+          "fed_funds"
+        ],
+        "low_gain_threshold": 1e-06,
+        "low_gain_dropped": [
+          "regime_vix_high",
+          "fund_long_term_debt",
+          "fund_revenue",
+          "fund_shares_outstanding",
+          "fund_book_value_per_share"
+        ],
+        "holdout_rows": 100,
+        "permutation_edge_dropped": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_pct_14",
+          "macdhist",
+          "bb_pctb",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "regime_bull",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "rel_momentum_5d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_current_assets",
+          "fund_current_liabilities",
+          "fund_current_ratio",
+          "fund_debt_to_equity"
+        ],
+        "gain_ranking": [
+          {
+            "feature": "rsi14",
+            "gain": 0.054439421743154526
+          },
+          {
+            "feature": "fund_cash",
+            "gain": 0.054306820034980774
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.04758928716182709
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.042819056659936905
+          },
+          {
+            "feature": "regime_bear",
+            "gain": 0.03858363628387451
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "gain": 0.034339871257543564
+          },
+          {
+            "feature": "fund_stockholders_equity",
+            "gain": 0.030794041231274605
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.028490614145994186
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.028147485107183456
+          },
+          {
+            "feature": "daily_range",
+            "gain": 0.026689689606428146
+          },
+          {
+            "feature": "ret_5d",
+            "gain": 0.026455296203494072
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.02479940466582775
+          },
+          {
+            "feature": "oas",
+            "gain": 0.0246887244284153
+          },
+          {
+            "feature": "macd",
+            "gain": 0.023381032049655914
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.022299280390143394
+          },
+          {
+            "feature": "fund_net_income",
+            "gain": 0.02157452329993248
+          },
+          {
+            "feature": "vix",
+            "gain": 0.02121691219508648
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "gain": 0.020860400050878525
+          },
+          {
+            "feature": "atr_14",
+            "gain": 0.020618513226509094
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.020156294107437134
+          }
+        ],
+        "permutation_ranking": [
+          {
+            "feature": "atr_14",
+            "gain": 0.020618513226509094,
+            "permutation_mse_impact": 5.371378310681492e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0251422319406025,
+            "rmse_increase": 0.00032533860071863596,
+            "edge_score": 0.025467570541321136
+          },
+          {
+            "feature": "oas",
+            "gain": 0.0246887244284153,
+            "permutation_mse_impact": 2.6776300381899098e-06,
+            "accuracy_drop": 0.010000000000000009,
+            "r2_drop": 0.01249554412700693,
+            "rmse_increase": 0.0001619800277000566,
+            "edge_score": 0.022657524154706996
+          },
+          {
+            "feature": "fund_net_income",
+            "gain": 0.02157452329993248,
+            "permutation_mse_impact": 3.872052096101555e-06,
+            "accuracy_drop": 0.020000000000000018,
+            "r2_drop": 0.001956712786960413,
+            "rmse_increase": 2.540282366458868e-05,
+            "edge_score": 0.02198211561062502
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.028490614145994186,
+            "permutation_mse_impact": -4.290397002024073e-06,
+            "accuracy_drop": 0.020000000000000018,
+            "r2_drop": 0.0004005562600035706,
+            "rmse_increase": 5.201330547904837e-06,
+            "edge_score": 0.020405757590551493
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.054439421743154526,
+            "permutation_mse_impact": -6.98637974909995e-05,
+            "accuracy_drop": 0.010000000000000009,
+            "r2_drop": -0.02242605932971342,
+            "rmse_increase": -0.000292159327324272,
+            "edge_score": 0.010000000000000009
+          },
+          {
+            "feature": "macd",
+            "gain": 0.023381032049655914,
+            "permutation_mse_impact": -7.316811795326002e-05,
+            "accuracy_drop": 0.010000000000000009,
+            "r2_drop": -0.053748338062577394,
+            "rmse_increase": -0.0007033921503177901,
+            "edge_score": 0.010000000000000009
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "gain": 0.034339871257543564,
+            "permutation_mse_impact": 4.895508059079602e-07,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0007030227930526767,
+            "rmse_increase": 9.128547261851028e-06,
+            "edge_score": 0.0007121513403145277
+          },
+          {
+            "feature": "fund_cash",
+            "gain": 0.054306820034980774,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.04758928716182709,
+            "permutation_mse_impact": -2.1741461884473845e-07,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.042819056659936905,
+            "permutation_mse_impact": -7.452166044021073e-05,
+            "accuracy_drop": -0.010000000000000009,
+            "r2_drop": -0.03933706111586077,
+            "rmse_increase": -0.0005137202113613057,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "regime_bear",
+            "gain": 0.03858363628387451,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_stockholders_equity",
+            "gain": 0.030794041231274605,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.028147485107183456,
+            "permutation_mse_impact": 4.718248813757181e-06,
+            "accuracy_drop": -0.010000000000000009,
+            "r2_drop": -0.002358835322791686,
+            "rmse_increase": -3.064213169291785e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "daily_range",
+            "gain": 0.026689689606428146,
+            "permutation_mse_impact": 6.1940827601673736e-06,
+            "accuracy_drop": -0.02999999999999997,
+            "r2_drop": -0.006937700643717681,
+            "rmse_increase": -9.018205861672374e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "ret_5d",
+            "gain": 0.026455296203494072,
+            "permutation_mse_impact": -1.1695276650511982e-05,
+            "accuracy_drop": -0.020000000000000018,
+            "r2_drop": -0.00413350567292059,
+            "rmse_increase": -5.3709313418810745e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.02479940466582775,
+            "permutation_mse_impact": 2.2188147941958407e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.001729701796679528,
+            "rmse_increase": -2.2467446461872653e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.022299280390143394,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vix",
+            "gain": 0.02121691219508648,
+            "permutation_mse_impact": 9.886867553989333e-07,
+            "accuracy_drop": -0.020000000000000018,
+            "r2_drop": -0.005255588976518011,
+            "rmse_increase": -6.830018281613753e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "gain": 0.020860400050878525,
+            "permutation_mse_impact": -2.2538378419347493e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0078923192381668,
+            "rmse_increase": -0.00010260495926194685,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.020156294107437134,
+            "permutation_mse_impact": -1.5250134297951565e-05,
+            "accuracy_drop": -0.02999999999999997,
+            "r2_drop": -0.021281131875059645,
+            "rmse_increase": -0.00027719804616897076,
+            "edge_score": 0.0
+          }
+        ],
+        "shap_ranking": [
+          {
+            "feature": "gbm_mu_60d",
+            "mean_abs_shap": 0.006238826084882021
+          },
+          {
+            "feature": "rsi14",
+            "mean_abs_shap": 0.005317556671798229
+          },
+          {
+            "feature": "macd",
+            "mean_abs_shap": 0.004662288352847099
+          },
+          {
+            "feature": "daily_range",
+            "mean_abs_shap": 0.0026627066545188427
+          },
+          {
+            "feature": "ret_20d",
+            "mean_abs_shap": 0.0017437714850530028
+          },
+          {
+            "feature": "ret_5d",
+            "mean_abs_shap": 0.0015081160236150026
+          },
+          {
+            "feature": "atr_14",
+            "mean_abs_shap": 0.001471489085815847
+          },
+          {
+            "feature": "bb_width",
+            "mean_abs_shap": 0.0013454988365992904
+          },
+          {
+            "feature": "vol_20d",
+            "mean_abs_shap": 0.0012718752259388566
+          },
+          {
+            "feature": "fund_net_income",
+            "mean_abs_shap": 0.0007963916868902743
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "mean_abs_shap": 0.000772105238866061
+          },
+          {
+            "feature": "vix",
+            "mean_abs_shap": 0.0007417025626637042
+          },
+          {
+            "feature": "cpi",
+            "mean_abs_shap": 0.0006948198424652219
+          },
+          {
+            "feature": "fund_cash",
+            "mean_abs_shap": 0.0006673426833003759
+          },
+          {
+            "feature": "oas",
+            "mean_abs_shap": 0.0005237484583631158
+          },
+          {
+            "feature": "regime_bear",
+            "mean_abs_shap": 0.0004307356139179319
+          },
+          {
+            "feature": "vol_60d",
+            "mean_abs_shap": 0.0003382078430149704
+          },
+          {
+            "feature": "fund_total_assets",
+            "mean_abs_shap": 9.136438166024163e-05
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "mean_abs_shap": 4.8732050345279276e-05
+          },
+          {
+            "feature": "fund_stockholders_equity",
+            "mean_abs_shap": 1.805350257200189e-05
+          }
+        ],
+        "feature_family_summary": {
+          "families": [
+            {
+              "family": "price_technical",
+              "approved_count": 4,
+              "avg_gain": 0.03173239529132843,
+              "avg_edge_score": 0.01646833203296816,
+              "avg_abs_shap": 0.0031992082367651165,
+              "top_features": [
+                "atr_14",
+                "bb_width",
+                "rsi14",
+                "macd"
+              ]
+            },
+            {
+              "family": "macro",
+              "approved_count": 2,
+              "avg_gain": 0.031636180356144905,
+              "avg_edge_score": 0.011328762077353498,
+              "avg_abs_shap": 0.00047724203614052385,
+              "top_features": [
+                "oas",
+                "regime_bear"
+              ]
+            },
+            {
+              "family": "fundamentals",
+              "approved_count": 5,
+              "avg_gain": 0.037720908597111705,
+              "avg_edge_score": 0.00453885339018791,
+              "avg_abs_shap": 0.0003243768609536346,
+              "top_features": [
+                "fund_net_income",
+                "fund_total_liabilities",
+                "fund_cash",
+                "fund_total_assets",
+                "fund_stockholders_equity"
+              ]
+            },
+            {
+              "family": "model_context",
+              "approved_count": 1,
+              "avg_gain": 0.042819056659936905,
+              "avg_edge_score": 0.0,
+              "avg_abs_shap": 0.006238826084882021,
+              "top_features": [
+                "gbm_mu_60d"
+              ]
+            }
+          ],
+          "top_family": "price_technical",
+          "approved_feature_count": 12
+        }
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T20:05:06.922180",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T20:05:07.177843",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 496,
+            "feature_columns": 68,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 15,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "SLB",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": 0.024174838796123522,
+        "direction_accuracy": 0.6024390243902439
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 60.24% vs baseline 0.00%; baseline Sharpe 0.00",
+      "asset_type": "stock",
+      "top_features": {
+        "macd": 0.11644129455089569,
+        "fund_eps_basic": 0.10452631115913391,
+        "term_spread": 0.10070013254880905,
+        "bb_width": 0.09011141210794449,
+        "vol_20d": 0.08542332053184509,
+        "fund_total_assets": 0.08451517671346664,
+        "fund_current_assets": 0.08320450037717819,
+        "rsi14": 0.08042018115520477,
+        "fund_current_ratio": 0.0734306275844574,
+        "atr_pct_14": 0.07187661528587341,
+        "fund_total_liabilities": 0.057473886758089066,
+        "bull_streak": 0.05187654495239258
+      },
+      "feature_selection": {
+        "approved_features": [
+          "rsi14",
+          "macd",
+          "term_spread",
+          "fund_total_assets",
+          "fund_total_liabilities",
+          "fund_current_ratio",
+          "fund_current_assets",
+          "bb_width",
+          "bull_streak",
+          "atr_pct_14",
+          "fund_eps_basic",
+          "vol_20d"
+        ],
+        "pre_permutation_approved_features": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "atr_pct_14",
+          "rsi14",
+          "macd",
+          "macdhist",
+          "bb_pctb",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bear",
+          "regime_vix_medium",
+          "bull_streak",
+          "rel_strength_1d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_net_income",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_total_assets",
+          "fund_current_assets",
+          "fund_total_liabilities",
+          "fund_current_liabilities",
+          "fund_stockholders_equity",
+          "fund_current_ratio"
+        ],
+        "correlation_threshold": 0.9,
+        "correlation_dropped": [
+          "cumret_3d",
+          "cumret_5d",
+          "cumret_10d",
+          "macdsignal",
+          "high_low_ratio",
+          "gbm_sig_60d",
+          "gbm_prob_up_1d",
+          "gbm_exp_ret_1d",
+          "gbm_p05_ret_1d",
+          "gbm_p95_ret_1d",
+          "gbm_prob_up_5d",
+          "gbm_exp_ret_5d",
+          "gbm_p05_ret_5d",
+          "gbm_p95_ret_5d",
+          "fed_funds",
+          "rel_momentum_5d"
+        ],
+        "low_gain_threshold": 1e-06,
+        "low_gain_dropped": [
+          "regime_bull",
+          "regime_vix_low",
+          "regime_vix_high",
+          "bear_streak",
+          "fund_shares_outstanding",
+          "fund_book_value_per_share"
+        ],
+        "holdout_rows": 99,
+        "permutation_edge_dropped": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "macdhist",
+          "bb_pctb",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bear",
+          "regime_vix_medium",
+          "rel_strength_1d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_net_income",
+          "fund_eps_diluted",
+          "fund_current_liabilities",
+          "fund_stockholders_equity"
+        ],
+        "gain_ranking": [
+          {
+            "feature": "fund_current_ratio",
+            "gain": 0.07165464758872986
+          },
+          {
+            "feature": "macd",
+            "gain": 0.06914971768856049
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.05273863300681114
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.04619801789522171
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.044876258820295334
+          },
+          {
+            "feature": "bull_streak",
+            "gain": 0.03937011957168579
+          },
+          {
+            "feature": "atr_pct_14",
+            "gain": 0.035834457725286484
+          },
+          {
+            "feature": "fund_eps_basic",
+            "gain": 0.03378347307443619
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.02853303961455822
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.027315422892570496
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "gain": 0.024909822270274162
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.024896975606679916
+          },
+          {
+            "feature": "term_spread",
+            "gain": 0.02485664002597332
+          },
+          {
+            "feature": "fund_net_income",
+            "gain": 0.024155279621481895
+          },
+          {
+            "feature": "corr_20_spx",
+            "gain": 0.023258648812770844
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.022835254669189453
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "gain": 0.021765466779470444
+          },
+          {
+            "feature": "fund_stockholders_equity",
+            "gain": 0.02131206914782524
+          },
+          {
+            "feature": "atr_14",
+            "gain": 0.021278545260429382
+          },
+          {
+            "feature": "vol_10d",
+            "gain": 0.02085133083164692
+          }
+        ],
+        "permutation_ranking": [
+          {
+            "feature": "macd",
+            "gain": 0.06914971768856049,
+            "permutation_mse_impact": 0.0001593218555609694,
+            "accuracy_drop": -0.030303030303030276,
+            "r2_drop": 0.07494450493854998,
+            "rmse_increase": 0.001683503066245047,
+            "edge_score": 0.07662800800479502
+          },
+          {
+            "feature": "term_spread",
+            "gain": 0.02485664002597332,
+            "permutation_mse_impact": 1.633036133530212e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0012521323748442281,
+            "rmse_increase": 2.852202350654698e-05,
+            "edge_score": 0.001280654398350775
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.05273863300681114,
+            "permutation_mse_impact": -5.424601094362715e-05,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": 0.00031721777703030973,
+            "rmse_increase": 7.227133584412904e-06,
+            "edge_score": 0.00032444491061472264
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "gain": 0.021765466779470444,
+            "permutation_mse_impact": -3.395885785320747e-07,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.00016697874461790718,
+            "rmse_increase": 3.804366697536532e-06,
+            "edge_score": 0.00017078311131544371
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.022835254669189453,
+            "permutation_mse_impact": 2.3423773298890916e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.00015635655585333197,
+            "rmse_increase": 3.562362964525112e-06,
+            "edge_score": 0.00015991891881785708
+          },
+          {
+            "feature": "fund_current_ratio",
+            "gain": 0.07165464758872986,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.04619801789522171,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.044876258820295334,
+            "permutation_mse_impact": -0.00019632035038852054,
+            "accuracy_drop": -0.0505050505050505,
+            "r2_drop": -0.08773210457494685,
+            "rmse_increase": -0.002034024329833267,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "bull_streak",
+            "gain": 0.03937011957168579,
+            "permutation_mse_impact": -3.2558353249730054e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0022161637078008667,
+            "rmse_increase": -5.0515338500589646e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "atr_pct_14",
+            "gain": 0.035834457725286484,
+            "permutation_mse_impact": -6.295178725000865e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.02288210495529075,
+            "rmse_increase": -0.0005236795752669582,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_eps_basic",
+            "gain": 0.03378347307443619,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.02853303961455822,
+            "permutation_mse_impact": -4.072065372652048e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.018912026549102956,
+            "rmse_increase": -0.00043248419142116745,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.027315422892570496,
+            "permutation_mse_impact": -2.9848261258217172e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.005713457089633334,
+            "rmse_increase": -0.0001303211099102225,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "gain": 0.024909822270274162,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.024896975606679916,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_net_income",
+            "gain": 0.024155279621481895,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "corr_20_spx",
+            "gain": 0.023258648812770844,
+            "permutation_mse_impact": -3.714234720457064e-05,
+            "accuracy_drop": -0.010101010101010055,
+            "r2_drop": -0.018391210578258654,
+            "rmse_increase": -0.00042053124580356677,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_stockholders_equity",
+            "gain": 0.02131206914782524,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "atr_14",
+            "gain": 0.021278545260429382,
+            "permutation_mse_impact": -3.3725445467169215e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.009399572122575917,
+            "rmse_increase": -0.00021455310246026177,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_10d",
+            "gain": 0.02085133083164692,
+            "permutation_mse_impact": -5.0623341215883315e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0012274629638640011,
+            "rmse_increase": -2.7973493974355057e-05,
+            "edge_score": 0.0
+          }
+        ],
+        "shap_ranking": [
+          {
+            "feature": "macd",
+            "mean_abs_shap": 0.011786777526140213
+          },
+          {
+            "feature": "bb_width",
+            "mean_abs_shap": 0.007015003822743893
+          },
+          {
+            "feature": "rsi14",
+            "mean_abs_shap": 0.003512683557346463
+          },
+          {
+            "feature": "cpi",
+            "mean_abs_shap": 0.0021245076786726713
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "mean_abs_shap": 0.002016726415604353
+          },
+          {
+            "feature": "corr_20_spx",
+            "mean_abs_shap": 0.0019906060770154
+          },
+          {
+            "feature": "term_spread",
+            "mean_abs_shap": 0.0017252672696486115
+          },
+          {
+            "feature": "atr_pct_14",
+            "mean_abs_shap": 0.0014799097552895546
+          },
+          {
+            "feature": "vol_20d",
+            "mean_abs_shap": 0.0009920060401782393
+          },
+          {
+            "feature": "vol_10d",
+            "mean_abs_shap": 0.0005967668839730322
+          },
+          {
+            "feature": "fund_total_assets",
+            "mean_abs_shap": 0.000563791545573622
+          },
+          {
+            "feature": "fund_net_income",
+            "mean_abs_shap": 0.0005187377682887018
+          },
+          {
+            "feature": "atr_14",
+            "mean_abs_shap": 0.0003616604662965983
+          },
+          {
+            "feature": "fund_current_assets",
+            "mean_abs_shap": 0.00023404772218782455
+          },
+          {
+            "feature": "fund_eps_basic",
+            "mean_abs_shap": 0.0001713806123007089
+          },
+          {
+            "feature": "bull_streak",
+            "mean_abs_shap": 0.00014318188186734915
+          },
+          {
+            "feature": "fund_stockholders_equity",
+            "mean_abs_shap": 0.00014155609824229032
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "mean_abs_shap": 0.00012431568757165223
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "mean_abs_shap": 9.199989290209487e-05
+          },
+          {
+            "feature": "fund_current_ratio",
+            "mean_abs_shap": 1.077793785952963e-05
+          }
+        ],
+        "feature_family_summary": {
+          "families": [
+            {
+              "family": "price_technical",
+              "approved_count": 6,
+              "avg_gain": 0.04508370440453291,
+              "avg_edge_score": 0.01282540881923496,
+              "avg_abs_shap": 0.004154927097260952,
+              "top_features": [
+                "macd",
+                "rsi14",
+                "bb_width",
+                "bull_streak",
+                "atr_pct_14"
+              ]
+            },
+            {
+              "family": "macro",
+              "approved_count": 1,
+              "avg_gain": 0.02485664002597332,
+              "avg_edge_score": 0.001280654398350775,
+              "avg_abs_shap": 0.0017252672696486115,
+              "top_features": [
+                "term_spread"
+              ]
+            },
+            {
+              "family": "fundamentals",
+              "approved_count": 5,
+              "avg_gain": 0.03924737200140953,
+              "avg_edge_score": 6.614040602666016e-05,
+              "avg_abs_shap": 0.00021439954216475598,
+              "top_features": [
+                "fund_total_liabilities",
+                "fund_total_assets",
+                "fund_current_ratio",
+                "fund_current_assets",
+                "fund_eps_basic"
+              ]
+            }
+          ],
+          "top_family": "price_technical",
+          "approved_feature_count": 12
+        }
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T20:05:12.558799",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T20:05:12.681196",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 495,
+            "feature_columns": 64,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 11,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "MPC",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.11555424967297553,
+        "direction_accuracy": 0.6195121951219512
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 61.95% vs baseline 0.00%; baseline Sharpe 0.00",
+      "asset_type": "stock",
+      "top_features": {
+        "fund_net_income": 0.12478937208652496,
+        "bb_width": 0.1015402302145958,
+        "macd": 0.10100970417261124,
+        "vol_20d": 0.09160295128822327,
+        "vix": 0.09027283638715744,
+        "beta_60_spx": 0.09005313366651535,
+        "gbm_mu_60d": 0.07823703438043594,
+        "corr_20_spx": 0.07719074934720993,
+        "adx_14": 0.07108356803655624,
+        "mfi14": 0.06072915345430374,
+        "oas": 0.05949239805340767,
+        "atr_14": 0.0539989098906517
+      },
+      "feature_selection": {
+        "approved_features": [
+          "vol_20d",
+          "atr_14",
+          "macd",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "gbm_mu_60d",
+          "vix",
+          "oas",
+          "corr_20_spx",
+          "fund_net_income",
+          "beta_60_spx"
+        ],
+        "pre_permutation_approved_features": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "atr_pct_14",
+          "rsi14",
+          "macd",
+          "bb_pctb",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bull",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_stockholders_equity",
+          "fund_cash",
+          "fund_net_income",
+          "fund_total_assets",
+          "fund_current_assets",
+          "fund_total_liabilities",
+          "fund_current_liabilities",
+          "fund_current_ratio"
+        ],
+        "correlation_threshold": 0.9,
+        "correlation_dropped": [
+          "cumret_3d",
+          "cumret_5d",
+          "cumret_10d",
+          "macdsignal",
+          "macdhist",
+          "high_low_ratio",
+          "gbm_sig_60d",
+          "gbm_prob_up_1d",
+          "gbm_exp_ret_1d",
+          "gbm_p05_ret_1d",
+          "gbm_p95_ret_1d",
+          "gbm_prob_up_5d",
+          "gbm_exp_ret_5d",
+          "gbm_p05_ret_5d",
+          "gbm_p95_ret_5d",
+          "fed_funds",
+          "rel_momentum_5d"
+        ],
+        "low_gain_threshold": 1e-06,
+        "low_gain_dropped": [
+          "regime_bear",
+          "regime_vix_high",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_operating_income",
+          "fund_long_term_debt",
+          "fund_debt_to_equity"
+        ],
+        "holdout_rows": 99,
+        "permutation_edge_dropped": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_pct_14",
+          "rsi14",
+          "bb_pctb",
+          "close_position",
+          "daily_range",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "regime_bull",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "fund_stockholders_equity",
+          "fund_cash",
+          "fund_total_assets",
+          "fund_current_assets",
+          "fund_total_liabilities",
+          "fund_current_liabilities",
+          "fund_current_ratio"
+        ],
+        "gain_ranking": [
+          {
+            "feature": "vix",
+            "gain": 0.07608985900878906
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.056891314685344696
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.05580657720565796
+          },
+          {
+            "feature": "macd",
+            "gain": 0.05087311938405037
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.03944512829184532
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.0342327319085598
+          },
+          {
+            "feature": "oas",
+            "gain": 0.03184106945991516
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.030570467934012413
+          },
+          {
+            "feature": "term_spread",
+            "gain": 0.030208241194486618
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.030033579096198082
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "gain": 0.027593309059739113
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.025471556931734085
+          },
+          {
+            "feature": "adx_14",
+            "gain": 0.02383068948984146
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "gain": 0.023347510024905205
+          },
+          {
+            "feature": "fund_net_income",
+            "gain": 0.022965027019381523
+          },
+          {
+            "feature": "corr_20_spx",
+            "gain": 0.022445471957325935
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.02233513817191124
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.022313538938760757
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.022135499864816666
+          },
+          {
+            "feature": "atr_14",
+            "gain": 0.02209082990884781
+          }
+        ],
+        "permutation_ranking": [
+          {
+            "feature": "vix",
+            "gain": 0.07608985900878906,
+            "permutation_mse_impact": -6.608725897001323e-07,
+            "accuracy_drop": 0.11111111111111116,
+            "r2_drop": 0.0392823466493466,
+            "rmse_increase": 0.0009870280172572035,
+            "edge_score": 0.15138048577771496
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.025471556931734085,
+            "permutation_mse_impact": 0.0001127442096432881,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": 0.03575937190082912,
+            "rmse_increase": 0.0008992039198800206,
+            "edge_score": 0.05686059602272936
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.030570467934012413,
+            "permutation_mse_impact": 5.3132701118161973e-05,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": 0.01637853360638508,
+            "rmse_increase": 0.00041362537823886464,
+            "edge_score": 0.03699417918664417
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.03944512829184532,
+            "permutation_mse_impact": 9.725691434006477e-05,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": 0.015158670001673702,
+            "rmse_increase": 0.0003829229339430834,
+            "edge_score": 0.035743613137637006
+          },
+          {
+            "feature": "macd",
+            "gain": 0.05087311938405037,
+            "permutation_mse_impact": 6.229257294083634e-05,
+            "accuracy_drop": 0.03030303030303033,
+            "r2_drop": 0.0015620497618265006,
+            "rmse_increase": 3.9579312298726466e-05,
+            "edge_score": 0.03190465937715556
+          },
+          {
+            "feature": "corr_20_spx",
+            "gain": 0.022445471957325935,
+            "permutation_mse_impact": 6.355206887665383e-05,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": 0.010792121250437159,
+            "rmse_increase": 0.0002728856467244592,
+            "edge_score": 0.03126702709918184
+          },
+          {
+            "feature": "adx_14",
+            "gain": 0.02383068948984146,
+            "permutation_mse_impact": 6.91171791143197e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.021025596249448553,
+            "rmse_increase": 0.000530434044527156,
+            "edge_score": 0.02155603029397571
+          },
+          {
+            "feature": "atr_14",
+            "gain": 0.02209082990884781,
+            "permutation_mse_impact": 7.061718598370959e-07,
+            "accuracy_drop": 0.010101010101010166,
+            "r2_drop": 0.004919923662369374,
+            "rmse_increase": 0.0001245672452896071,
+            "edge_score": 0.015145501008669147
+          },
+          {
+            "feature": "oas",
+            "gain": 0.03184106945991516,
+            "permutation_mse_impact": -2.023088428999417e-05,
+            "accuracy_drop": 0.010101010101010166,
+            "r2_drop": -0.005271690546520658,
+            "rmse_increase": -0.00013378051922698087,
+            "edge_score": 0.010101010101010166
+          },
+          {
+            "feature": "fund_net_income",
+            "gain": 0.022965027019381523,
+            "permutation_mse_impact": -1.8028470691754464e-06,
+            "accuracy_drop": 0.010101010101010166,
+            "r2_drop": -0.0004148793119829186,
+            "rmse_increase": -1.0516919388886548e-05,
+            "edge_score": 0.010101010101010166
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.030033579096198082,
+            "permutation_mse_impact": 1.1146112445461608e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0072621843552853615,
+            "rmse_increase": 0.00018377417933004847,
+            "edge_score": 0.00744595853461541
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.056891314685344696,
+            "permutation_mse_impact": -0.00025878997103167243,
+            "accuracy_drop": -0.010101010101010055,
+            "r2_drop": -0.0029591791023082514,
+            "rmse_increase": -7.505632329182776e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.05580657720565796,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.0342327319085598,
+            "permutation_mse_impact": -9.825614055371011e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0030159604335751045,
+            "rmse_increase": -7.649750003585476e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "term_spread",
+            "gain": 0.030208241194486618,
+            "permutation_mse_impact": 1.1433888573160554e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.00031703912982261606,
+            "rmse_increase": -8.036557497814734e-06,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "gain": 0.027593309059739113,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "gain": 0.023347510024905205,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.02233513817191124,
+            "permutation_mse_impact": -1.0329928113499143e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.006106794435400298,
+            "rmse_increase": -0.00015500235918053384,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.022313538938760757,
+            "permutation_mse_impact": -3.759829183708121e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0047879095772915825,
+            "rmse_increase": -0.00012149024391185093,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.022135499864816666,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          }
+        ],
+        "shap_ranking": [
+          {
+            "feature": "macd",
+            "mean_abs_shap": 0.008268906734883785
+          },
+          {
+            "feature": "beta_60_spx",
+            "mean_abs_shap": 0.008063770830631256
+          },
+          {
+            "feature": "vix",
+            "mean_abs_shap": 0.006848483812063932
+          },
+          {
+            "feature": "term_spread",
+            "mean_abs_shap": 0.005029715597629547
+          },
+          {
+            "feature": "adx_14",
+            "mean_abs_shap": 0.0024263360537588596
+          },
+          {
+            "feature": "bb_width",
+            "mean_abs_shap": 0.0023112022317945957
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "mean_abs_shap": 0.002022706437855959
+          },
+          {
+            "feature": "vol_60d",
+            "mean_abs_shap": 0.001684562535956502
+          },
+          {
+            "feature": "mfi14",
+            "mean_abs_shap": 0.0010602506808936596
+          },
+          {
+            "feature": "vol_20d",
+            "mean_abs_shap": 0.0010428974637761712
+          },
+          {
+            "feature": "cpi",
+            "mean_abs_shap": 0.0009770079050213099
+          },
+          {
+            "feature": "corr_20_spx",
+            "mean_abs_shap": 0.0006433954113163054
+          },
+          {
+            "feature": "rsi14",
+            "mean_abs_shap": 0.0006409500492736697
+          },
+          {
+            "feature": "ret_20d",
+            "mean_abs_shap": 0.0006372437346726656
+          },
+          {
+            "feature": "oas",
+            "mean_abs_shap": 0.0005687931552529335
+          },
+          {
+            "feature": "atr_14",
+            "mean_abs_shap": 0.0004984582774341106
+          },
+          {
+            "feature": "fund_net_income",
+            "mean_abs_shap": 0.000447402911959216
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "mean_abs_shap": 8.833756146486849e-05
+          },
+          {
+            "feature": "fund_total_assets",
+            "mean_abs_shap": 8.350726420758292e-05
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "mean_abs_shap": 6.101900726207532e-05
+          }
+        ],
+        "feature_family_summary": {
+          "families": [
+            {
+              "family": "macro",
+              "approved_count": 2,
+              "avg_gain": 0.05396546423435211,
+              "avg_edge_score": 0.08074074793936256,
+              "avg_abs_shap": 0.003708638483658433,
+              "top_features": [
+                "vix",
+                "oas"
+              ]
+            },
+            {
+              "family": "model_context",
+              "approved_count": 1,
+              "avg_gain": 0.03944512829184532,
+              "avg_edge_score": 0.035743613137637006,
+              "avg_abs_shap": 0.002022706437855959,
+              "top_features": [
+                "gbm_mu_60d"
+              ]
+            },
+            {
+              "family": "price_technical",
+              "approved_count": 6,
+              "avg_gain": 0.030478373790780704,
+              "avg_edge_score": 0.028317820737298226,
+              "avg_abs_shap": 0.002601341907090197,
+              "top_features": [
+                "bb_width",
+                "vol_20d",
+                "macd",
+                "adx_14",
+                "atr_14"
+              ]
+            },
+            {
+              "family": "relative_market",
+              "approved_count": 2,
+              "avg_gain": 0.039668393321335316,
+              "avg_edge_score": 0.01563351354959092,
+              "avg_abs_shap": 0.004353583120973781,
+              "top_features": [
+                "corr_20_spx",
+                "beta_60_spx"
+              ]
+            },
+            {
+              "family": "fundamentals",
+              "approved_count": 1,
+              "avg_gain": 0.022965027019381523,
+              "avg_edge_score": 0.010101010101010166,
+              "avg_abs_shap": 0.000447402911959216,
+              "top_features": [
+                "fund_net_income"
+              ]
+            }
+          ],
+          "top_family": "macro",
+          "approved_feature_count": 12
+        }
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T20:05:18.073331",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T20:05:18.191702",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 495,
+            "feature_columns": 66,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 13,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "EOG",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.17657901773881318,
+        "direction_accuracy": 0.5536585365853658
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 55.37% vs baseline 0.00%; baseline Sharpe 0.00",
+      "asset_type": "stock",
+      "top_features": {
+        "regime_bull": 0.18104331195354462,
+        "fund_cash": 0.12447445839643478,
+        "macd": 0.09367915987968445,
+        "bb_width": 0.08331674337387085,
+        "mfi14": 0.07621365785598755,
+        "corr_20_spx": 0.06924179196357727,
+        "vol_ratio_10_60": 0.06814663857221603,
+        "beta_60_spx": 0.0663440078496933,
+        "rel_momentum_5d": 0.06429997086524963,
+        "rsi14": 0.061213888227939606,
+        "vix": 0.060298290103673935,
+        "adx_14": 0.05172806605696678
+      },
+      "feature_selection": {
+        "approved_features": [
+          "vol_ratio_10_60",
+          "rsi14",
+          "macd",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "vix",
+          "rel_momentum_5d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "regime_bull",
+          "fund_cash"
+        ],
+        "pre_permutation_approved_features": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "rsi14",
+          "macd",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bull",
+          "regime_bear",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "rel_momentum_5d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_cash",
+          "fund_net_income",
+          "fund_revenue",
+          "fund_operating_income",
+          "fund_current_assets",
+          "fund_current_liabilities",
+          "fund_stockholders_equity",
+          "fund_current_ratio"
+        ],
+        "correlation_threshold": 0.9,
+        "correlation_dropped": [
+          "cumret_3d",
+          "cumret_5d",
+          "cumret_10d",
+          "atr_pct_14",
+          "macdsignal",
+          "macdhist",
+          "bb_pctb",
+          "high_low_ratio",
+          "gbm_sig_60d",
+          "gbm_prob_up_1d",
+          "gbm_exp_ret_1d",
+          "gbm_p05_ret_1d",
+          "gbm_p95_ret_1d",
+          "gbm_prob_up_5d",
+          "gbm_exp_ret_5d",
+          "gbm_p05_ret_5d",
+          "gbm_p95_ret_5d",
+          "fed_funds"
+        ],
+        "low_gain_threshold": 1e-06,
+        "low_gain_dropped": [
+          "regime_vix_high",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_total_assets"
+        ],
+        "holdout_rows": 99,
+        "permutation_edge_dropped": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "atr_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bear",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "fund_net_income",
+          "fund_revenue",
+          "fund_operating_income",
+          "fund_current_assets",
+          "fund_current_liabilities",
+          "fund_stockholders_equity",
+          "fund_current_ratio"
+        ],
+        "gain_ranking": [
+          {
+            "feature": "macd",
+            "gain": 0.056698694825172424
+          },
+          {
+            "feature": "regime_bull",
+            "gain": 0.052076034247875214
+          },
+          {
+            "feature": "fund_cash",
+            "gain": 0.04858064651489258
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "gain": 0.04257003217935562
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.03788096457719803
+          },
+          {
+            "feature": "unrate",
+            "gain": 0.035744912922382355
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "gain": 0.035723064094781876
+          },
+          {
+            "feature": "adx_14",
+            "gain": 0.03330066800117493
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.033099979162216187
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.03146130219101906
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.03141859546303749
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.03072962537407875
+          },
+          {
+            "feature": "vix",
+            "gain": 0.030578387901186943
+          },
+          {
+            "feature": "corr_20_spx",
+            "gain": 0.02791574038565159
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.027039317414164543
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.026828479021787643
+          },
+          {
+            "feature": "regime_bear",
+            "gain": 0.025361301377415657
+          },
+          {
+            "feature": "oas",
+            "gain": 0.023658469319343567
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.02312946505844593
+          },
+          {
+            "feature": "rel_momentum_5d",
+            "gain": 0.021277202293276787
+          }
+        ],
+        "permutation_ranking": [
+          {
+            "feature": "bb_width",
+            "gain": 0.03146130219101906,
+            "permutation_mse_impact": 7.570773538013615e-05,
+            "accuracy_drop": 0.04040404040404044,
+            "r2_drop": 0.08986633469082816,
+            "rmse_increase": 0.001201517593639019,
+            "edge_score": 0.13147189268850762
+          },
+          {
+            "feature": "macd",
+            "gain": 0.056698694825172424,
+            "permutation_mse_impact": -7.250894974974477e-06,
+            "accuracy_drop": 0.07070707070707072,
+            "r2_drop": -0.024542094285901372,
+            "rmse_increase": -0.0003335352132552774,
+            "edge_score": 0.07070707070707072
+          },
+          {
+            "feature": "corr_20_spx",
+            "gain": 0.02791574038565159,
+            "permutation_mse_impact": 1.1760896668549461e-05,
+            "accuracy_drop": 0.06060606060606061,
+            "r2_drop": -0.008635221204043253,
+            "rmse_increase": -0.00011708352052781229,
+            "edge_score": 0.06060606060606061
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "gain": 0.04257003217935562,
+            "permutation_mse_impact": -4.007679728982834e-05,
+            "accuracy_drop": 0.03030303030303033,
+            "r2_drop": -0.015622467147818675,
+            "rmse_increase": -0.00021203801563392244,
+            "edge_score": 0.03030303030303033
+          },
+          {
+            "feature": "adx_14",
+            "gain": 0.03330066800117493,
+            "permutation_mse_impact": -4.626412221089664e-06,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": 0.023545483590861505,
+            "rmse_increase": 0.00031776960289323086,
+            "edge_score": 0.023863253193754735
+          },
+          {
+            "feature": "rel_momentum_5d",
+            "gain": 0.021277202293276787,
+            "permutation_mse_impact": -1.7949350996952945e-05,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": -0.003391971850069009,
+            "rmse_increase": -4.595617733070545e-05,
+            "edge_score": 0.02020202020202022
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.03788096457719803,
+            "permutation_mse_impact": -4.380836681778244e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": -0.03732665981071914,
+            "rmse_increase": -0.0005082346642623983,
+            "edge_score": 0.01010101010101011
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.03141859546303749,
+            "permutation_mse_impact": -3.768591214746483e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": -0.01603271634064951,
+            "rmse_increase": -0.0002176191963748214,
+            "edge_score": 0.01010101010101011
+          },
+          {
+            "feature": "vix",
+            "gain": 0.030578387901186943,
+            "permutation_mse_impact": -2.2081087538191984e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": -0.027723442588947655,
+            "rmse_increase": -0.00037694642390326966,
+            "edge_score": 0.01010101010101011
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.027039317414164543,
+            "permutation_mse_impact": 1.099125011728118e-06,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": -0.000660028953441083,
+            "rmse_increase": -8.938870843452906e-06,
+            "edge_score": 0.01010101010101011
+          },
+          {
+            "feature": "regime_bull",
+            "gain": 0.052076034247875214,
+            "permutation_mse_impact": -2.391625086398336e-05,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": -0.02348805566003498,
+            "rmse_increase": -0.00031916123965593235,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_cash",
+            "gain": 0.04858064651489258,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "unrate",
+            "gain": 0.035744912922382355,
+            "permutation_mse_impact": 6.072000840052181e-07,
+            "accuracy_drop": 0.0,
+            "r2_drop": -2.8706154289181995e-05,
+            "rmse_increase": -3.887361917018217e-07,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "gain": 0.035723064094781876,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.033099979162216187,
+            "permutation_mse_impact": -0.00011079629707450439,
+            "accuracy_drop": -0.01010101010101011,
+            "r2_drop": -0.09476702428722827,
+            "rmse_increase": -0.0013014351733217217,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.03072962537407875,
+            "permutation_mse_impact": -0.00012407836651387205,
+            "accuracy_drop": -0.030303030303030276,
+            "r2_drop": -0.09376976267662962,
+            "rmse_increase": -0.0012875458298463108,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.026828479021787643,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "regime_bear",
+            "gain": 0.025361301377415657,
+            "permutation_mse_impact": -3.1301563843740175e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.030108329102518372,
+            "rmse_increase": -0.00040951615301697275,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "oas",
+            "gain": 0.023658469319343567,
+            "permutation_mse_impact": -1.0540896525610029e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.013232160883097865,
+            "rmse_increase": -0.00017953271226230777,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.02312946505844593,
+            "permutation_mse_impact": 1.4397276334410757e-05,
+            "accuracy_drop": -0.01010101010101011,
+            "r2_drop": -0.002212139172208083,
+            "rmse_increase": -2.9966071069816025e-05,
+            "edge_score": 0.0
+          }
+        ],
+        "shap_ranking": [
+          {
+            "feature": "macd",
+            "mean_abs_shap": 0.004375654272735119
+          },
+          {
+            "feature": "ret_20d",
+            "mean_abs_shap": 0.00342414784245193
+          },
+          {
+            "feature": "adx_14",
+            "mean_abs_shap": 0.002504803705960512
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "mean_abs_shap": 0.0020714011043310165
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "mean_abs_shap": 0.0019163669785484672
+          },
+          {
+            "feature": "bb_width",
+            "mean_abs_shap": 0.0018920724978670478
+          },
+          {
+            "feature": "corr_20_spx",
+            "mean_abs_shap": 0.0018108102958649397
+          },
+          {
+            "feature": "mfi14",
+            "mean_abs_shap": 0.0016531834844499826
+          },
+          {
+            "feature": "rel_momentum_5d",
+            "mean_abs_shap": 0.0015839801635593176
+          },
+          {
+            "feature": "vix",
+            "mean_abs_shap": 0.0010090430732816458
+          },
+          {
+            "feature": "vol_20d",
+            "mean_abs_shap": 0.000901940104085952
+          },
+          {
+            "feature": "regime_bull",
+            "mean_abs_shap": 0.0008353638113476336
+          },
+          {
+            "feature": "cpi",
+            "mean_abs_shap": 0.0008333011064678431
+          },
+          {
+            "feature": "beta_60_spx",
+            "mean_abs_shap": 0.0007815260323695838
+          },
+          {
+            "feature": "oas",
+            "mean_abs_shap": 0.0006915463600307703
+          },
+          {
+            "feature": "rsi14",
+            "mean_abs_shap": 0.0006491942913271487
+          },
+          {
+            "feature": "unrate",
+            "mean_abs_shap": 0.0006046888302080333
+          },
+          {
+            "feature": "fund_cash",
+            "mean_abs_shap": 0.0005512633942998946
+          },
+          {
+            "feature": "regime_bear",
+            "mean_abs_shap": 0.0005323151708580554
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "mean_abs_shap": 2.572579433035571e-05
+          }
+        ],
+        "feature_family_summary": {
+          "families": [
+            {
+              "family": "price_technical",
+              "approved_count": 6,
+              "avg_gain": 0.03815849653134743,
+              "avg_edge_score": 0.046091211182397264,
+              "avg_abs_shap": 0.0021652125384813794,
+              "top_features": [
+                "bb_width",
+                "macd",
+                "vol_ratio_10_60",
+                "adx_14",
+                "mfi14"
+              ]
+            },
+            {
+              "family": "relative_market",
+              "approved_count": 3,
+              "avg_gain": 0.02687051271398862,
+              "avg_edge_score": 0.030303030303030314,
+              "avg_abs_shap": 0.0013921054972646136,
+              "top_features": [
+                "corr_20_spx",
+                "rel_momentum_5d",
+                "beta_60_spx"
+              ]
+            },
+            {
+              "family": "macro",
+              "approved_count": 2,
+              "avg_gain": 0.04132721107453108,
+              "avg_edge_score": 0.005050505050505055,
+              "avg_abs_shap": 0.0009222034423146397,
+              "top_features": [
+                "vix",
+                "regime_bull"
+              ]
+            },
+            {
+              "family": "fundamentals",
+              "approved_count": 1,
+              "avg_gain": 0.04858064651489258,
+              "avg_edge_score": 0.0,
+              "avg_abs_shap": 0.0005512633942998946,
+              "top_features": [
+                "fund_cash"
+              ]
+            }
+          ],
+          "top_family": "price_technical",
+          "approved_feature_count": 12
+        }
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T20:05:24.586786",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T20:05:24.691608",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 495,
+            "feature_columns": 64,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 11,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "CVX",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.5484222963905336,
+        "direction_accuracy": 0.4951219512195122
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 49.51% vs baseline 0.00%; baseline Sharpe 0.00",
+      "asset_type": "stock",
+      "top_features": {
+        "fund_revenue": 0.14431704580783844,
+        "mfi14": 0.10703612118959427,
+        "term_spread": 0.09194502979516983,
+        "fund_current_assets": 0.08851489424705505,
+        "macd": 0.07869594544172287,
+        "atr_pct_14": 0.07830578088760376,
+        "vol_60d": 0.07686202228069305,
+        "oas": 0.07644705474376678,
+        "fund_total_liabilities": 0.07522211968898773,
+        "t10y": 0.06704384088516235,
+        "bb_width": 0.060936544090509415,
+        "regime_vix_medium": 0.054673679172992706
+      },
+      "feature_selection": {
+        "approved_features": [
+          "vol_60d",
+          "atr_pct_14",
+          "bb_width",
+          "t10y",
+          "term_spread",
+          "oas",
+          "fund_current_assets",
+          "macd",
+          "regime_vix_medium",
+          "mfi14",
+          "fund_revenue",
+          "fund_total_liabilities"
+        ],
+        "pre_permutation_approved_features": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "atr_pct_14",
+          "rsi14",
+          "macd",
+          "macdhist",
+          "bb_pctb",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bull",
+          "regime_bear",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "rel_momentum_5d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_net_income",
+          "fund_revenue",
+          "fund_stockholders_equity",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_total_assets",
+          "fund_current_assets",
+          "fund_total_liabilities",
+          "fund_current_liabilities",
+          "fund_current_ratio"
+        ],
+        "correlation_threshold": 0.9,
+        "correlation_dropped": [
+          "cumret_3d",
+          "cumret_5d",
+          "cumret_10d",
+          "macdsignal",
+          "high_low_ratio",
+          "gbm_sig_60d",
+          "gbm_prob_up_1d",
+          "gbm_exp_ret_1d",
+          "gbm_p05_ret_1d",
+          "gbm_p95_ret_1d",
+          "gbm_prob_up_5d",
+          "gbm_exp_ret_5d",
+          "gbm_p05_ret_5d",
+          "gbm_p95_ret_5d",
+          "fed_funds"
+        ],
+        "low_gain_threshold": 1e-06,
+        "low_gain_dropped": [
+          "regime_vix_high",
+          "fund_cash",
+          "fund_long_term_debt",
+          "fund_debt_to_equity"
+        ],
+        "holdout_rows": 99,
+        "permutation_edge_dropped": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "rsi14",
+          "macdhist",
+          "bb_pctb",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "unrate",
+          "cpi",
+          "regime_bull",
+          "regime_bear",
+          "regime_vix_low",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "rel_momentum_5d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_net_income",
+          "fund_stockholders_equity",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_total_assets",
+          "fund_current_liabilities",
+          "fund_current_ratio"
+        ],
+        "gain_ranking": [
+          {
+            "feature": "macd",
+            "gain": 0.04536870867013931
+          },
+          {
+            "feature": "regime_vix_medium",
+            "gain": 0.035917654633522034
+          },
+          {
+            "feature": "atr_pct_14",
+            "gain": 0.03259844332933426
+          },
+          {
+            "feature": "oas",
+            "gain": 0.032002873718738556
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.03192173317074776
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.03162379562854767
+          },
+          {
+            "feature": "fund_revenue",
+            "gain": 0.031455669552087784
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "gain": 0.031009893864393234
+          },
+          {
+            "feature": "vix",
+            "gain": 0.030183013528585434
+          },
+          {
+            "feature": "regime_bull",
+            "gain": 0.028776464983820915
+          },
+          {
+            "feature": "regime_vix_low",
+            "gain": 0.028508374467492104
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.02805207669734955
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.02804512530565262
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.02638714201748371
+          },
+          {
+            "feature": "macdhist",
+            "gain": 0.025120897218585014
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.024323057383298874
+          },
+          {
+            "feature": "corr_20_spx",
+            "gain": 0.023292388767004013
+          },
+          {
+            "feature": "t10y",
+            "gain": 0.023273710161447525
+          },
+          {
+            "feature": "term_spread",
+            "gain": 0.020842958241701126
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.020629506558179855
+          }
+        ],
+        "permutation_ranking": [
+          {
+            "feature": "t10y",
+            "gain": 0.023273710161447525,
+            "permutation_mse_impact": 2.66667323335407e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": 0.03152750852992625,
+            "rmse_increase": 0.0002887200690440059,
+            "edge_score": 0.04191723869998037
+          },
+          {
+            "feature": "oas",
+            "gain": 0.032002873718738556,
+            "permutation_mse_impact": 3.462011334807247e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": 0.02563818580095356,
+            "rmse_increase": 0.0002349243428437231,
+            "edge_score": 0.035974120244807395
+          },
+          {
+            "feature": "atr_pct_14",
+            "gain": 0.03259844332933426,
+            "permutation_mse_impact": 3.290371783253518e-05,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": 0.03143994271269124,
+            "rmse_increase": 0.00028792066165026636,
+            "edge_score": 0.031727863374341504
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.03162379562854767,
+            "permutation_mse_impact": 2.0375502665888247e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.024484939584354493,
+            "rmse_increase": 0.00022438273703428296,
+            "edge_score": 0.024709322321388776
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.02804512530565262,
+            "permutation_mse_impact": -2.5701104087136327e-05,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": -0.019024593616325358,
+            "rmse_increase": -0.00017510254446066742,
+            "edge_score": 0.02020202020202022
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.02805207669734955,
+            "permutation_mse_impact": -2.3934117116082045e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": -0.01297816266478602,
+            "rmse_increase": -0.00011937863803558602,
+            "edge_score": 0.01010101010101011
+          },
+          {
+            "feature": "term_spread",
+            "gain": 0.020842958241701126,
+            "permutation_mse_impact": 3.341821298509604e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.004642423776695104,
+            "rmse_increase": 4.262776385146466e-05,
+            "edge_score": 0.004685051540546568
+          },
+          {
+            "feature": "macd",
+            "gain": 0.04536870867013931,
+            "permutation_mse_impact": -0.00016005764628452355,
+            "accuracy_drop": -0.0505050505050505,
+            "r2_drop": -0.24200702370897353,
+            "rmse_increase": -0.0022797238755976473,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "regime_vix_medium",
+            "gain": 0.035917654633522034,
+            "permutation_mse_impact": -1.8166535158401984e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0006892863327974119,
+            "rmse_increase": -6.33255075592476e-06,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.03192173317074776,
+            "permutation_mse_impact": -0.00012384182426649774,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.09193227365142054,
+            "rmse_increase": -0.0008524379888383976,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_revenue",
+            "gain": 0.031455669552087784,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "gain": 0.031009893864393234,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vix",
+            "gain": 0.030183013528585434,
+            "permutation_mse_impact": 1.4427760019130112e-06,
+            "accuracy_drop": -0.0505050505050505,
+            "r2_drop": -0.005133295516419167,
+            "rmse_increase": -4.7181126221949865e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "regime_bull",
+            "gain": 0.028776464983820915,
+            "permutation_mse_impact": -1.4366097617262396e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0009326695929581241,
+            "rmse_increase": -8.568748472513599e-06,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "regime_vix_low",
+            "gain": 0.028508374467492104,
+            "permutation_mse_impact": -1.3208433219993528e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0018731392614621534,
+            "rmse_increase": -1.7210776868260835e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.02638714201748371,
+            "permutation_mse_impact": -4.369736360560778e-05,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": -0.04975028774159096,
+            "rmse_increase": -0.0004593248905767969,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "macdhist",
+            "gain": 0.025120897218585014,
+            "permutation_mse_impact": -3.82877444014388e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.03605163212628426,
+            "rmse_increase": -0.0003323893329430991,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.024323057383298874,
+            "permutation_mse_impact": -6.930854920286752e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0771619865491684,
+            "rmse_increase": -0.0007143984304942633,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "corr_20_spx",
+            "gain": 0.023292388767004013,
+            "permutation_mse_impact": -3.318213505303464e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.040834265703482586,
+            "rmse_increase": -0.00037666639175935185,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.020629506558179855,
+            "permutation_mse_impact": -9.782560477062438e-06,
+            "accuracy_drop": -0.030303030303030276,
+            "r2_drop": -0.0233551041907063,
+            "rmse_increase": -0.00021505424045246968,
+            "edge_score": 0.0
+          }
+        ],
+        "shap_ranking": [
+          {
+            "feature": "macd",
+            "mean_abs_shap": 0.012251744046807289
+          },
+          {
+            "feature": "mfi14",
+            "mean_abs_shap": 0.003772229654714465
+          },
+          {
+            "feature": "ret_20d",
+            "mean_abs_shap": 0.0024155816063284874
+          },
+          {
+            "feature": "t10y",
+            "mean_abs_shap": 0.002315132413059473
+          },
+          {
+            "feature": "atr_pct_14",
+            "mean_abs_shap": 0.0016762798186391592
+          },
+          {
+            "feature": "bb_width",
+            "mean_abs_shap": 0.0013283141888678074
+          },
+          {
+            "feature": "rsi14",
+            "mean_abs_shap": 0.001326888334006071
+          },
+          {
+            "feature": "oas",
+            "mean_abs_shap": 0.0011887330329045653
+          },
+          {
+            "feature": "macdhist",
+            "mean_abs_shap": 0.0011720546754077077
+          },
+          {
+            "feature": "vix",
+            "mean_abs_shap": 0.0011263045016676188
+          },
+          {
+            "feature": "corr_20_spx",
+            "mean_abs_shap": 0.000987980980426073
+          },
+          {
+            "feature": "beta_60_spx",
+            "mean_abs_shap": 0.0007690254715271294
+          },
+          {
+            "feature": "term_spread",
+            "mean_abs_shap": 0.0003791650233324617
+          },
+          {
+            "feature": "vol_60d",
+            "mean_abs_shap": 0.00028870985261164606
+          },
+          {
+            "feature": "fund_revenue",
+            "mean_abs_shap": 0.00023203171440400183
+          },
+          {
+            "feature": "fund_current_assets",
+            "mean_abs_shap": 0.0002017827791860327
+          },
+          {
+            "feature": "regime_vix_medium",
+            "mean_abs_shap": 0.00014521558478008956
+          },
+          {
+            "feature": "regime_vix_low",
+            "mean_abs_shap": 8.041893306653947e-05
+          },
+          {
+            "feature": "fund_total_liabilities",
+            "mean_abs_shap": 2.753301123448182e-05
+          },
+          {
+            "feature": "regime_bull",
+            "mean_abs_shap": 2.5039696993189864e-05
+          }
+        ],
+        "feature_family_summary": {
+          "families": [
+            {
+              "family": "macro",
+              "approved_count": 4,
+              "avg_gain": 0.02800929918885231,
+              "avg_edge_score": 0.020644102621333583,
+              "avg_abs_shap": 0.0010070615135191474,
+              "top_features": [
+                "t10y",
+                "oas",
+                "term_spread",
+                "regime_vix_medium"
+              ]
+            },
+            {
+              "family": "price_technical",
+              "approved_count": 5,
+              "avg_gain": 0.033197217434644696,
+              "avg_edge_score": 0.012406178735474368,
+              "avg_abs_shap": 0.003863455512328073,
+              "top_features": [
+                "atr_pct_14",
+                "vol_60d",
+                "bb_width",
+                "macd",
+                "mfi14"
+              ]
+            },
+            {
+              "family": "fundamentals",
+              "approved_count": 3,
+              "avg_gain": 0.03136311968167623,
+              "avg_edge_score": 0.008236440773796259,
+              "avg_abs_shap": 0.0001537825016081721,
+              "top_features": [
+                "fund_current_assets",
+                "fund_revenue",
+                "fund_total_liabilities"
+              ]
+            }
+          ],
+          "top_family": "macro",
+          "approved_feature_count": 12
+        }
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T20:05:32.177714",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T20:05:32.291150",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 495,
+            "feature_columns": 66,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 13,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "COP",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.3065262606502387,
+        "direction_accuracy": 0.5560975609756097
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 55.61% vs baseline 0.00%; baseline Sharpe 0.00",
+      "asset_type": "stock",
+      "top_features": {
+        "fund_current_ratio": 0.13750305771827698,
+        "macdhist": 0.10033483058214188,
+        "vol_60d": 0.09838813543319702,
+        "fund_stockholders_equity": 0.0890321433544159,
+        "vix": 0.08544569462537766,
+        "macd": 0.08324086666107178,
+        "beta_60_spx": 0.0807880237698555,
+        "ret_20d": 0.07424159348011017,
+        "fund_current_assets": 0.07371687889099121,
+        "rsi14": 0.07001037150621414,
+        "ret_10d": 0.06147954985499382,
+        "regime_vix_medium": 0.045818865299224854
+      },
+      "feature_selection": {
+        "approved_features": [
+          "ret_10d",
+          "vol_60d",
+          "rsi14",
+          "macdhist",
+          "regime_vix_medium",
+          "beta_60_spx",
+          "fund_current_assets",
+          "fund_current_ratio",
+          "ret_20d",
+          "vix",
+          "macd",
+          "fund_stockholders_equity"
+        ],
+        "pre_permutation_approved_features": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "atr_pct_14",
+          "rsi14",
+          "macd",
+          "macdhist",
+          "bb_pctb",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bear",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "rel_momentum_5d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_cash",
+          "fund_net_income",
+          "fund_revenue",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_total_assets",
+          "fund_current_assets",
+          "fund_current_liabilities",
+          "fund_stockholders_equity",
+          "fund_long_term_debt",
+          "fund_current_ratio",
+          "fund_debt_to_equity"
+        ],
+        "correlation_threshold": 0.9,
+        "correlation_dropped": [
+          "cumret_3d",
+          "cumret_5d",
+          "cumret_10d",
+          "macdsignal",
+          "high_low_ratio",
+          "gbm_sig_60d",
+          "gbm_prob_up_1d",
+          "gbm_exp_ret_1d",
+          "gbm_p05_ret_1d",
+          "gbm_p95_ret_1d",
+          "gbm_prob_up_5d",
+          "gbm_exp_ret_5d",
+          "gbm_p05_ret_5d",
+          "gbm_p95_ret_5d",
+          "fed_funds"
+        ],
+        "low_gain_threshold": 1e-06,
+        "low_gain_dropped": [
+          "regime_bull",
+          "regime_vix_high",
+          "fund_total_liabilities"
+        ],
+        "holdout_rows": 99,
+        "permutation_edge_dropped": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "vol_10d",
+          "vol_20d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "atr_pct_14",
+          "bb_pctb",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bear",
+          "regime_vix_low",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "rel_momentum_5d",
+          "corr_20_spx",
+          "fund_cash",
+          "fund_net_income",
+          "fund_revenue",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_total_assets",
+          "fund_current_liabilities",
+          "fund_long_term_debt",
+          "fund_debt_to_equity"
+        ],
+        "gain_ranking": [
+          {
+            "feature": "ret_20d",
+            "gain": 0.04762299731373787
+          },
+          {
+            "feature": "vix",
+            "gain": 0.040131084620952606
+          },
+          {
+            "feature": "macd",
+            "gain": 0.03779187053442001
+          },
+          {
+            "feature": "fund_stockholders_equity",
+            "gain": 0.037463244050741196
+          },
+          {
+            "feature": "bb_pctb",
+            "gain": 0.03635304048657417
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.031495627015829086
+          },
+          {
+            "feature": "fund_current_ratio",
+            "gain": 0.02955133095383644
+          },
+          {
+            "feature": "macdhist",
+            "gain": 0.028637168928980827
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.02861919440329075
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.028131015598773956
+          },
+          {
+            "feature": "regime_vix_low",
+            "gain": 0.02813085727393627
+          },
+          {
+            "feature": "fund_eps_diluted",
+            "gain": 0.026575669646263123
+          },
+          {
+            "feature": "fund_revenue",
+            "gain": 0.02589460276067257
+          },
+          {
+            "feature": "fund_cash",
+            "gain": 0.0257789958268404
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.02518955059349537
+          },
+          {
+            "feature": "oas",
+            "gain": 0.02462654374539852
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.024325700476765633
+          },
+          {
+            "feature": "regime_vix_medium",
+            "gain": 0.023279231041669846
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.02256697043776512
+          },
+          {
+            "feature": "ret_10d",
+            "gain": 0.0215710811316967
+          }
+        ],
+        "permutation_ranking": [
+          {
+            "feature": "ret_10d",
+            "gain": 0.0215710811316967,
+            "permutation_mse_impact": 1.3472207136929968e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": 0.020675758158523294,
+            "rmse_increase": 0.0002436285008917058,
+            "edge_score": 0.03102039676042511
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.02861919440329075,
+            "permutation_mse_impact": 1.9160603099816625e-05,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": 0.028912101493788533,
+            "rmse_increase": 0.00034036343161526067,
+            "edge_score": 0.029252464925403794
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.031495627015829086,
+            "permutation_mse_impact": -4.539364301591881e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": -0.04955780068882909,
+            "rmse_increase": -0.0005886608518710437,
+            "edge_score": 0.01010101010101011
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.02518955059349537,
+            "permutation_mse_impact": 1.0268056953839643e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.009160428149152189,
+            "rmse_increase": 0.00010808074515146482,
+            "edge_score": 0.009268508894303654
+          },
+          {
+            "feature": "macdhist",
+            "gain": 0.028637168928980827,
+            "permutation_mse_impact": 5.229299358684948e-05,
+            "accuracy_drop": -0.010101010101010055,
+            "r2_drop": 0.00732086790169495,
+            "rmse_increase": 8.639442854614654e-05,
+            "edge_score": 0.007407262330241096
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.02256697043776512,
+            "permutation_mse_impact": 5.311633922997286e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.004516035214204184,
+            "rmse_increase": 5.331123555052386e-05,
+            "edge_score": 0.004569346449754708
+          },
+          {
+            "feature": "fund_current_ratio",
+            "gain": 0.02955133095383644,
+            "permutation_mse_impact": 1.211056946444182e-07,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0004936901382723846,
+            "rmse_increase": 5.830615324380062e-06,
+            "edge_score": 0.0004995207535967647
+          },
+          {
+            "feature": "regime_vix_medium",
+            "gain": 0.023279231041669846,
+            "permutation_mse_impact": -3.1947932902509637e-07,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0002615693616929704,
+            "rmse_increase": 3.089287122767792e-06,
+            "edge_score": 0.0002646586488157382
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.04762299731373787,
+            "permutation_mse_impact": -4.854156655976572e-05,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": -0.046496871040417,
+            "rmse_increase": -0.0005521068604468007,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vix",
+            "gain": 0.040131084620952606,
+            "permutation_mse_impact": -3.823856157110714e-05,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": -0.038402465858961676,
+            "rmse_increase": -0.0004555675976550752,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "macd",
+            "gain": 0.03779187053442001,
+            "permutation_mse_impact": -5.57483336209399e-05,
+            "accuracy_drop": -0.010101010101010055,
+            "r2_drop": -0.043656867493603535,
+            "rmse_increase": -0.0005182144419793311,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_stockholders_equity",
+            "gain": 0.037463244050741196,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "bb_pctb",
+            "gain": 0.03635304048657417,
+            "permutation_mse_impact": -2.4033356536217083e-05,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": -0.03673520525661367,
+            "rmse_increase": -0.000435705219902445,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.028131015598773956,
+            "permutation_mse_impact": -3.459818295996411e-05,
+            "accuracy_drop": -0.06060606060606055,
+            "r2_drop": -0.02389907489034737,
+            "rmse_increase": -0.0002830418932381132,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "regime_vix_low",
+            "gain": 0.02813085727393627,
+            "permutation_mse_impact": -3.9079013875419066e-07,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.000152897548279185,
+            "rmse_increase": -1.8058945810695004e-06,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_eps_diluted",
+            "gain": 0.026575669646263123,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_revenue",
+            "gain": 0.02589460276067257,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_cash",
+            "gain": 0.0257789958268404,
+            "permutation_mse_impact": -2.0762448464610624e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0009325314069146273,
+            "rmse_increase": -1.1015237284986434e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "oas",
+            "gain": 0.02462654374539852,
+            "permutation_mse_impact": -2.751371364317452e-05,
+            "accuracy_drop": -0.010101010101010055,
+            "r2_drop": -0.03757037782250583,
+            "rmse_increase": -0.00044565382409478965,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_20d",
+            "gain": 0.024325700476765633,
+            "permutation_mse_impact": 1.6955562619302803e-05,
+            "accuracy_drop": -0.020202020202020166,
+            "r2_drop": -0.013147696737412673,
+            "rmse_increase": -0.00015551950878528453,
+            "edge_score": 0.0
+          }
+        ],
+        "shap_ranking": [
+          {
+            "feature": "ret_20d",
+            "mean_abs_shap": 0.009446365758776665
+          },
+          {
+            "feature": "macd",
+            "mean_abs_shap": 0.005595920141786337
+          },
+          {
+            "feature": "macdhist",
+            "mean_abs_shap": 0.0029667869675904512
+          },
+          {
+            "feature": "bb_width",
+            "mean_abs_shap": 0.0024151550605893135
+          },
+          {
+            "feature": "rsi14",
+            "mean_abs_shap": 0.002122213365510106
+          },
+          {
+            "feature": "vol_60d",
+            "mean_abs_shap": 0.0017319152830168605
+          },
+          {
+            "feature": "bb_pctb",
+            "mean_abs_shap": 0.0016307804035022855
+          },
+          {
+            "feature": "vol_20d",
+            "mean_abs_shap": 0.0014626510674133897
+          },
+          {
+            "feature": "ret_10d",
+            "mean_abs_shap": 0.0014155650278553367
+          },
+          {
+            "feature": "beta_60_spx",
+            "mean_abs_shap": 0.0013012341223657131
+          },
+          {
+            "feature": "fund_revenue",
+            "mean_abs_shap": 0.0008308154647238553
+          },
+          {
+            "feature": "vix",
+            "mean_abs_shap": 0.0007927686674520373
+          },
+          {
+            "feature": "oas",
+            "mean_abs_shap": 0.000717551214620471
+          },
+          {
+            "feature": "fund_stockholders_equity",
+            "mean_abs_shap": 0.0007128623547032475
+          },
+          {
+            "feature": "fund_cash",
+            "mean_abs_shap": 0.0005799359059892595
+          },
+          {
+            "feature": "fund_current_assets",
+            "mean_abs_shap": 0.00023857274209149182
+          },
+          {
+            "feature": "regime_vix_medium",
+            "mean_abs_shap": 0.0001491906150477007
+          },
+          {
+            "feature": "regime_vix_low",
+            "mean_abs_shap": 0.00012326639262028039
+          },
+          {
+            "feature": "fund_eps_diluted",
+            "mean_abs_shap": 8.357795013580471e-05
+          },
+          {
+            "feature": "fund_current_ratio",
+            "mean_abs_shap": 7.976866618264467e-05
+          }
+        ],
+        "feature_family_summary": {
+          "families": [
+            {
+              "family": "relative_market",
+              "approved_count": 1,
+              "avg_gain": 0.02861919440329075,
+              "avg_edge_score": 0.029252464925403794,
+              "avg_abs_shap": 0.0013012341223657131,
+              "top_features": [
+                "beta_60_spx"
+              ]
+            },
+            {
+              "family": "price_technical",
+              "approved_count": 6,
+              "avg_gain": 0.03205138258635998,
+              "avg_edge_score": 0.009632863014329996,
+              "avg_abs_shap": 0.0038797944240892925,
+              "top_features": [
+                "ret_10d",
+                "rsi14",
+                "vol_60d",
+                "macdhist",
+                "ret_20d"
+              ]
+            },
+            {
+              "family": "fundamentals",
+              "approved_count": 3,
+              "avg_gain": 0.029860515147447586,
+              "avg_edge_score": 0.0016896224011171575,
+              "avg_abs_shap": 0.000343734587659128,
+              "top_features": [
+                "fund_current_assets",
+                "fund_current_ratio",
+                "fund_stockholders_equity"
+              ]
+            },
+            {
+              "family": "macro",
+              "approved_count": 2,
+              "avg_gain": 0.031705157831311226,
+              "avg_edge_score": 0.0001323293244078691,
+              "avg_abs_shap": 0.000470979641249869,
+              "top_features": [
+                "regime_vix_medium",
+                "vix"
+              ]
+            }
+          ],
+          "top_family": "relative_market",
+          "approved_feature_count": 12
+        }
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T20:05:38.233241",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T20:05:38.350841",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 495,
+            "feature_columns": 66,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 13,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "OXY",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.3779453910241625,
+        "direction_accuracy": 0.5097560975609756
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 50.98% vs baseline 0.00%; baseline Sharpe 0.00",
+      "asset_type": "stock",
+      "top_features": {
+        "fund_shares_outstanding": 0.15193550288677216,
+        "fund_cash": 0.09126612544059753,
+        "macd": 0.08525502681732178,
+        "vol_60d": 0.08367037028074265,
+        "rsi14": 0.08036100119352341,
+        "ret_10d": 0.07674334943294525,
+        "beta_60_spx": 0.07644356042146683,
+        "gbm_mu_60d": 0.07630547881126404,
+        "fund_total_assets": 0.0757252424955368,
+        "bb_width": 0.0718182846903801,
+        "term_spread": 0.06969991326332092,
+        "regime_bear": 0.060776155441999435
+      },
+      "feature_selection": {
+        "approved_features": [
+          "ret_10d",
+          "vol_60d",
+          "macd",
+          "bb_width",
+          "gbm_mu_60d",
+          "term_spread",
+          "regime_bear",
+          "beta_60_spx",
+          "rsi14",
+          "fund_shares_outstanding",
+          "fund_total_assets",
+          "fund_cash"
+        ],
+        "pre_permutation_approved_features": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "atr_pct_14",
+          "rsi14",
+          "macd",
+          "macdhist",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bear",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "rel_momentum_5d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_cash",
+          "fund_revenue",
+          "fund_eps_basic",
+          "fund_shares_outstanding",
+          "fund_total_assets",
+          "fund_current_assets",
+          "fund_current_liabilities",
+          "fund_current_ratio",
+          "fund_book_value_per_share",
+          "fund_long_term_debt",
+          "fund_debt_to_equity"
+        ],
+        "correlation_threshold": 0.9,
+        "correlation_dropped": [
+          "cumret_3d",
+          "cumret_5d",
+          "cumret_10d",
+          "macdsignal",
+          "bb_pctb",
+          "high_low_ratio",
+          "gbm_sig_60d",
+          "gbm_prob_up_1d",
+          "gbm_exp_ret_1d",
+          "gbm_p05_ret_1d",
+          "gbm_p95_ret_1d",
+          "gbm_prob_up_5d",
+          "gbm_exp_ret_5d",
+          "gbm_p05_ret_5d",
+          "gbm_p95_ret_5d",
+          "fed_funds"
+        ],
+        "low_gain_threshold": 1e-06,
+        "low_gain_dropped": [
+          "regime_bull",
+          "regime_vix_high",
+          "fund_eps_diluted",
+          "fund_stockholders_equity"
+        ],
+        "holdout_rows": 99,
+        "permutation_edge_dropped": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "atr_pct_14",
+          "macdhist",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "vix",
+          "t10y",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "rel_momentum_5d",
+          "corr_20_spx",
+          "fund_revenue",
+          "fund_eps_basic",
+          "fund_current_assets",
+          "fund_current_liabilities",
+          "fund_current_ratio",
+          "fund_book_value_per_share",
+          "fund_long_term_debt",
+          "fund_debt_to_equity"
+        ],
+        "gain_ranking": [
+          {
+            "feature": "rsi14",
+            "gain": 0.06926444917917252
+          },
+          {
+            "feature": "fund_shares_outstanding",
+            "gain": 0.062243301421403885
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.05626601725816727
+          },
+          {
+            "feature": "fund_cash",
+            "gain": 0.046900659799575806
+          },
+          {
+            "feature": "fund_current_ratio",
+            "gain": 0.03736736997961998
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.03434881940484047
+          },
+          {
+            "feature": "regime_bear",
+            "gain": 0.033949192613363266
+          },
+          {
+            "feature": "macd",
+            "gain": 0.033257581293582916
+          },
+          {
+            "feature": "ret_10d",
+            "gain": 0.030506547540426254
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.028870578855276108
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.02831907942891121
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.02689763717353344
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.02514680288732052
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.024961568415164948
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.02475103922188282
+          },
+          {
+            "feature": "term_spread",
+            "gain": 0.024308044463396072
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "gain": 0.02296380139887333
+          },
+          {
+            "feature": "vix",
+            "gain": 0.0214817076921463
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "gain": 0.02107147127389908
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.019507812336087227
+          }
+        ],
+        "permutation_ranking": [
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.02514680288732052,
+            "permutation_mse_impact": 5.748617439493269e-05,
+            "accuracy_drop": -0.01010101010101011,
+            "r2_drop": 0.036250263179952835,
+            "rmse_increase": 0.0005136760567304027,
+            "edge_score": 0.03676393923668324
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.02475103922188282,
+            "permutation_mse_impact": -9.335376252136481e-05,
+            "accuracy_drop": 0.030303030303030276,
+            "r2_drop": -0.016111772473918595,
+            "rmse_increase": -0.0002296165316562765,
+            "edge_score": 0.030303030303030276
+          },
+          {
+            "feature": "macd",
+            "gain": 0.033257581293582916,
+            "permutation_mse_impact": -8.494814167344152e-05,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": -0.04187009537394726,
+            "rmse_increase": -0.0005984121255940139,
+            "edge_score": 0.02020202020202022
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "gain": 0.02831907942891121,
+            "permutation_mse_impact": -0.00017774284849724381,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": -0.09459606094725315,
+            "rmse_increase": -0.0013599855829225516,
+            "edge_score": 0.02020202020202022
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.03434881940484047,
+            "permutation_mse_impact": -1.0819022423477244e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": 0.0032278306338757723,
+            "rmse_increase": 4.5903840403205276e-05,
+            "edge_score": 0.013374744575289088
+          },
+          {
+            "feature": "ret_10d",
+            "gain": 0.030506547540426254,
+            "permutation_mse_impact": -0.00011211524458258175,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": -0.07145403207211665,
+            "rmse_increase": -0.001024605391213268,
+            "edge_score": 0.01010101010101011
+          },
+          {
+            "feature": "regime_bear",
+            "gain": 0.033949192613363266,
+            "permutation_mse_impact": 2.079757069262736e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.008571578627685206,
+            "rmse_increase": 0.00012182754476190716,
+            "edge_score": 0.008693406172447113
+          },
+          {
+            "feature": "term_spread",
+            "gain": 0.024308044463396072,
+            "permutation_mse_impact": 8.333892983607323e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0042407506074395585,
+            "rmse_increase": 6.0302165695524934e-05,
+            "edge_score": 0.004301052773135083
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.06926444917917252,
+            "permutation_mse_impact": -0.0003385954903052914,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.2178165059096111,
+            "rmse_increase": -0.003176369980765252,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_shares_outstanding",
+            "gain": 0.062243301421403885,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.05626601725816727,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_cash",
+            "gain": 0.046900659799575806,
+            "permutation_mse_impact": 1.296310387498105e-06,
+            "accuracy_drop": -0.01010101010101011,
+            "r2_drop": -0.0013402589511164464,
+            "rmse_increase": -1.9069712406200034e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_current_ratio",
+            "gain": 0.03736736997961998,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.028870578855276108,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.02689763717353344,
+            "permutation_mse_impact": -0.00010546009003050243,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.04706308913598933,
+            "rmse_increase": -0.0006730192054146961,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.024961568415164948,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "gain": 0.02296380139887333,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vix",
+            "gain": 0.0214817076921463,
+            "permutation_mse_impact": -0.0001037730294607844,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.07500429154383825,
+            "rmse_increase": -0.0010759423353055297,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "gain": 0.02107147127389908,
+            "permutation_mse_impact": -6.849631974139813e-05,
+            "accuracy_drop": -0.030303030303030276,
+            "r2_drop": -0.03484591551801142,
+            "rmse_increase": -0.0004976340021306119,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.019507812336087227,
+            "permutation_mse_impact": -3.5621986331260336e-05,
+            "accuracy_drop": -0.01010101010101011,
+            "r2_drop": -0.01776844992720239,
+            "rmse_increase": -0.0002532728230011799,
+            "edge_score": 0.0
+          }
+        ],
+        "shap_ranking": [
+          {
+            "feature": "rsi14",
+            "mean_abs_shap": 0.00609379168599844
+          },
+          {
+            "feature": "gbm_mu_60d",
+            "mean_abs_shap": 0.004839281085878611
+          },
+          {
+            "feature": "macd",
+            "mean_abs_shap": 0.003965883050113916
+          },
+          {
+            "feature": "ret_10d",
+            "mean_abs_shap": 0.0030194390565156937
+          },
+          {
+            "feature": "term_spread",
+            "mean_abs_shap": 0.002759389579296112
+          },
+          {
+            "feature": "ret_20d",
+            "mean_abs_shap": 0.0025484480429440737
+          },
+          {
+            "feature": "vol_60d",
+            "mean_abs_shap": 0.0020795296877622604
+          },
+          {
+            "feature": "beta_60_spx",
+            "mean_abs_shap": 0.0017095895018428564
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "mean_abs_shap": 0.0013907912652939558
+          },
+          {
+            "feature": "vix",
+            "mean_abs_shap": 0.0010132824536412954
+          },
+          {
+            "feature": "bb_width",
+            "mean_abs_shap": 0.0009950896492227912
+          },
+          {
+            "feature": "fund_total_assets",
+            "mean_abs_shap": 0.0009613924194127321
+          },
+          {
+            "feature": "cpi",
+            "mean_abs_shap": 0.0008572774822823703
+          },
+          {
+            "feature": "mfi14",
+            "mean_abs_shap": 0.0008085040608420968
+          },
+          {
+            "feature": "fund_cash",
+            "mean_abs_shap": 0.0005277390009723604
+          },
+          {
+            "feature": "fund_current_ratio",
+            "mean_abs_shap": 0.0003829681081697345
+          },
+          {
+            "feature": "regime_bear",
+            "mean_abs_shap": 0.000268750824034214
+          },
+          {
+            "feature": "fund_shares_outstanding",
+            "mean_abs_shap": 0.0001941989321494475
+          },
+          {
+            "feature": "fund_current_liabilities",
+            "mean_abs_shap": 0.00018715698388405144
+          },
+          {
+            "feature": "fund_current_assets",
+            "mean_abs_shap": 5.731669079978019e-05
+          }
+        ],
+        "feature_family_summary": {
+          "families": [
+            {
+              "family": "relative_market",
+              "approved_count": 1,
+              "avg_gain": 0.02514680288732052,
+              "avg_edge_score": 0.03676393923668324,
+              "avg_abs_shap": 0.0017095895018428564,
+              "top_features": [
+                "beta_60_spx"
+              ]
+            },
+            {
+              "family": "model_context",
+              "approved_count": 1,
+              "avg_gain": 0.02831907942891121,
+              "avg_edge_score": 0.02020202020202022,
+              "avg_abs_shap": 0.004839281085878611,
+              "top_features": [
+                "gbm_mu_60d"
+              ]
+            },
+            {
+              "family": "price_technical",
+              "approved_count": 5,
+              "avg_gain": 0.038425687327981,
+              "avg_edge_score": 0.014796161036269939,
+              "avg_abs_shap": 0.00323074662592262,
+              "top_features": [
+                "bb_width",
+                "macd",
+                "vol_60d",
+                "ret_10d",
+                "rsi14"
+              ]
+            },
+            {
+              "family": "macro",
+              "approved_count": 2,
+              "avg_gain": 0.02912861853837967,
+              "avg_edge_score": 0.006497229472791098,
+              "avg_abs_shap": 0.001514070201665163,
+              "top_features": [
+                "regime_bear",
+                "term_spread"
+              ]
+            },
+            {
+              "family": "fundamentals",
+              "approved_count": 3,
+              "avg_gain": 0.05513665949304899,
+              "avg_edge_score": 0.0,
+              "avg_abs_shap": 0.0005611101175115133,
+              "top_features": [
+                "fund_shares_outstanding",
+                "fund_total_assets",
+                "fund_cash"
+              ]
+            }
+          ],
+          "top_family": "relative_market",
+          "approved_feature_count": 12
+        }
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T20:05:47.197467",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T20:05:47.316720",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 495,
+            "feature_columns": 66,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 13,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "HAL",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.08719117599570483,
+        "direction_accuracy": 0.5560975609756097
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 55.61% vs baseline 0.00%; baseline Sharpe 0.00",
+      "asset_type": "stock",
+      "top_features": {
+        "macdhist": 0.11605992168188095,
+        "cpi": 0.10824751853942871,
+        "macd": 0.09631393849849701,
+        "atr_14": 0.09229728579521179,
+        "ret_10d": 0.08960884809494019,
+        "vol_60d": 0.08480840921401978,
+        "fund_eps_basic": 0.08277487754821777,
+        "ret_20d": 0.08063706755638123,
+        "fund_current_ratio": 0.06878665089607239,
+        "bb_width": 0.06835752725601196,
+        "mfi14": 0.057704485952854156,
+        "vol_10d": 0.05440351366996765
+      },
+      "feature_selection": {
+        "approved_features": [
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_60d",
+          "atr_14",
+          "macd",
+          "macdhist",
+          "bb_width",
+          "mfi14",
+          "cpi",
+          "fund_eps_basic",
+          "fund_current_ratio"
+        ],
+        "pre_permutation_approved_features": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "ret_10d",
+          "ret_20d",
+          "vol_10d",
+          "vol_20d",
+          "vol_60d",
+          "vol_ratio_10_60",
+          "atr_14",
+          "atr_pct_14",
+          "rsi14",
+          "macd",
+          "macdhist",
+          "bb_width",
+          "mfi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "cpi",
+          "oas",
+          "regime_bear",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_net_income",
+          "fund_eps_basic",
+          "fund_eps_diluted",
+          "fund_operating_income",
+          "fund_total_assets",
+          "fund_current_assets",
+          "fund_total_liabilities",
+          "fund_current_liabilities",
+          "fund_stockholders_equity",
+          "fund_current_ratio",
+          "fund_long_term_debt"
+        ],
+        "correlation_threshold": 0.9,
+        "correlation_dropped": [
+          "cumret_3d",
+          "cumret_5d",
+          "cumret_10d",
+          "macdsignal",
+          "bb_pctb",
+          "high_low_ratio",
+          "gbm_sig_60d",
+          "gbm_prob_up_1d",
+          "gbm_exp_ret_1d",
+          "gbm_p05_ret_1d",
+          "gbm_p95_ret_1d",
+          "gbm_prob_up_5d",
+          "gbm_exp_ret_5d",
+          "gbm_p05_ret_5d",
+          "gbm_p95_ret_5d",
+          "fed_funds",
+          "rel_momentum_5d"
+        ],
+        "low_gain_threshold": 1e-06,
+        "low_gain_dropped": [
+          "regime_bull",
+          "regime_vix_high",
+          "fund_cash",
+          "fund_shares_outstanding",
+          "fund_book_value_per_share",
+          "fund_debt_to_equity"
+        ],
+        "holdout_rows": 99,
+        "permutation_edge_dropped": [
+          "ret_1d",
+          "ret_3d",
+          "ret_5d",
+          "vol_20d",
+          "vol_ratio_10_60",
+          "atr_pct_14",
+          "rsi14",
+          "adx_14",
+          "close_position",
+          "daily_range",
+          "gbm_mu_60d",
+          "vix",
+          "t10y",
+          "term_spread",
+          "unrate",
+          "oas",
+          "regime_bear",
+          "regime_vix_low",
+          "regime_vix_medium",
+          "bull_streak",
+          "bear_streak",
+          "rel_strength_1d",
+          "beta_60_spx",
+          "corr_20_spx",
+          "fund_net_income",
+          "fund_eps_diluted",
+          "fund_operating_income",
+          "fund_total_assets",
+          "fund_current_assets",
+          "fund_total_liabilities",
+          "fund_current_liabilities",
+          "fund_stockholders_equity",
+          "fund_long_term_debt"
+        ],
+        "gain_ranking": [
+          {
+            "feature": "cpi",
+            "gain": 0.05395635962486267
+          },
+          {
+            "feature": "macdhist",
+            "gain": 0.045449789613485336
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.04031629115343094
+          },
+          {
+            "feature": "fund_eps_basic",
+            "gain": 0.03851120546460152
+          },
+          {
+            "feature": "ret_10d",
+            "gain": 0.03823431208729744
+          },
+          {
+            "feature": "fund_current_ratio",
+            "gain": 0.03181592375040054
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.031620223075151443
+          },
+          {
+            "feature": "macd",
+            "gain": 0.03144274652004242
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "gain": 0.030995309352874756
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.030683651566505432
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.030539968982338905
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.030527060851454735
+          },
+          {
+            "feature": "regime_vix_medium",
+            "gain": 0.02668439969420433
+          },
+          {
+            "feature": "atr_14",
+            "gain": 0.026209888979792595
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.024833256378769875
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.023422447964549065
+          },
+          {
+            "feature": "daily_range",
+            "gain": 0.023378735408186913
+          },
+          {
+            "feature": "vol_10d",
+            "gain": 0.023051930591464043
+          },
+          {
+            "feature": "vix",
+            "gain": 0.022805867716670036
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.022785326465964317
+          }
+        ],
+        "permutation_ranking": [
+          {
+            "feature": "macdhist",
+            "gain": 0.045449789613485336,
+            "permutation_mse_impact": 0.0001686472248001422,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": 0.05232275523893892,
+            "rmse_increase": 0.000983369089994579,
+            "edge_score": 0.07350814453095372
+          },
+          {
+            "feature": "atr_14",
+            "gain": 0.026209888979792595,
+            "permutation_mse_impact": 6.935870830665387e-05,
+            "accuracy_drop": 0.02020202020202022,
+            "r2_drop": 0.0424581687882144,
+            "rmse_increase": 0.0007993954387851415,
+            "edge_score": 0.06345958442901976
+          },
+          {
+            "feature": "ret_10d",
+            "gain": 0.03823431208729744,
+            "permutation_mse_impact": 5.2787643445058494e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.025502611424960575,
+            "rmse_increase": 0.00048164375650016494,
+            "edge_score": 0.02598425518146074
+          },
+          {
+            "feature": "vol_10d",
+            "gain": 0.023051930591464043,
+            "permutation_mse_impact": 3.9393418152931965e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.025486665992913826,
+            "rmse_increase": 0.0004813440142463349,
+            "edge_score": 0.02596801000716016
+          },
+          {
+            "feature": "mfi14",
+            "gain": 0.031620223075151443,
+            "permutation_mse_impact": 4.283400003169098e-05,
+            "accuracy_drop": -0.01010101010101011,
+            "r2_drop": 0.02168904532685656,
+            "rmse_increase": 0.00040990669637182287,
+            "edge_score": 0.022098952023228383
+          },
+          {
+            "feature": "ret_20d",
+            "gain": 0.030539968982338905,
+            "permutation_mse_impact": 1.988367930934121e-05,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": 0.00900179621276731,
+            "rmse_increase": 0.00017052472862154333,
+            "edge_score": 0.019273331042398964
+          },
+          {
+            "feature": "macd",
+            "gain": 0.03144274652004242,
+            "permutation_mse_impact": 1.2878485149143016e-05,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.013198743467941254,
+            "rmse_increase": 0.0002498358110833085,
+            "edge_score": 0.013448579279024563
+          },
+          {
+            "feature": "vol_60d",
+            "gain": 0.04031629115343094,
+            "permutation_mse_impact": 4.521288034277457e-06,
+            "accuracy_drop": 0.01010101010101011,
+            "r2_drop": 0.0012131675200315328,
+            "rmse_increase": 2.3014669650357755e-05,
+            "edge_score": 0.011337192290692001
+          },
+          {
+            "feature": "bb_width",
+            "gain": 0.022785326465964317,
+            "permutation_mse_impact": 5.425271260346004e-06,
+            "accuracy_drop": -0.01010101010101011,
+            "r2_drop": 0.003449728852964906,
+            "rmse_increase": 6.541674905381767e-05,
+            "edge_score": 0.003515145602018724
+          },
+          {
+            "feature": "cpi",
+            "gain": 0.05395635962486267,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_eps_basic",
+            "gain": 0.03851120546460152,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_current_ratio",
+            "gain": 0.03181592375040054,
+            "permutation_mse_impact": -2.515694477977712e-06,
+            "accuracy_drop": -0.01010101010101011,
+            "r2_drop": -0.0037244275956904715,
+            "rmse_increase": -7.071989795631034e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "gain": 0.030995309352874756,
+            "permutation_mse_impact": -5.408400838644778e-05,
+            "accuracy_drop": -0.04040404040404044,
+            "r2_drop": -0.01924613218063409,
+            "rmse_increase": -0.0003665086717215757,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "rsi14",
+            "gain": 0.030683651566505432,
+            "permutation_mse_impact": 9.828472189866034e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.015287227413835813,
+            "rmse_increase": -0.0002909024872710178,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_current_assets",
+            "gain": 0.030527060851454735,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "regime_vix_medium",
+            "gain": 0.02668439969420433,
+            "permutation_mse_impact": -3.881636782636887e-06,
+            "accuracy_drop": 0.0,
+            "r2_drop": -0.0013742532704323907,
+            "rmse_increase": -2.6083101863048908e-05,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "beta_60_spx",
+            "gain": 0.024833256378769875,
+            "permutation_mse_impact": -3.5802058787990244e-05,
+            "accuracy_drop": -0.04040404040404044,
+            "r2_drop": -0.031044390115251508,
+            "rmse_increase": -0.0005924996117787282,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "fund_total_assets",
+            "gain": 0.023422447964549065,
+            "permutation_mse_impact": 0.0,
+            "accuracy_drop": 0.0,
+            "r2_drop": 0.0,
+            "rmse_increase": 0.0,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "daily_range",
+            "gain": 0.023378735408186913,
+            "permutation_mse_impact": -7.875017031724867e-05,
+            "accuracy_drop": -0.02020202020202022,
+            "r2_drop": -0.026507460851355802,
+            "rmse_increase": -0.0005054771735039168,
+            "edge_score": 0.0
+          },
+          {
+            "feature": "vix",
+            "gain": 0.022805867716670036,
+            "permutation_mse_impact": -6.375207112937773e-05,
+            "accuracy_drop": -0.02020202020202022,
+            "r2_drop": -0.03655697391278556,
+            "rmse_increase": -0.0006984380331756593,
+            "edge_score": 0.0
+          }
+        ],
+        "shap_ranking": [
+          {
+            "feature": "cpi",
+            "mean_abs_shap": 0.00658479193225503
+          },
+          {
+            "feature": "macd",
+            "mean_abs_shap": 0.006413129158318043
+          },
+          {
+            "feature": "ret_20d",
+            "mean_abs_shap": 0.004927651956677437
+          },
+          {
+            "feature": "vol_60d",
+            "mean_abs_shap": 0.004868724383413792
+          },
+          {
+            "feature": "macdhist",
+            "mean_abs_shap": 0.0045395465567708015
+          },
+          {
+            "feature": "ret_10d",
+            "mean_abs_shap": 0.004272557329386473
+          },
+          {
+            "feature": "mfi14",
+            "mean_abs_shap": 0.003518109442666173
+          },
+          {
+            "feature": "rsi14",
+            "mean_abs_shap": 0.003372989594936371
+          },
+          {
+            "feature": "vol_ratio_10_60",
+            "mean_abs_shap": 0.0029545214492827654
+          },
+          {
+            "feature": "beta_60_spx",
+            "mean_abs_shap": 0.0022952482104301453
+          },
+          {
+            "feature": "atr_14",
+            "mean_abs_shap": 0.0020689242519438267
+          },
+          {
+            "feature": "daily_range",
+            "mean_abs_shap": 0.0020396197214722633
+          },
+          {
+            "feature": "vol_10d",
+            "mean_abs_shap": 0.0014912678161635995
+          },
+          {
+            "feature": "vix",
+            "mean_abs_shap": 0.0010654488578438759
+          },
+          {
+            "feature": "bb_width",
+            "mean_abs_shap": 0.0005392724415287375
+          },
+          {
+            "feature": "fund_current_ratio",
+            "mean_abs_shap": 0.00029986779554747045
+          },
+          {
+            "feature": "fund_current_assets",
+            "mean_abs_shap": 0.00025531768915243447
+          },
+          {
+            "feature": "fund_eps_basic",
+            "mean_abs_shap": 0.00018933384853880852
+          },
+          {
+            "feature": "fund_total_assets",
+            "mean_abs_shap": 9.016642434289679e-05
+          },
+          {
+            "feature": "regime_vix_medium",
+            "mean_abs_shap": 7.79047841206193e-05
+          }
+        ],
+        "feature_family_summary": {
+          "families": [
+            {
+              "family": "price_technical",
+              "approved_count": 9,
+              "avg_gain": 0.032183386385440826,
+              "avg_edge_score": 0.028732577153995225,
+              "avg_abs_shap": 0.0036265759263187647,
+              "top_features": [
+                "macdhist",
+                "atr_14",
+                "ret_10d",
+                "vol_10d",
+                "mfi14"
+              ]
+            },
+            {
+              "family": "macro",
+              "approved_count": 1,
+              "avg_gain": 0.05395635962486267,
+              "avg_edge_score": 0.0,
+              "avg_abs_shap": 0.00658479193225503,
+              "top_features": [
+                "cpi"
+              ]
+            },
+            {
+              "family": "fundamentals",
+              "approved_count": 2,
+              "avg_gain": 0.03516356460750103,
+              "avg_edge_score": 0.0,
+              "avg_abs_shap": 0.0002446008220431395,
+              "top_features": [
+                "fund_eps_basic",
+                "fund_current_ratio"
+              ]
+            }
+          ],
+          "top_family": "price_technical",
+          "approved_feature_count": 12
+        }
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T20:05:56.503958",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T20:05:56.625064",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 495,
+            "feature_columns": 68,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 15,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1178 @@
+{
+  "1w": {
+    "cutoff_date": "2026-04-07",
+    "horizon_days": 5,
+    "modes": {
+      "Conservative": {
+        "portfolio_return": 0.00222402599837908,
+        "rows": [
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.37914989192979137,
+            "confidence_score": 0.8545587237557025,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Scale in and overwrite calls if upside slows",
+            "pair_trade": "",
+            "actual_return": 0.017134154080467034,
+            "weighted_return": 0.00649641266791747,
+            "scenario_returns": {
+              "buy_shares": 0.017134154080467034,
+              "short_shares": -0.017134154080467034,
+              "buy_call": 0.22549136395639097,
+              "buy_put": -1.0,
+              "covered_call": 0.023293471367264354,
+              "covered_put": -0.011805356235538987,
+              "call_spread": 0.5664933820262744,
+              "short_stock_plus_call_hedge": -0.013981456405495129,
+              "long_straddle": -0.3622750218063923
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.5664933820262744
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.31966419025601855,
+            "confidence_score": 0.7204850331492842,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Scale in and overwrite calls if upside slows",
+            "pair_trade": "",
+            "actual_return": -0.013365233891593054,
+            "weighted_return": -0.0042723866695383896,
+            "scenario_returns": {
+              "buy_shares": -0.013365233891593054,
+              "short_shares": 0.013365233891593054,
+              "buy_call": -1.0,
+              "buy_put": -0.518092218257635,
+              "covered_call": 0.006741208842526134,
+              "covered_put": 0.032076096283505114,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.01546406345702045,
+              "long_straddle": -0.7637119330850217
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.032076096283505114
+            ]
+          },
+          {
+            "ticker": "XOM",
+            "action": "Hold",
+            "target_weight": 0.3011859178141902,
+            "confidence_score": 0.6788372066532055,
+            "equity_strategy": "Reduce longs / avoid entry",
+            "options_strategy": "Buy standalone put",
+            "hedge_strategy": "Protect downside without naked short exposure",
+            "pair_trade": "",
+            "actual_return": -0.09383198096516376,
+            "weighted_return": 0.0,
+            "scenario_returns": {
+              "buy_shares": -0.09383198096516376,
+              "short_shares": 0.09383198096516376,
+              "buy_call": -1.0,
+              "buy_put": 3.965434678770337,
+              "covered_call": -0.08221217517397504,
+              "covered_put": 0.037669203047440196,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.07383965822939645,
+              "long_straddle": 1.4127934281998407
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.965434678770337
+            ]
+          }
+        ]
+      },
+      "Risky": {
+        "portfolio_return": 0.04271854445037798,
+        "rows": [
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.1698645056095255,
+            "confidence_score": 0.8545587237557025,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Scale in and overwrite calls if upside slows",
+            "pair_trade": "Pair trade: fund TJX partly with short XOM",
+            "actual_return": 0.017134154080467034,
+            "weighted_return": 0.002910484611915967,
+            "scenario_returns": {
+              "buy_shares": 0.017134154080467034,
+              "short_shares": -0.017134154080467034,
+              "buy_call": 0.22549136395639097,
+              "buy_put": -1.0,
+              "covered_call": 0.023293471367264354,
+              "covered_put": -0.011805356235538987,
+              "call_spread": 0.5664933820262744,
+              "short_stock_plus_call_hedge": -0.013981456405495129,
+              "long_straddle": -0.3622750218063923
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.5664933820262744
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.14321407125433852,
+            "confidence_score": 0.7204850331492842,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Scale in and overwrite calls if upside slows",
+            "pair_trade": "Pair trade: fund DG partly with short XOM",
+            "actual_return": -0.013365233891593054,
+            "weighted_return": -0.0019140895588815076,
+            "scenario_returns": {
+              "buy_shares": -0.013365233891593054,
+              "short_shares": 0.013365233891593054,
+              "buy_call": -1.0,
+              "buy_put": -0.518092218257635,
+              "covered_call": 0.006741208842526134,
+              "covered_put": 0.032076096283505114,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.01546406345702045,
+              "long_straddle": -0.7637119330850217
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.032076096283505114
+            ]
+          },
+          {
+            "ticker": "XOM",
+            "action": "Short",
+            "target_weight": 0.1349355442663089,
+            "confidence_score": 0.6788372066532055,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short XOM to fund more TJX",
+            "actual_return": -0.09383198096516376,
+            "weighted_return": 0.01266126942112031,
+            "scenario_returns": {
+              "buy_shares": -0.09383198096516376,
+              "short_shares": 0.09383198096516376,
+              "buy_call": -1.0,
+              "buy_put": 3.965434678770337,
+              "covered_call": -0.08221217517397504,
+              "covered_put": 0.037669203047440196,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.07383965822939645,
+              "long_straddle": 1.4127934281998407
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.965434678770337
+            ]
+          },
+          {
+            "ticker": "CME",
+            "action": "Short",
+            "target_weight": 0.09200007631307736,
+            "confidence_score": 0.46283635016874225,
+            "equity_strategy": "Hold cash",
+            "options_strategy": "No options setup",
+            "hedge_strategy": "No hedge needed",
+            "pair_trade": "Pair trade: short CME to fund more TJX",
+            "actual_return": -0.04362805074376974,
+            "weighted_return": 0.004013783997817628,
+            "scenario_returns": {
+              "buy_shares": -0.04362805074376974,
+              "short_shares": 0.04362805074376974,
+              "buy_call": -1.0,
+              "buy_put": 1.5854165694444229,
+              "covered_call": -0.03389021649852258,
+              "covered_put": 0.02722880762118818,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.025658090863704096,
+              "long_straddle": 0.2520738840488991
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.5854165694444229
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Short",
+            "target_weight": 0.09199967891136217,
+            "confidence_score": 0.46283435090997227,
+            "equity_strategy": "Hold cash",
+            "options_strategy": "No options setup",
+            "hedge_strategy": "No hedge needed",
+            "pair_trade": "Pair trade: short MPC to fund more TJX",
+            "actual_return": -0.08756417569880193,
+            "weighted_return": 0.00805587604842788,
+            "scenario_returns": {
+              "buy_shares": -0.08756417569880193,
+              "short_shares": 0.08756417569880193,
+              "buy_call": -1.0,
+              "buy_put": 2.989588446634859,
+              "covered_call": -0.07305209605738287,
+              "covered_put": 0.03181118170374794,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.06452071298925502,
+              "long_straddle": 0.9462323420833957
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              2.989588446634859
+            ]
+          },
+          {
+            "ticker": "WMT",
+            "action": "Buy",
+            "target_weight": 0.0919982320197741,
+            "confidence_score": 0.4628270718505567,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund WMT partly with short XOM",
+            "actual_return": 0.020899665278798274,
+            "weighted_return": 0.0019227322554545003,
+            "scenario_returns": {
+              "buy_shares": 0.020899665278798274,
+              "short_shares": -0.020899665278798274,
+              "buy_call": 0.4380111211943582,
+              "buy_put": -1.0,
+              "covered_call": 0.02664051147188701,
+              "covered_put": -0.015119462914469136,
+              "call_spread": 1.4847648133803506,
+              "short_stock_plus_call_hedge": -0.014533729934883804,
+              "long_straddle": -0.25284075270287315
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.4847648133803506
+            ]
+          },
+          {
+            "ticker": "GS",
+            "action": "Buy",
+            "target_weight": 0.09199637975687842,
+            "confidence_score": 0.46281775343874076,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund GS partly with short XOM",
+            "actual_return": 0.052629751779204925,
+            "weighted_return": 0.004841746631189984,
+            "scenario_returns": {
+              "buy_shares": 0.052629751779204925,
+              "short_shares": -0.052629751779204925,
+              "buy_call": 1.5737849802214225,
+              "buy_put": -1.0,
+              "covered_call": 0.032048556827496064,
+              "covered_put": -0.04170263610390905,
+              "call_spread": 1.4189974113820443,
+              "short_stock_plus_call_hedge": -0.02044838717439288,
+              "long_straddle": 0.3223062614008322
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              1.5737849802214225
+            ]
+          },
+          {
+            "ticker": "MS",
+            "action": "Buy",
+            "target_weight": 0.09199634979843278,
+            "confidence_score": 0.46281760272302186,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund MS partly with short XOM",
+            "actual_return": 0.08852342219319587,
+            "weighted_return": 0.008143831713439595,
+            "scenario_returns": {
+              "buy_shares": 0.08852342219319587,
+              "short_shares": -0.08852342219319587,
+              "buy_call": 3.856404451775585,
+              "buy_put": -1.0,
+              "covered_call": 0.0299761709362011,
+              "covered_put": -0.07958062270744753,
+              "call_spread": 1.4710421709030779,
+              "short_stock_plus_call_hedge": -0.01822818158418206,
+              "long_straddle": 1.503414478630029
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.856404451775585
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Buy",
+            "target_weight": 0.09199516207030216,
+            "confidence_score": 0.4628116274697939,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund SLB partly with short XOM",
+            "actual_return": 0.02264150943396226,
+            "weighted_return": 0.0020829093298936332,
+            "scenario_returns": {
+              "buy_shares": 0.02264150943396226,
+              "short_shares": -0.02264150943396226,
+              "buy_call": -0.3082611083348753,
+              "buy_put": -1.0,
+              "covered_call": 0.04496446117378422,
+              "covered_put": -0.0009064521524503773,
+              "call_spread": 0.868064634557916,
+              "short_stock_plus_call_hedge": -0.032731294577727985,
+              "long_straddle": -0.6482451527233538
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.868064634557916
+            ]
+          }
+        ]
+      },
+      "Model-Driven": {
+        "portfolio_return": 0.042718544450378,
+        "rows": [
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.16986450560952554,
+            "confidence_score": 0.8545587237557025,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Scale in and overwrite calls if upside slows",
+            "pair_trade": "Pair trade: fund TJX partly with short XOM",
+            "actual_return": 0.017134154080467034,
+            "weighted_return": 0.0029104846119159676,
+            "scenario_returns": {
+              "buy_shares": 0.017134154080467034,
+              "short_shares": -0.017134154080467034,
+              "buy_call": 0.22549136395639097,
+              "buy_put": -1.0,
+              "covered_call": 0.023293471367264354,
+              "covered_put": -0.011805356235538987,
+              "call_spread": 0.5664933820262744,
+              "short_stock_plus_call_hedge": -0.013981456405495129,
+              "long_straddle": -0.3622750218063923
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.5664933820262744
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.14321407125433855,
+            "confidence_score": 0.7204850331492842,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Scale in and overwrite calls if upside slows",
+            "pair_trade": "Pair trade: fund DG partly with short XOM",
+            "actual_return": -0.013365233891593054,
+            "weighted_return": -0.001914089558881508,
+            "scenario_returns": {
+              "buy_shares": -0.013365233891593054,
+              "short_shares": 0.013365233891593054,
+              "buy_call": -1.0,
+              "buy_put": -0.518092218257635,
+              "covered_call": 0.006741208842526134,
+              "covered_put": 0.032076096283505114,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.01546406345702045,
+              "long_straddle": -0.7637119330850217
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.032076096283505114
+            ]
+          },
+          {
+            "ticker": "XOM",
+            "action": "Short",
+            "target_weight": 0.13493554426630894,
+            "confidence_score": 0.6788372066532055,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short XOM to fund more TJX",
+            "actual_return": -0.09383198096516376,
+            "weighted_return": 0.012661269421120313,
+            "scenario_returns": {
+              "buy_shares": -0.09383198096516376,
+              "short_shares": 0.09383198096516376,
+              "buy_call": -1.0,
+              "buy_put": 3.965434678770337,
+              "covered_call": -0.08221217517397504,
+              "covered_put": 0.037669203047440196,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.07383965822939645,
+              "long_straddle": 1.4127934281998407
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              3.965434678770337
+            ]
+          },
+          {
+            "ticker": "CME",
+            "action": "Short",
+            "target_weight": 0.09200007631307737,
+            "confidence_score": 0.46283635016874225,
+            "equity_strategy": "Hold cash",
+            "options_strategy": "No options setup",
+            "hedge_strategy": "No hedge needed",
+            "pair_trade": "Pair trade: short CME to fund more TJX",
+            "actual_return": -0.04362805074376974,
+            "weighted_return": 0.004013783997817628,
+            "scenario_returns": {
+              "buy_shares": -0.04362805074376974,
+              "short_shares": 0.04362805074376974,
+              "buy_call": -1.0,
+              "buy_put": 1.5854165694444229,
+              "covered_call": -0.03389021649852258,
+              "covered_put": 0.02722880762118818,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.025658090863704096,
+              "long_straddle": 0.2520738840488991
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.5854165694444229
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Short",
+            "target_weight": 0.0919996789113622,
+            "confidence_score": 0.46283435090997227,
+            "equity_strategy": "Hold cash",
+            "options_strategy": "No options setup",
+            "hedge_strategy": "No hedge needed",
+            "pair_trade": "Pair trade: short MPC to fund more TJX",
+            "actual_return": -0.08756417569880193,
+            "weighted_return": 0.008055876048427882,
+            "scenario_returns": {
+              "buy_shares": -0.08756417569880193,
+              "short_shares": 0.08756417569880193,
+              "buy_call": -1.0,
+              "buy_put": 2.989588446634859,
+              "covered_call": -0.07305209605738287,
+              "covered_put": 0.03181118170374794,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.06452071298925502,
+              "long_straddle": 0.9462323420833957
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              2.989588446634859
+            ]
+          },
+          {
+            "ticker": "WMT",
+            "action": "Buy",
+            "target_weight": 0.09199823201977411,
+            "confidence_score": 0.4628270718505567,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund WMT partly with short XOM",
+            "actual_return": 0.020899665278798274,
+            "weighted_return": 0.0019227322554545006,
+            "scenario_returns": {
+              "buy_shares": 0.020899665278798274,
+              "short_shares": -0.020899665278798274,
+              "buy_call": 0.4380111211943582,
+              "buy_put": -1.0,
+              "covered_call": 0.02664051147188701,
+              "covered_put": -0.015119462914469136,
+              "call_spread": 1.4847648133803506,
+              "short_stock_plus_call_hedge": -0.014533729934883804,
+              "long_straddle": -0.25284075270287315
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.4847648133803506
+            ]
+          },
+          {
+            "ticker": "GS",
+            "action": "Buy",
+            "target_weight": 0.09199637975687844,
+            "confidence_score": 0.46281775343874076,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund GS partly with short XOM",
+            "actual_return": 0.052629751779204925,
+            "weighted_return": 0.004841746631189985,
+            "scenario_returns": {
+              "buy_shares": 0.052629751779204925,
+              "short_shares": -0.052629751779204925,
+              "buy_call": 1.5737849802214225,
+              "buy_put": -1.0,
+              "covered_call": 0.032048556827496064,
+              "covered_put": -0.04170263610390905,
+              "call_spread": 1.4189974113820443,
+              "short_stock_plus_call_hedge": -0.02044838717439288,
+              "long_straddle": 0.3223062614008322
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              1.5737849802214225
+            ]
+          },
+          {
+            "ticker": "MS",
+            "action": "Buy",
+            "target_weight": 0.09199634979843278,
+            "confidence_score": 0.46281760272302186,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund MS partly with short XOM",
+            "actual_return": 0.08852342219319587,
+            "weighted_return": 0.008143831713439595,
+            "scenario_returns": {
+              "buy_shares": 0.08852342219319587,
+              "short_shares": -0.08852342219319587,
+              "buy_call": 3.856404451775585,
+              "buy_put": -1.0,
+              "covered_call": 0.0299761709362011,
+              "covered_put": -0.07958062270744753,
+              "call_spread": 1.4710421709030779,
+              "short_stock_plus_call_hedge": -0.01822818158418206,
+              "long_straddle": 1.503414478630029
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.856404451775585
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Buy",
+            "target_weight": 0.09199516207030217,
+            "confidence_score": 0.4628116274697939,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund SLB partly with short XOM",
+            "actual_return": 0.02264150943396226,
+            "weighted_return": 0.0020829093298936337,
+            "scenario_returns": {
+              "buy_shares": 0.02264150943396226,
+              "short_shares": -0.02264150943396226,
+              "buy_call": -0.3082611083348753,
+              "buy_put": -1.0,
+              "covered_call": 0.04496446117378422,
+              "covered_put": -0.0009064521524503773,
+              "call_spread": 0.868064634557916,
+              "short_stock_plus_call_hedge": -0.032731294577727985,
+              "long_straddle": -0.6482451527233538
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.868064634557916
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "2w": {
+    "cutoff_date": "2026-03-30",
+    "horizon_days": 10,
+    "modes": {
+      "Conservative": {
+        "portfolio_return": -0.05227248065435921,
+        "rows": [
+          {
+            "ticker": "XOM",
+            "action": "Buy",
+            "target_weight": 0.39072198159559623,
+            "confidence_score": 0.9766898534414254,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Scale in and overwrite calls if upside slows",
+            "pair_trade": "",
+            "actual_return": -0.13378433545226565,
+            "weighted_return": -0.05227248065435921,
+            "scenario_returns": {
+              "buy_shares": -0.13378433545226565,
+              "short_shares": 0.13378433545226565,
+              "buy_call": -1.0,
+              "buy_put": 5.8250931386773805,
+              "covered_call": -0.12059226103514491,
+              "covered_put": 0.05034290621149383,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.11199312189566724,
+              "long_straddle": 2.232048539551157
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              5.8250931386773805
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Hold",
+            "target_weight": 0.3203243327697649,
+            "confidence_score": 0.8007164694164477,
+            "equity_strategy": "Reduce longs / avoid entry",
+            "options_strategy": "Buy standalone put",
+            "hedge_strategy": "Protect downside without naked short exposure",
+            "pair_trade": "",
+            "actual_return": -0.0007762468464971306,
+            "weighted_return": 0.0,
+            "scenario_returns": {
+              "buy_shares": -0.0007762468464971306,
+              "short_shares": 0.0007762468464971306,
+              "buy_call": -1.0,
+              "buy_put": -0.9836177613789651,
+              "covered_call": 0.03980576307110966,
+              "covered_put": 0.038498596450108516,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.048796575348430335,
+              "long_straddle": -0.9919938453035531
+            },
+            "best_realized_strategy": [
+              "covered_call",
+              0.03980576307110966
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Hold",
+            "target_weight": 0.28895368563463886,
+            "confidence_score": 0.7222990928776452,
+            "equity_strategy": "Reduce longs / avoid entry",
+            "options_strategy": "Buy standalone put",
+            "hedge_strategy": "Protect downside without naked short exposure",
+            "pair_trade": "",
+            "actual_return": -0.08659650840267574,
+            "weighted_return": 0.0,
+            "scenario_returns": {
+              "buy_shares": -0.08659650840267574,
+              "short_shares": 0.08659650840267574,
+              "buy_call": -1.0,
+              "buy_put": 1.6004065145494777,
+              "covered_call": -0.06003176398397768,
+              "covered_put": 0.05299914268672401,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.051105985084740124,
+              "long_straddle": 0.2588226659318136
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.6004065145494777
+            ]
+          }
+        ]
+      },
+      "Risky": {
+        "portfolio_return": 0.01689971566031505,
+        "rows": [
+          {
+            "ticker": "XOM",
+            "action": "Buy",
+            "target_weight": 0.179847151080153,
+            "confidence_score": 0.9766898534414254,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Scale in and overwrite calls if upside slows",
+            "pair_trade": "Pair trade: fund XOM partly with short SLB",
+            "actual_return": -0.13378433545226565,
+            "weighted_return": -0.02406073159024149,
+            "scenario_returns": {
+              "buy_shares": -0.13378433545226565,
+              "short_shares": 0.13378433545226565,
+              "buy_call": -1.0,
+              "buy_put": 5.8250931386773805,
+              "covered_call": -0.12059226103514491,
+              "covered_put": 0.05034290621149383,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.11199312189566724,
+              "long_straddle": 2.232048539551157
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              5.8250931386773805
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Short",
+            "target_weight": 0.14744350557148797,
+            "confidence_score": 0.8007164694164477,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short SLB to fund more XOM",
+            "actual_return": -0.0007762468464971306,
+            "weighted_return": 0.00011445255623634965,
+            "scenario_returns": {
+              "buy_shares": -0.0007762468464971306,
+              "short_shares": 0.0007762468464971306,
+              "buy_call": -1.0,
+              "buy_put": -0.9836177613789651,
+              "covered_call": 0.03980576307110966,
+              "covered_put": 0.038498596450108516,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.048796575348430335,
+              "long_straddle": -0.9919938453035531
+            },
+            "best_realized_strategy": [
+              "covered_call",
+              0.03980576307110966
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Short",
+            "target_weight": 0.133003771488053,
+            "confidence_score": 0.7222990928776452,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short MPC to fund more XOM",
+            "actual_return": -0.08659650840267574,
+            "weighted_return": 0.011517662215252746,
+            "scenario_returns": {
+              "buy_shares": -0.08659650840267574,
+              "short_shares": 0.08659650840267574,
+              "buy_call": -1.0,
+              "buy_put": 1.6004065145494777,
+              "covered_call": -0.06003176398397768,
+              "covered_put": 0.05299914268672401,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.051105985084740124,
+              "long_straddle": 0.2588226659318136
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.6004065145494777
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.10860074880589003,
+            "confidence_score": 0.5897744212116076,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund DG partly with short SLB",
+            "actual_return": 0.01485064494229471,
+            "weighted_return": 0.0016127911609836092,
+            "scenario_returns": {
+              "buy_shares": 0.01485064494229471,
+              "short_shares": -0.01485064494229471,
+              "buy_call": -0.5738540040207779,
+              "buy_put": -1.0,
+              "covered_call": 0.04078060172004595,
+              "covered_put": 0.00864240874363564,
+              "call_spread": 0.43795469458413755,
+              "short_stock_plus_call_hedge": -0.03484872574754581,
+              "long_straddle": -0.7800167483573767
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.43795469458413755
+            ]
+          },
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.09021145022703736,
+            "confidence_score": 0.4899082780672791,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund TJX partly with short SLB",
+            "actual_return": 0.02882084857821443,
+            "weighted_return": 0.0025999705470145717,
+            "scenario_returns": {
+              "buy_shares": 0.02882084857821443,
+              "short_shares": -0.02882084857821443,
+              "buy_call": 0.8232433636316353,
+              "buy_put": -1.0,
+              "covered_call": 0.02761168654519748,
+              "covered_put": -0.0227495832277658,
+              "call_spread": 1.4282326596801935,
+              "short_stock_plus_call_hedge": -0.015807461117427344,
+              "long_straddle": -0.02054993720829624
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.4282326596801935
+            ]
+          },
+          {
+            "ticker": "WMT",
+            "action": "Buy",
+            "target_weight": 0.08522770123933687,
+            "confidence_score": 0.46284320064374695,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund WMT partly with short SLB",
+            "actual_return": 0.012550607287449278,
+            "weighted_return": 0.0010696594082669712,
+            "scenario_returns": {
+              "buy_shares": 0.012550607287449278,
+              "short_shares": -0.012550607287449278,
+              "buy_call": -0.39444681659909653,
+              "buy_put": -1.0,
+              "covered_call": 0.0247291486576438,
+              "covered_put": -0.002232229947835278,
+              "call_spread": 0.5652085213735415,
+              "short_stock_plus_call_hedge": -0.020725854692006874,
+              "long_straddle": -0.6803397128011885
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.5652085213735415
+            ]
+          },
+          {
+            "ticker": "CME",
+            "action": "Buy",
+            "target_weight": 0.08522282118724904,
+            "confidence_score": 0.46281669870957765,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund CME partly with short SLB",
+            "actual_return": -0.0018482424894146199,
+            "weighted_return": -0.00015751243918605819,
+            "scenario_returns": {
+              "buy_shares": -0.0018482424894146199,
+              "short_shares": 0.0018482424894146199,
+              "buy_call": -1.0,
+              "buy_put": -0.9124425849029913,
+              "covered_call": 0.012787587948545967,
+              "covered_put": 0.014492629306050608,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.021450058348667717,
+              "long_straddle": -0.9583796858791781
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.014492629306050608
+            ]
+          },
+          {
+            "ticker": "MS",
+            "action": "Buy",
+            "target_weight": 0.0852221844707802,
+            "confidence_score": 0.4628132409149398,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund MS partly with short SLB",
+            "actual_return": 0.15766875039464545,
+            "weighted_return": 0.013436875331409873,
+            "scenario_returns": {
+              "buy_shares": 0.15766875039464545,
+              "short_shares": -0.15766875039464545,
+              "buy_call": 5.354651767251361,
+              "buy_put": -1.0,
+              "covered_call": 0.036095290326290205,
+              "covered_put": -0.1436345404821615,
+              "call_spread": 1.4108499870901963,
+              "short_stock_plus_call_hedge": -0.024811548479680673,
+              "long_straddle": 2.3239805475212436
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              5.354651767251361
+            ]
+          },
+          {
+            "ticker": "GS",
+            "action": "Buy",
+            "target_weight": 0.08522066593001251,
+            "confidence_score": 0.4628049942268442,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund GS partly with short SLB",
+            "actual_return": 0.1263372956909361,
+            "weighted_return": 0.010766548470578475,
+            "scenario_returns": {
+              "buy_shares": 0.1263372956909361,
+              "short_shares": -0.1263372956909361,
+              "buy_call": 3.6068395044410173,
+              "buy_put": -1.0,
+              "covered_call": 0.0476553205827665,
+              "covered_put": -0.11454125505581865,
+              "call_spread": 1.7018202846736905,
+              "short_stock_plus_call_hedge": -0.02742385437329571,
+              "long_straddle": 1.399189267789649
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.6068395044410173
+            ]
+          }
+        ]
+      },
+      "Model-Driven": {
+        "portfolio_return": 0.01689971566031504,
+        "rows": [
+          {
+            "ticker": "XOM",
+            "action": "Buy",
+            "target_weight": 0.179847151080153,
+            "confidence_score": 0.9766898534414254,
+            "equity_strategy": "Buy shares",
+            "options_strategy": "Covered call",
+            "hedge_strategy": "Scale in and overwrite calls if upside slows",
+            "pair_trade": "Pair trade: fund XOM partly with short SLB",
+            "actual_return": -0.13378433545226565,
+            "weighted_return": -0.02406073159024149,
+            "scenario_returns": {
+              "buy_shares": -0.13378433545226565,
+              "short_shares": 0.13378433545226565,
+              "buy_call": -1.0,
+              "buy_put": 5.8250931386773805,
+              "covered_call": -0.12059226103514491,
+              "covered_put": 0.05034290621149383,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.11199312189566724,
+              "long_straddle": 2.232048539551157
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              5.8250931386773805
+            ]
+          },
+          {
+            "ticker": "SLB",
+            "action": "Short",
+            "target_weight": 0.14744350557148797,
+            "confidence_score": 0.8007164694164477,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short SLB to fund more XOM",
+            "actual_return": -0.0007762468464971306,
+            "weighted_return": 0.00011445255623634965,
+            "scenario_returns": {
+              "buy_shares": -0.0007762468464971306,
+              "short_shares": 0.0007762468464971306,
+              "buy_call": -1.0,
+              "buy_put": -0.9836177613789651,
+              "covered_call": 0.03980576307110966,
+              "covered_put": 0.038498596450108516,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.048796575348430335,
+              "long_straddle": -0.9919938453035531
+            },
+            "best_realized_strategy": [
+              "covered_call",
+              0.03980576307110966
+            ]
+          },
+          {
+            "ticker": "MPC",
+            "action": "Short",
+            "target_weight": 0.13300377148805298,
+            "confidence_score": 0.7222990928776452,
+            "equity_strategy": "Short shares",
+            "options_strategy": "Covered put",
+            "hedge_strategy": "Short stock and use calls as tail-risk hedge",
+            "pair_trade": "Pair trade: short MPC to fund more XOM",
+            "actual_return": -0.08659650840267574,
+            "weighted_return": 0.011517662215252744,
+            "scenario_returns": {
+              "buy_shares": -0.08659650840267574,
+              "short_shares": 0.08659650840267574,
+              "buy_call": -1.0,
+              "buy_put": 1.6004065145494777,
+              "covered_call": -0.06003176398397768,
+              "covered_put": 0.05299914268672401,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": 0.051105985084740124,
+              "long_straddle": 0.2588226659318136
+            },
+            "best_realized_strategy": [
+              "buy_put",
+              1.6004065145494777
+            ]
+          },
+          {
+            "ticker": "DG",
+            "action": "Buy",
+            "target_weight": 0.10860074880589003,
+            "confidence_score": 0.5897744212116076,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund DG partly with short SLB",
+            "actual_return": 0.01485064494229471,
+            "weighted_return": 0.0016127911609836092,
+            "scenario_returns": {
+              "buy_shares": 0.01485064494229471,
+              "short_shares": -0.01485064494229471,
+              "buy_call": -0.5738540040207779,
+              "buy_put": -1.0,
+              "covered_call": 0.04078060172004595,
+              "covered_put": 0.00864240874363564,
+              "call_spread": 0.43795469458413755,
+              "short_stock_plus_call_hedge": -0.03484872574754581,
+              "long_straddle": -0.7800167483573767
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.43795469458413755
+            ]
+          },
+          {
+            "ticker": "TJX",
+            "action": "Buy",
+            "target_weight": 0.09021145022703735,
+            "confidence_score": 0.4899082780672791,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund TJX partly with short SLB",
+            "actual_return": 0.02882084857821443,
+            "weighted_return": 0.0025999705470145713,
+            "scenario_returns": {
+              "buy_shares": 0.02882084857821443,
+              "short_shares": -0.02882084857821443,
+              "buy_call": 0.8232433636316353,
+              "buy_put": -1.0,
+              "covered_call": 0.02761168654519748,
+              "covered_put": -0.0227495832277658,
+              "call_spread": 1.4282326596801935,
+              "short_stock_plus_call_hedge": -0.015807461117427344,
+              "long_straddle": -0.02054993720829624
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              1.4282326596801935
+            ]
+          },
+          {
+            "ticker": "WMT",
+            "action": "Buy",
+            "target_weight": 0.08522770123933687,
+            "confidence_score": 0.46284320064374695,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund WMT partly with short SLB",
+            "actual_return": 0.012550607287449278,
+            "weighted_return": 0.0010696594082669712,
+            "scenario_returns": {
+              "buy_shares": 0.012550607287449278,
+              "short_shares": -0.012550607287449278,
+              "buy_call": -0.39444681659909653,
+              "buy_put": -1.0,
+              "covered_call": 0.0247291486576438,
+              "covered_put": -0.002232229947835278,
+              "call_spread": 0.5652085213735415,
+              "short_stock_plus_call_hedge": -0.020725854692006874,
+              "long_straddle": -0.6803397128011885
+            },
+            "best_realized_strategy": [
+              "call_spread",
+              0.5652085213735415
+            ]
+          },
+          {
+            "ticker": "CME",
+            "action": "Buy",
+            "target_weight": 0.08522282118724903,
+            "confidence_score": 0.46281669870957765,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund CME partly with short SLB",
+            "actual_return": -0.0018482424894146199,
+            "weighted_return": -0.00015751243918605816,
+            "scenario_returns": {
+              "buy_shares": -0.0018482424894146199,
+              "short_shares": 0.0018482424894146199,
+              "buy_call": -1.0,
+              "buy_put": -0.9124425849029913,
+              "covered_call": 0.012787587948545967,
+              "covered_put": 0.014492629306050608,
+              "call_spread": -1.0,
+              "short_stock_plus_call_hedge": -0.021450058348667717,
+              "long_straddle": -0.9583796858791781
+            },
+            "best_realized_strategy": [
+              "covered_put",
+              0.014492629306050608
+            ]
+          },
+          {
+            "ticker": "MS",
+            "action": "Buy",
+            "target_weight": 0.08522218447078019,
+            "confidence_score": 0.4628132409149398,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund MS partly with short SLB",
+            "actual_return": 0.15766875039464545,
+            "weighted_return": 0.013436875331409871,
+            "scenario_returns": {
+              "buy_shares": 0.15766875039464545,
+              "short_shares": -0.15766875039464545,
+              "buy_call": 5.354651767251361,
+              "buy_put": -1.0,
+              "covered_call": 0.036095290326290205,
+              "covered_put": -0.1436345404821615,
+              "call_spread": 1.4108499870901963,
+              "short_stock_plus_call_hedge": -0.024811548479680673,
+              "long_straddle": 2.3239805475212436
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              5.354651767251361
+            ]
+          },
+          {
+            "ticker": "GS",
+            "action": "Buy",
+            "target_weight": 0.0852206659300125,
+            "confidence_score": 0.4628049942268442,
+            "equity_strategy": "Starter long",
+            "options_strategy": "Call spread",
+            "hedge_strategy": "Keep risk defined with limited premium",
+            "pair_trade": "Pair trade: fund GS partly with short SLB",
+            "actual_return": 0.1263372956909361,
+            "weighted_return": 0.010766548470578473,
+            "scenario_returns": {
+              "buy_shares": 0.1263372956909361,
+              "short_shares": -0.1263372956909361,
+              "buy_call": 3.6068395044410173,
+              "buy_put": -1.0,
+              "covered_call": 0.0476553205827665,
+              "covered_put": -0.11454125505581865,
+              "call_spread": 1.7018202846736905,
+              "short_stock_plus_call_hedge": -0.02742385437329571,
+              "long_straddle": 1.399189267789649
+            },
+            "best_realized_strategy": [
+              "buy_call",
+              3.6068395044410173
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
