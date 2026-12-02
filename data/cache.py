@@ -3,11 +3,21 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, time, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
 from data.db import connect, initialize_schema
+
+
+def _last_completed_session_date():
+    """Latest date whose US regular session has finished (16:15 ET, small buffer)."""
+    now_et = datetime.now(ZoneInfo("America/New_York"))
+    if now_et.time() >= time(16, 15):
+        return now_et.date()
+    return now_et.date() - timedelta(days=1)
 
 
 def store_price_history(ticker: str, history: pd.DataFrame) -> int:
@@ -18,6 +28,11 @@ def store_price_history(ticker: str, history: pd.DataFrame) -> int:
     rows = []
     frame = history.copy()
     frame.index = pd.to_datetime(frame.index).tz_localize(None)
+    # Some sources (e.g. yfinance) return today's still-forming bar during market
+    # hours. Storing it as a "close" would feed a partial day to the models, so keep
+    # only completed sessions. INSERT OR REPLACE picks up the real close on the next
+    # refresh after the bell.
+    frame = frame[frame.index.date <= _last_completed_session_date()]
     for idx, row in frame.iterrows():
         rows.append(
             (
@@ -258,6 +273,12 @@ def store_scored_headlines(ticker: str, rows: list[dict[str, Any]]) -> int:
     initialize_schema()
     if not rows:
         return 0
+    # Migrate: add is_major column if it doesn't exist yet
+    with connect() as conn:
+        try:
+            conn.execute("ALTER TABLE scored_headlines ADD COLUMN is_major INTEGER NOT NULL DEFAULT 0")
+        except Exception:
+            pass
     values = []
     for row in rows:
         values.append(
@@ -270,6 +291,7 @@ def store_scored_headlines(ticker: str, rows: list[dict[str, Any]]) -> int:
                 _to_float(row.get("sentiment")),
                 int(row.get("risk_score", 5)),
                 row.get("direction", "neutral"),
+                int(bool(row.get("is_major", False))),
                 json.dumps(row, default=str),
             )
         )
@@ -277,8 +299,8 @@ def store_scored_headlines(ticker: str, rows: list[dict[str, Any]]) -> int:
         conn.executemany(
             """
             INSERT OR REPLACE INTO scored_headlines
-            (ticker, published_at, headline, source, url, sentiment_score, risk_score, direction, payload_json)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (ticker, published_at, headline, source, url, sentiment_score, risk_score, direction, is_major, payload_json)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             values,
         )
@@ -290,7 +312,8 @@ def load_scored_headlines(ticker: str, limit: int = 50) -> pd.DataFrame:
     with connect() as conn:
         return pd.read_sql_query(
             """
-            SELECT published_at, headline, source, url, sentiment_score, risk_score, direction, payload_json
+            SELECT published_at, headline, source, url, sentiment_score, risk_score, direction,
+                   COALESCE(is_major, 0) as is_major, payload_json
             FROM scored_headlines
             WHERE ticker = ?
             ORDER BY published_at DESC

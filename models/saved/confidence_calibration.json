@@ -1,0 +1,299 @@
+{
+  "horizon": 5,
+  "built_at": "2026-12-02T18:02:53+00:00",
+  "n_predictions": 50904,
+  "n_tickers": 22,
+  "overall_accuracy": 0.5109618104667609,
+  "curve_z": [
+    0.0699,
+    0.2075,
+    0.3496,
+    0.5053,
+    0.6789,
+    0.8685,
+    1.0875,
+    1.3628,
+    1.7842,
+    2.7033
+  ],
+  "curve_p": [
+    0.4945,
+    0.4981,
+    0.5019,
+    0.5042,
+    0.509,
+    0.509,
+    0.5104,
+    0.5271,
+    0.5271,
+    0.5271
+  ],
+  "bins": [
+    {
+      "z_lo": 0.0,
+      "z_hi": 0.1375,
+      "z_mid": 0.0699,
+      "hits": 2517,
+      "n": 5091,
+      "raw_hit_rate": 0.4944,
+      "shrunk": 0.4945,
+      "calibrated": 0.4945
+    },
+    {
+      "z_lo": 0.1375,
+      "z_hi": 0.2778,
+      "z_mid": 0.2075,
+      "hits": 2535,
+      "n": 5090,
+      "raw_hit_rate": 0.498,
+      "shrunk": 0.4981,
+      "calibrated": 0.4981
+    },
+    {
+      "z_lo": 0.2778,
+      "z_hi": 0.4265,
+      "z_mid": 0.3496,
+      "hits": 2555,
+      "n": 5090,
+      "raw_hit_rate": 0.502,
+      "shrunk": 0.5019,
+      "calibrated": 0.5019
+    },
+    {
+      "z_lo": 0.4266,
+      "z_hi": 0.5903,
+      "z_mid": 0.5053,
+      "hits": 2567,
+      "n": 5091,
+      "raw_hit_rate": 0.5042,
+      "shrunk": 0.5042,
+      "calibrated": 0.5042
+    },
+    {
+      "z_lo": 0.5903,
+      "z_hi": 0.7719,
+      "z_mid": 0.6789,
+      "hits": 2595,
+      "n": 5090,
+      "raw_hit_rate": 0.5098,
+      "shrunk": 0.5097,
+      "calibrated": 0.509
+    },
+    {
+      "z_lo": 0.772,
+      "z_hi": 0.9738,
+      "z_mid": 0.8685,
+      "hits": 2588,
+      "n": 5090,
+      "raw_hit_rate": 0.5084,
+      "shrunk": 0.5084,
+      "calibrated": 0.509
+    },
+    {
+      "z_lo": 0.9738,
+      "z_hi": 1.2158,
+      "z_mid": 1.0875,
+      "hits": 2599,
+      "n": 5091,
+      "raw_hit_rate": 0.5105,
+      "shrunk": 0.5104,
+      "calibrated": 0.5104
+    },
+    {
+      "z_lo": 1.2159,
+      "z_hi": 1.5421,
+      "z_mid": 1.3628,
+      "hits": 2725,
+      "n": 5090,
+      "raw_hit_rate": 0.5354,
+      "shrunk": 0.535,
+      "calibrated": 0.5271
+    },
+    {
+      "z_lo": 1.5422,
+      "z_hi": 2.1219,
+      "z_mid": 1.7842,
+      "hits": 2718,
+      "n": 5090,
+      "raw_hit_rate": 0.534,
+      "shrunk": 0.5337,
+      "calibrated": 0.5271
+    },
+    {
+      "z_lo": 2.1223,
+      "z_hi": 48.8571,
+      "z_mid": 2.7033,
+      "hits": 2611,
+      "n": 5091,
+      "raw_hit_rate": 0.5129,
+      "shrunk": 0.5127,
+      "calibrated": 0.5271
+    }
+  ],
+  "tickers": {
+    "LLY": {
+      "accuracy": 0.496,
+      "n": 2226
+    },
+    "LQDA": {
+      "accuracy": 0.5275,
+      "n": 2184
+    },
+    "MPC": {
+      "accuracy": 0.5539,
+      "n": 2226
+    },
+    "MS": {
+      "accuracy": 0.4897,
+      "n": 2142
+    },
+    "MSFT": {
+      "accuracy": 0.5031,
+      "n": 2226
+    },
+    "MTDR": {
+      "accuracy": 0.5192,
+      "n": 2184
+    },
+    "NOG": {
+      "accuracy": 0.5032,
+      "n": 2184
+    },
+    "NVDA": {
+      "accuracy": 0.5305,
+      "n": 2226
+    },
+    "OXY": {
+      "accuracy": 0.5133,
+      "n": 2184
+    },
+    "PBF": {
+      "accuracy": 0.5037,
+      "n": 2184
+    },
+    "PSX": {
+      "accuracy": 0.5385,
+      "n": 2184
+    },
+    "RUN": {
+      "accuracy": 0.5444,
+      "n": 2184
+    },
+    "SLB": {
+      "accuracy": 0.4856,
+      "n": 2226
+    },
+    "SM": {
+      "accuracy": 0.5032,
+      "n": 2184
+    },
+    "STEM": {
+      "accuracy": 0.5105,
+      "n": 2184
+    },
+    "TJX": {
+      "accuracy": 0.5171,
+      "n": 2226
+    },
+    "UNH": {
+      "accuracy": 0.4973,
+      "n": 2226
+    },
+    "VLO": {
+      "accuracy": 0.5211,
+      "n": 2184
+    },
+    "WFRD": {
+      "accuracy": 0.4973,
+      "n": 2184
+    },
+    "WMT": {
+      "accuracy": 0.5422,
+      "n": 2226
+    },
+    "XLK": {
+      "accuracy": 0.462,
+      "n": 2184
+    },
+    "XOM": {
+      "accuracy": 0.4971,
+      "n": 4746
+    },
+    "CME": {
+      "accuracy": 0.5247,
+      "n": 2226,
+      "n_estimated": true
+    },
+    "AR": {
+      "accuracy": 0.5,
+      "n": 2184,
+      "n_estimated": true
+    },
+    "AI": {
+      "accuracy": 0.4766,
+      "n": 2184,
+      "n_estimated": true
+    },
+    "AAPL": {
+      "accuracy": 0.4721,
+      "n": 2226,
+      "n_estimated": true
+    },
+    "AMZN": {
+      "accuracy": 0.5153,
+      "n": 2226,
+      "n_estimated": true
+    },
+    "COST": {
+      "accuracy": 0.5256,
+      "n": 2184,
+      "n_estimated": true
+    },
+    "COP": {
+      "accuracy": 0.5119,
+      "n": 2184,
+      "n_estimated": true
+    },
+    "CRC": {
+      "accuracy": 0.5064,
+      "n": 2184,
+      "n_estimated": true
+    },
+    "CVX": {
+      "accuracy": 0.4959,
+      "n": 2184,
+      "n_estimated": true
+    },
+    "DG": {
+      "accuracy": 0.496,
+      "n": 2226,
+      "n_estimated": true
+    },
+    "IREN": {
+      "accuracy": 0.4907,
+      "n": 1932,
+      "n_estimated": true
+    },
+    "EOG": {
+      "accuracy": 0.5135,
+      "n": 2226,
+      "n_estimated": true
+    },
+    "FANG": {
+      "accuracy": 0.5055,
+      "n": 2184,
+      "n_estimated": true
+    },
+    "GS": {
+      "accuracy": 0.5004,
+      "n": 2226,
+      "n_estimated": true
+    },
+    "JPM": {
+      "accuracy": 0.4816,
+      "n": 2226,
+      "n_estimated": true
+    }
+  },
+  "method": "walk-forward OOS hit rate by |z| decile; shrinkage k=50; isotonic; ticker shrink 500"
+}

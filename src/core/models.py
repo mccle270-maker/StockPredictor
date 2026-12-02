@@ -327,10 +327,15 @@ def train_on_full_data(
     model_type: str = "rf",
     task: str = "reg",
     random_state: int = 42,
+    use_sample_weights: bool = True,
+    half_life_days: int = 252,
 ) -> Any:
     """Train model on full dataset (for final prediction)."""
     model = make_model(model_type, task, random_state)
-    model.fit(X, y)
+    sample_weight = None
+    if use_sample_weights and model_type in ("xgb", "rf", "gbrt"):
+        sample_weight = compute_sample_weights(len(X), half_life_days=half_life_days)
+    model.fit(X, y, sample_weight=sample_weight)
     return model
 
 
@@ -507,17 +512,16 @@ def cross_validate_model(
     model_type: str = "rf",
     task: str = "reg",
     n_splits: int = 5,
+    horizon: int = 5,
 ) -> Dict[str, float]:
     """
-    Perform time-series cross-validation.
-    
-    Returns:
-        Dict with mean metrics across folds
+    Perform time-series cross-validation with a purge gap equal to the prediction
+    horizon to prevent target overlap between train and test windows.
     """
-    tscv = TimeSeriesSplit(n_splits=n_splits)
-    
+    cv = PurgedKFold(n_splits=n_splits, purge_gap=horizon)
+
     metrics_list = []
-    for train_idx, test_idx in tscv.split(X):
+    for train_idx, test_idx in cv.split(X):
         X_train, X_test = X[train_idx], X[test_idx]
         y_train, y_test = y[train_idx], y[test_idx]
         

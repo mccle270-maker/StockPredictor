@@ -54,9 +54,19 @@ CREATE TABLE IF NOT EXISTS scored_headlines (
     sentiment_score REAL,
     risk_score INTEGER NOT NULL,
     direction TEXT NOT NULL,
+    is_major INTEGER NOT NULL DEFAULT 0,
     payload_json TEXT NOT NULL,
     refreshed_at TEXT DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (ticker, published_at, headline)
+);
+
+CREATE TABLE IF NOT EXISTS headline_classifications (
+    headline_hash TEXT PRIMARY KEY,
+    headline TEXT NOT NULL,
+    classification TEXT NOT NULL,
+    reason TEXT,
+    model_used TEXT,
+    classified_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS data_quality_snapshots (
@@ -140,6 +150,41 @@ CREATE TABLE IF NOT EXISTS trade_log (
     notes TEXT,
     payload_json TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS trade_scorecard (
+    id                        INTEGER PRIMARY KEY AUTOINCREMENT,
+    trade_id_open             TEXT,
+    trade_id_close            TEXT,
+    ticker                    TEXT    NOT NULL,
+    sector                    TEXT,
+    side                      TEXT    NOT NULL,
+    entry_date                TEXT    NOT NULL,
+    exit_date                 TEXT,
+    entry_price               REAL    NOT NULL,
+    exit_price                REAL,
+    quantity                  REAL    NOT NULL,
+    gross_return              REAL,
+    net_return_after_slippage REAL,
+    slippage_cost             REAL,
+    max_drawdown_during_trade REAL,
+    max_favorable_excursion   REAL,
+    exit_reason               TEXT,
+    model_signal_at_entry     TEXT,
+    model_signal_at_exit      TEXT,
+    confidence_at_entry       REAL,
+    confidence_at_exit        REAL,
+    regime_at_entry           TEXT,
+    target_type               TEXT,
+    model_type                TEXT,
+    portfolio_mode            TEXT,
+    status                    TEXT    DEFAULT 'open',
+    created_at                TEXT    DEFAULT CURRENT_TIMESTAMP,
+    updated_at                TEXT    DEFAULT CURRENT_TIMESTAMP,
+    payload_json              TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_ts_ticker_status ON trade_scorecard(ticker, status);
+CREATE INDEX IF NOT EXISTS idx_ts_entry_date    ON trade_scorecard(entry_date DESC);
 """
 
 

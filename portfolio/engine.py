@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
+import logging
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -12,10 +13,18 @@ import pandas as pd
 from config import BASE_DIR
 from data.cache import store_strategy_scorecard
 from data.db import connect, initialize_schema
+from portfolio.concentration import apply_concentration_controls
 from portfolio.modes import get_mode_rules
 
+_log = logging.getLogger(__name__)
 
-def generate_portfolio_plan(inference_df: pd.DataFrame, capital: float, mode: str = "Conservative") -> pd.DataFrame:
+
+def generate_portfolio_plan(
+    inference_df: pd.DataFrame,
+    capital: float,
+    mode: str = "Conservative",
+    all_horizon_dfs: dict[int, pd.DataFrame] | None = None,
+) -> pd.DataFrame:
     if inference_df is None or inference_df.empty:
         return pd.DataFrame(columns=["ticker", "action", "target_weight", "capital_allocation", "rationale"])
 
@@ -26,14 +35,127 @@ def generate_portfolio_plan(inference_df: pd.DataFrame, capital: float, mode: st
     if frame.empty:
         return frame
 
-    frame["conviction"] = frame["confidence_score"] * rules["weight_multiplier"]
+    frame["action"] = frame["predicted_direction"].map({"up": "Buy", "down": "Short"}).fillna("Hold")
+    if not rules["allow_shorts"]:
+        frame.loc[frame["action"] == "Short", "action"] = "Hold"
+
+    # ── Minimum share price: no positions in sub-$N (penny) stocks ────────────
+    # Low-priced stocks swing wildly (e.g. +136% in 3 days), so one can dominate
+    # portfolio risk; their options are also thin. Same floor as the peer screen.
+    try:
+        from config import MIN_PORTFOLIO_PRICE
+    except Exception:
+        MIN_PORTFOLIO_PRICE = 3.0
+    _px = pd.to_numeric(frame.get("last_close"), errors="coerce")
+    _penny = frame["ticker"][(_px > 0) & (_px < MIN_PORTFOLIO_PRICE)].tolist()
+    if _penny:
+        frame.loc[frame["ticker"].isin(_penny), "action"] = "Hold"
+        frame.loc[frame["ticker"].isin(_penny), "filter_reason"] = f"price_below_${MIN_PORTFOLIO_PRICE:g}"
+
+    # ── Exclude tickers where model has demonstrated below-random accuracy ─────
+    # Only applied when ≥ 30 scored predictions exist (enough to be statistically meaningful).
+    _no_edge = _below_random_tickers(frame["ticker"].tolist())
+    if _no_edge:
+        frame.loc[frame["ticker"].isin(_no_edge), "action"] = "Hold"
+        frame.loc[frame["ticker"].isin(_no_edge), "no_edge_flag"] = True
+    else:
+        frame["no_edge_flag"] = False
+
+    # ── Earnings blackout: skip tickers with earnings within ±3 calendar days ─
+    _blackout = _earnings_blackout_tickers(frame["ticker"].tolist())
+    if _blackout:
+        frame.loc[frame["ticker"].isin(_blackout), "action"] = "Hold"
+
+    # ── Signal conviction filter: Z-score OR RSI extreme ─────────────────────
+    # Backed by tested metrics in src/config.py TRADING_STRATEGIES["combined_or"]:
+    # accuracy 54.5% → 58.0%, Sharpe 1.55 → 1.94 on 512 holdout days.
+    # Tickers that fail both thresholds are downgraded to Hold.
+    try:
+        from config import SIGNAL_FILTER_ENABLED
+        _filter_on = SIGNAL_FILTER_ENABLED
+    except Exception:
+        _filter_on = True
+    if _filter_on:
+        def _passes_conviction(row: pd.Series) -> bool:
+            # pred_z_score / rsi14 live inside the nested inference payload, not as
+            # top-level columns; reading only the columns made every ticker look like
+            # z=0, RSI=50 and fail. Prefer a column if present, else the payload.
+            # pred_z_score is set by infer.py for vol-scaled models;
+            # fall back to pred_next_ret for legacy raw-return models.
+            payload = row.get("payload") if isinstance(row.get("payload"), dict) else {}
+
+            def _get(key: str):
+                value = row.get(key)
+                return value if value is not None and value == value else payload.get(key)
+
+            z = abs(float(_get("pred_z_score") or _get("pred_next_ret") or 0.0))
+            rsi = float(_get("rsi14") or 50.0)
+            return z >= 1.5 or rsi < 30 or rsi > 70
+        _low_conviction = frame[~frame.apply(_passes_conviction, axis=1)]["ticker"].tolist()
+        if _low_conviction:
+            frame.loc[frame["ticker"].isin(_low_conviction), "action"] = "Hold"
+            frame.loc[frame["ticker"].isin(_low_conviction), "filter_reason"] = "low_conviction"
+
+    # ── Multi-horizon agreement gate ──────────────────────────────────────────
+    # Count how many of the 3 horizon models agree with the primary direction.
+    # Tickers where 0 or 1 other horizons agree are downweighted or excluded.
+    h_agreement = _compute_horizon_agreement(frame, all_horizon_dfs or {})
+    frame["horizon_agreement"] = frame["ticker"].map(h_agreement).fillna(1.0)
+    # Require at least 2 of 3 horizons to agree — exclude trades where only 1 agrees
+    frame = frame[frame["horizon_agreement"] >= (2 / 3)].copy()
+    if frame.empty:
+        return frame
+
+    # ── VIX-gated sizing: reduce exposure in high-volatility regimes ──────────
+    vix_scalar = _vix_size_scalar()
+
+    # ── Kelly-based position sizing ───────────────────────────────────────────
+    # Half-Kelly fraction = max(0, 2*accuracy - 1) / 2 per ticker.
+    # Falls back to confidence_score when no scored history exists.
+    frame["kelly_fraction"] = frame.apply(_kelly_fraction, axis=1)
+
+    # Final weight = kelly * horizon_agreement_boost * vix_scalar, then normalize
+    frame["conviction"] = (
+        frame["kelly_fraction"]
+        * frame["horizon_agreement"]   # boosts tickers where all 3 horizons agree
+        * rules["weight_multiplier"]
+        * vix_scalar
+    )
+    # Only size non-Hold positions
+    frame.loc[frame["action"] == "Hold", "conviction"] = 0.0
     total_conviction = frame["conviction"].sum() or 1.0
     frame["target_weight"] = frame["conviction"] / total_conviction
     frame["capital_allocation"] = frame["target_weight"] * float(capital)
-    frame["action"] = frame["predicted_direction"].map({"up": "Buy", "down": "Short"}).fillna("Hold")
 
-    if not rules["allow_shorts"]:
-        frame.loc[frame["action"] == "Short", "action"] = "Hold"
+    # ── Sector concentration controls ─────────────────────────────────────────
+    try:
+        from config import PortfolioRiskConfig
+        _risk_cfg = PortfolioRiskConfig()
+    except Exception:
+        _risk_cfg = None
+
+    _cc_kwargs = {}
+    if _risk_cfg is not None:
+        _cc_kwargs = dict(
+            max_sector_exposure_pct=_risk_cfg.max_sector_exposure_pct,
+            max_names_per_sector=_risk_cfg.max_names_per_sector,
+            max_single_position_pct=_risk_cfg.max_single_position_pct,
+            max_gross_exposure=_risk_cfg.max_gross_exposure,
+            max_net_beta=_risk_cfg.max_net_beta,
+            correlation_threshold=_risk_cfg.correlation_dedup_threshold,
+            enable_correlation_filter=_risk_cfg.enable_correlation_filter,
+        )
+
+    frame, concentration_report = apply_concentration_controls(frame, capital, **_cc_kwargs)
+    frame.attrs["concentration_report"] = concentration_report.summary_dict()
+
+    if concentration_report.gates_triggered:
+        _log.info(
+            "Concentration controls triggered [%s]: %d dropped, %d scaled",
+            ", ".join(concentration_report.gates_triggered),
+            len(concentration_report.tickers_dropped),
+            len(concentration_report.tickers_scaled),
+        )
 
     strategy_rows = frame.apply(lambda row: pd.Series(build_single_stock_strategy(row, mode=mode)), axis=1)
     frame = pd.concat([frame, strategy_rows], axis=1)
@@ -41,8 +163,9 @@ def generate_portfolio_plan(inference_df: pd.DataFrame, capital: float, mode: st
     frame["pair_trade"] = _build_pair_trade_map(frame)
     frame["rationale"] = frame.apply(
         lambda row: (
-            f"{mode} mode with {row['confidence_score']:.0%} confidence and {row['predicted_direction']} bias. "
-            f"{row['strategy_summary']}"
+            f"{mode} mode — {row['confidence_score']:.0%} confidence, "
+            f"{row['horizon_agreement']:.0%} horizon agreement, "
+            f"VIX scalar {vix_scalar:.0%}. {row['strategy_summary']}"
         ),
         axis=1,
     )
@@ -50,7 +173,120 @@ def generate_portfolio_plan(inference_df: pd.DataFrame, capital: float, mode: st
     return frame
 
 
+# ── Helpers for the new gates ─────────────────────────────────────────────────
+
+def _below_random_tickers(tickers: list[str], min_samples: int = 30, threshold: float = 0.50) -> set[str]:
+    """Return tickers whose scored direction accuracy is below threshold with enough samples."""
+    below: set[str] = set()
+    try:
+        from models.score import get_prediction_scorecard
+        for ticker in tickers:
+            sc = get_prediction_scorecard(ticker)
+            total = sc.get("total_scored") or 0
+            acc = sc.get("direction_accuracy")
+            if total >= min_samples and acc is not None and acc < threshold:
+                below.add(ticker.upper())
+    except Exception:
+        pass
+    return below
+
+
+def _earnings_blackout_tickers(tickers: list[str], window_days: int = 3) -> set[str]:
+    """Return tickers with earnings within ±window_days calendar days of today."""
+    today = date.today()
+    cutoff_low = (today - timedelta(days=window_days)).isoformat()
+    cutoff_high = (today + timedelta(days=window_days)).isoformat()
+    blackout: set[str] = set()
+    try:
+        initialize_schema()
+        with connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT DISTINCT ticker FROM cached_fundamentals
+                WHERE ticker IN ({})
+                  AND earnings_date IS NOT NULL
+                  AND earnings_date >= ? AND earnings_date <= ?
+                """.format(",".join("?" * len(tickers))),
+                [*[t.upper() for t in tickers], cutoff_low, cutoff_high],
+            ).fetchall()
+        blackout = {r["ticker"] for r in rows}
+    except Exception:
+        pass
+    return blackout
+
+
+def _compute_horizon_agreement(
+    primary_frame: pd.DataFrame,
+    all_horizon_dfs: dict[int, pd.DataFrame],
+) -> dict[str, float]:
+    """Return fraction of horizons that agree with the primary direction per ticker."""
+    if not all_horizon_dfs:
+        return {}
+    result: dict[str, float] = {}
+    primary_dirs = primary_frame.set_index("ticker")["predicted_direction"].to_dict()
+    for ticker, primary_dir in primary_dirs.items():
+        agrees = 0
+        total = 0
+        for h_df in all_horizon_dfs.values():
+            if h_df.empty or "ticker" not in h_df.columns:
+                continue
+            row = h_df[h_df["ticker"] == ticker]
+            if row.empty:
+                continue
+            total += 1
+            if str(row.iloc[0].get("predicted_direction", "")) == primary_dir:
+                agrees += 1
+        result[ticker] = agrees / total if total > 0 else 1.0
+    return result
+
+
+def _vix_size_scalar() -> float:
+    """Return a position-size multiplier based on current VIX level."""
+    try:
+        from data.cache import load_macro_history
+        macro_df = load_macro_history()
+        if macro_df.empty or "vix" not in macro_df.columns:
+            return 1.0
+        vix = float(macro_df["vix"].dropna().iloc[-1])
+        if vix >= 35:
+            return 0.40   # extreme fear — very small positions
+        if vix >= 25:
+            return 0.65   # elevated vol — reduce exposure
+        if vix >= 20:
+            return 0.85   # slightly above normal
+        return 1.0        # calm market — full sizing
+    except Exception:
+        return 1.0
+
+
+def _kelly_fraction(row: pd.Series) -> float:
+    """Half-Kelly fraction based on historical direction accuracy."""
+    # Try to load scored accuracy from payload if present
+    accuracy: float | None = None
+    payload = row.get("payload") if hasattr(row, "get") else None
+    if isinstance(payload, dict):
+        psc = payload.get("prediction_scorecard") or {}
+        accuracy = psc.get("direction_accuracy")
+    if accuracy is None:
+        accuracy = float(row.get("accuracy_score") or 0.0)
+
+    if accuracy >= 0.50:
+        # Half-Kelly: edge = 2p - 1, kelly = edge/1 (equal win/loss), half = edge/2
+        half_kelly = max(0.0, (2 * accuracy - 1) / 2)
+        # Blend with confidence so low-accuracy high-confidence doesn't over-allocate
+        return half_kelly * float(row.get("confidence_score") or 0.5)
+    # Below 50% accuracy — fall back to pure confidence as sizing basis
+    return float(row.get("confidence_score") or 0.0) * 0.5
+
+
 def load_latest_portfolio_recommendations(limit: int = 100) -> pd.DataFrame:
+    """Rows from the most recent pipeline run of each portfolio mode.
+
+    Every run stamps all of its rows with one as_of_timestamp, so matching on the
+    latest timestamp per mode returns exactly that run. (Taking the latest row per
+    *ticker* instead would mix in positions from older runs that the newest run
+    dropped, producing stale portfolios whose weights sum past 100%.)
+    """
     initialize_schema()
     with connect() as conn:
         frame = pd.read_sql_query(
@@ -58,12 +294,11 @@ def load_latest_portfolio_recommendations(limit: int = 100) -> pd.DataFrame:
             SELECT pr.*
             FROM portfolio_recommendations pr
             JOIN (
-                SELECT ticker, portfolio_mode, MAX(as_of_timestamp) AS max_ts
+                SELECT portfolio_mode, MAX(as_of_timestamp) AS max_ts
                 FROM portfolio_recommendations
-                GROUP BY ticker, portfolio_mode
+                GROUP BY portfolio_mode
             ) latest
-              ON latest.ticker = pr.ticker
-             AND latest.portfolio_mode = pr.portfolio_mode
+              ON latest.portfolio_mode = pr.portfolio_mode
              AND latest.max_ts = pr.as_of_timestamp
             ORDER BY pr.ticker
             LIMIT ?

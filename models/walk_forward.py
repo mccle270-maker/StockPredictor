@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from features.engineer import build_training_dataset, detect_asset_type
+from config import FeatureSelectionConfig
 from models.train import _select_ticker_features
 from src.core.metrics import compute_sharpe, compute_max_drawdown
 from src.core.models import predict_with_uncertainty, train_on_full_data
@@ -17,8 +18,8 @@ from src.core.models import predict_with_uncertainty, train_on_full_data
 @dataclass(slots=True)
 class WalkForwardConfig:
     train_size: int = 252
-    test_size: int = 63
-    step_size: int = 63
+    test_size: int = 42    # ~2 months per fold; was 63
+    step_size: int = 21    # monthly steps → 10-12 folds on 2y data; was 63
     min_features: int = 12
 
 
@@ -31,9 +32,12 @@ def run_walk_forward_for_ticker(
     config: WalkForwardConfig | None = None,
 ) -> dict[str, Any]:
     config = config or WalkForwardConfig()
-    feature_frame, target = build_training_dataset(ticker, period=period, horizon=horizon)
+    feature_frame, target, raw_target, _target_meta = build_training_dataset(ticker, period=period, horizon=horizon)
     dataset = feature_frame.copy()
     dataset["target"] = target.reindex(feature_frame.index)
+    # raw_target is kept as a separate Series — never added to the feature matrix
+    # to avoid leaking future returns into training.
+    raw_target_series = raw_target.reindex(feature_frame.index)
     dataset = dataset.dropna()
     if len(dataset) < config.train_size + config.test_size:
         raise ValueError(f"Not enough rows for walk-forward evaluation on {ticker}")
@@ -50,7 +54,8 @@ def run_walk_forward_for_ticker(
             train_df.drop(columns=["target"]),
             train_df["target"],
             model_type=model_type,
-            min_features=config.min_features,
+            ticker=ticker.upper(),
+            fs_config=FeatureSelectionConfig(min_features=config.min_features),
         )
         selected_columns = list(selected_train.columns)
         selected_test = test_df.reindex(columns=selected_columns, fill_value=0.0)
@@ -65,12 +70,15 @@ def run_walk_forward_for_ticker(
         confidence = _compute_confidence_scores(point_pred, lower_bound, upper_bound)
 
         actual = test_df["target"].values.astype(float)
+        actual_raw = raw_target_series.reindex(test_df.index).fillna(0.0).values.astype(float)
         pred = np.asarray(point_pred, dtype=float)
         direction = np.sign(pred)
-        actual_direction = np.sign(actual)
+        actual_direction = np.sign(actual)  # sign preserved under vol-scaling
         correct = direction == actual_direction
 
-        signal_returns = direction * actual
+        # Use raw (dollar) returns for Sharpe so it reflects real trading P&L,
+        # not z-scores which would make Sharpe incomparable across vol regimes.
+        signal_returns = direction * actual_raw
         confidence_weighted_returns = signal_returns * confidence
 
         fold_frame = pd.DataFrame(
@@ -188,6 +196,11 @@ def _summarize_walk_forward(
     confidence = predictions["confidence"].astype(float)
     high_conf_mask = confidence >= 0.60
 
+    # Combined OOS Sharpe uses all fold test rows concatenated — far more
+    # statistically stable than averaging per-fold Sharpe estimates.
+    combined_oos_sharpe = float(compute_sharpe(signal_returns) or 0.0)
+    per_fold_sharpe_avg = float(np.mean([f["sharpe"] for f in fold_results])) if fold_results else 0.0
+
     return {
         "ticker": ticker.upper(),
         "asset_type": asset_type,
@@ -199,14 +212,35 @@ def _summarize_walk_forward(
         "step_size": config.step_size,
         "fold_count": len(fold_results),
         "accuracy": accuracy,
-        "sharpe": float(compute_sharpe(signal_returns) or 0.0),
+        "sharpe": combined_oos_sharpe,
+        "per_fold_sharpe_avg": per_fold_sharpe_avg,
         "confidence_weighted_sharpe": float(compute_sharpe(confidence_returns) or 0.0),
         "avg_confidence": float(confidence.mean()),
         "median_confidence": float(confidence.median()),
         "high_confidence_rate": float(high_conf_mask.mean()),
         "high_confidence_accuracy": float(predictions.loc[high_conf_mask, "correct"].mean()) if high_conf_mask.any() else None,
+        # Accuracy on the strongest quarter of signals (|prediction| at or above its 75th
+        # percentile). Unlike high_confidence_accuracy, this doesn't depend on the
+        # XGBoost uncertainty band, which made confidence a constant.
+        "strong_signal_accuracy": float(
+            predictions.loc[
+                predictions["predicted_return"].abs() >= predictions["predicted_return"].abs().quantile(0.75),
+                "correct",
+            ].mean()
+        ),
         "max_drawdown": float(compute_max_drawdown(signal_returns) or 0.0),
         "confidence_weighted_max_drawdown": float(compute_max_drawdown(confidence_returns) or 0.0),
         "latest_top_edge_features": fold_results[-1].get("top_edge_features", []),
         "folds": fold_results,
+        # Per-prediction out-of-sample records, used to calibrate confidence
+        # (models/calibration.py) and for CSV export.
+        "predictions": [
+            {
+                "date": str(r.date)[:10],
+                "predicted_return": float(r.predicted_return),
+                "actual_return": float(r.actual_return),
+                "correct": int(r.correct),
+            }
+            for r in predictions.itertuples()
+        ],
     }

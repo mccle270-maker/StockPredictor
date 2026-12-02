@@ -17,16 +17,13 @@ from data.cache import (
     store_data_quality_snapshot,
     store_feature_snapshot,
 )
+from data.sectors import KNOWN_ETF_TICKERS, TICKER_TO_SECTOR, get_sector_etf
 from features.filter import drop_low_quality_features
+from features.relative_features import add_sector_relative_features, ALL_SECTOR_RELATIVE_COLUMNS
 from src.config import FEATURE_COLUMNS
-from src.core.features import add_gbm_features, build_all_features, build_target
+from features.targets import build_target as _build_target_factory
+from src.core.features import add_gbm_features, build_all_features
 from src.data.market import get_spx
-
-
-KNOWN_ETF_TICKERS = {
-    "SPY", "VOO", "IVV", "QQQ", "DIA", "IWM", "VTI", "XLK", "XLF", "XLE", "XLV", "XLI", "XLP", "XLY",
-    "XLB", "XLU", "XLC", "VNQ", "ARKK", "SMH", "SOXX", "KRE", "XBI", "TLT", "GLD", "SLV", "USO",
-}
 
 
 def build_feature_frame(ticker: str, period: str = "1y") -> pd.DataFrame:
@@ -54,6 +51,19 @@ def build_feature_frame(ticker: str, period: str = "1y") -> pd.DataFrame:
     if asset_type == "stock":
         frame = _attach_fundamental_features(ticker, frame)
     frame = _attach_headline_features(ticker, frame)
+
+    # ── Sector-relative and SPY-relative features ─────────────────────────────
+    # SPY prices are pre-fetched into the DB by refresh_universe() before
+    # feature engineering runs. sector ETF is looked up from data.sectors.
+    spy_prices = load_price_history("SPY")
+    sector_etf_ticker = get_sector_etf(ticker)
+    sector_etf_prices = (
+        load_price_history(sector_etf_ticker)
+        if sector_etf_ticker and sector_etf_ticker != "SPY"
+        else spy_prices
+    )
+    frame = add_sector_relative_features(frame, spy_prices, sector_etf_prices)
+
     configured_columns = [column for column in FEATURE_COLUMNS if column in frame.columns]
     extra_fundamental_columns = [
         column
@@ -65,10 +75,24 @@ def build_feature_frame(ticker: str, period: str = "1y") -> pd.DataFrame:
         for column in frame.columns
         if column.startswith("headline_") and column not in configured_columns
     ]
-    available_columns = configured_columns + extra_fundamental_columns + extra_headline_columns
-    protected_columns = tuple(extra_fundamental_columns + extra_headline_columns + [
-        column for column in configured_columns if column.startswith("fund_")
-    ])
+    # Sector-relative columns are always passed through (protected from dropping)
+    extra_sector_columns = [
+        column
+        for column in ALL_SECTOR_RELATIVE_COLUMNS
+        if column in frame.columns and column not in configured_columns
+    ]
+    available_columns = (
+        configured_columns
+        + extra_fundamental_columns
+        + extra_headline_columns
+        + extra_sector_columns
+    )
+    protected_columns = tuple(
+        extra_fundamental_columns
+        + extra_headline_columns
+        + extra_sector_columns
+        + [column for column in configured_columns if column.startswith("fund_")]
+    )
     return drop_low_quality_features(frame[available_columns], protected_columns=protected_columns)
 
 
@@ -91,13 +115,49 @@ def build_latest_feature_vector(ticker: str, period: str = "1y") -> tuple[pd.Dat
     return frame, metadata
 
 
-def build_training_dataset(ticker: str, period: str = "1y", horizon: int = 5) -> tuple[pd.DataFrame, pd.Series]:
+def build_training_dataset(
+    ticker: str,
+    period: str = "1y",
+    horizon: int = 5,
+    target_type: str | None = None,
+) -> tuple[pd.DataFrame, pd.Series, pd.Series, dict]:
     frame = build_feature_frame(ticker, period=period)
     asset_type = detect_asset_type(ticker)
     source_prices = load_price_history(ticker)
     working = source_prices.copy()
     working.index = pd.to_datetime(working.index)
-    target = build_target(working, horizon=horizon)
+
+    # Resolve target_type from config when not explicitly supplied
+    if target_type is None:
+        try:
+            from config import VOL_SCALED_TARGET as _vst
+            target_type = "vol_scaled_forward_return" if _vst else "raw_forward_return"
+        except Exception:
+            target_type = "raw_forward_return"
+
+    spy_prices = load_price_history("SPY")
+    sector_etf_ticker = get_sector_etf(ticker)
+    sector_etf_prices = (
+        load_price_history(sector_etf_ticker)
+        if sector_etf_ticker and sector_etf_ticker != "SPY"
+        else spy_prices
+    )
+
+    target_result = _build_target_factory(
+        working,
+        horizon=horizon,
+        target_type=target_type,
+        spy_prices=spy_prices,
+        sector_etf_prices=sector_etf_prices,
+    )
+    target = target_result.y
+    raw_target = target_result.raw_return
+    target_metadata = {
+        **target_result.metadata,
+        "task": target_result.task,
+        "target_type": target_result.target_type,
+    }
+
     dataset = frame.copy()
     dataset["target"] = target.reindex(dataset.index)
     dataset = dataset.dropna()
@@ -112,7 +172,8 @@ def build_training_dataset(ticker: str, period: str = "1y", horizon: int = 5) ->
     dataset["target"] = target.reindex(feature_only.index)
     dataset = dataset.dropna()
     y = dataset.pop("target")
-    return dataset, y
+    raw_y = raw_target.reindex(y.index)
+    return dataset, y, raw_y, target_metadata
 
 
 def _attach_fundamental_features(ticker: str, frame: pd.DataFrame) -> pd.DataFrame:
@@ -148,7 +209,18 @@ def _attach_fundamental_features(ticker: str, frame: pd.DataFrame) -> pd.DataFra
 
 
 def _attach_headline_features(ticker: str, frame: pd.DataFrame) -> pd.DataFrame:
-    headlines = load_scored_headlines(ticker, limit=100)
+    from data.score_headlines import MIN_SIGNAL_RISK_SCORE
+    headlines = load_scored_headlines(ticker, limit=200)
+
+    # Merge in sector-level headlines so macro events (e.g. OPEC cuts, Fed rate
+    # decisions) are visible to every ticker in the affected sector.
+    sector = TICKER_TO_SECTOR.get(ticker.upper())
+    if sector:
+        pseudo_ticker = f"_SECTOR_{sector.upper()}"
+        sector_hl = load_scored_headlines(pseudo_ticker, limit=100)
+        if not sector_hl.empty:
+            headlines = pd.concat([headlines, sector_hl], ignore_index=True)
+
     if headlines.empty:
         return frame
 
@@ -157,22 +229,42 @@ def _attach_headline_features(ticker: str, frame: pd.DataFrame) -> pd.DataFrame:
     if getattr(headlines["published_at"].dt, "tz", None) is not None:
         headlines["published_at"] = headlines["published_at"].dt.tz_localize(None)
     headlines["published_date"] = headlines["published_at"].dt.normalize()
-    daily = (
+    headlines["risk_score"] = pd.to_numeric(headlines.get("risk_score", 0), errors="coerce").fillna(0)
+    headlines["is_major"] = headlines.get("is_major", False).astype(bool)
+
+    # All headlines — used for raw counts (including routine noise)
+    all_daily = (
         headlines.groupby("published_date")
-        .agg(
-            headline_risk_mean=("risk_score", "mean"),
-            headline_risk_max=("risk_score", "max"),
-            headline_count=("headline", "count"),
-            headline_positive_count=("direction", lambda s: int((s == "positive").sum())),
-            headline_negative_count=("direction", lambda s: int((s == "negative").sum())),
-        )
+        .agg(headline_count=("headline", "count"))
     )
+
+    # Significant-only — risk_score >= threshold OR tagged major event
+    sig = headlines[(headlines["risk_score"] >= MIN_SIGNAL_RISK_SCORE) | headlines["is_major"]]
+    if not sig.empty:
+        sig_daily = (
+            sig.groupby("published_date")
+            .agg(
+                headline_risk_mean=("risk_score", "mean"),
+                headline_risk_max=("risk_score", "max"),
+                headline_sig_count=("headline", "count"),
+                headline_major_count=("is_major", "sum"),
+                headline_positive_count=("direction", lambda s: int((s == "positive").sum())),
+                headline_negative_count=("direction", lambda s: int((s == "negative").sum())),
+            )
+        )
+    else:
+        sig_daily = pd.DataFrame(columns=[
+            "headline_risk_mean", "headline_risk_max", "headline_sig_count",
+            "headline_major_count", "headline_positive_count", "headline_negative_count",
+        ])
+
     enriched = frame.copy()
     enriched.index = pd.to_datetime(enriched.index)
     if enriched.index.tz is not None:
         enriched.index = enriched.index.tz_localize(None)
     enriched.index = enriched.index.normalize()
-    enriched = enriched.join(daily, how="left")
+    enriched = enriched.join(all_daily, how="left")
+    enriched = enriched.join(sig_daily, how="left")
     headline_columns = [column for column in enriched.columns if column.startswith("headline_")]
     if headline_columns:
         enriched[headline_columns] = enriched[headline_columns].fillna(0.0)

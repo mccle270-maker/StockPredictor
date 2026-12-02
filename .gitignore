@@ -7,3 +7,17 @@ __pycache__/
 # Secrets
 .env
 .streamlit/secrets.toml
+
+# Local logs (alert job)
+logs/
+
+# Never commit API keys (repo is public)
+.env.apis
+
+# Local data: too large for GitHub (223 MB) / machine-specific
+stock_predictor.db
+*.log
+.DS_Store
+.claude/settings.local.json
+.tmp_requirements.txt
+.pandas_constraints.txt
