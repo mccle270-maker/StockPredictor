@@ -1,0 +1,386 @@
+{
+  "tickers_evaluated": 5,
+  "tickers_degrading": [],
+  "results": [
+    {
+      "ticker": "AAPL",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.3126406558581068,
+        "direction_accuracy": 0.47317073170731705
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 47.32% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "regime_vix_high": 0.05119042098522186,
+        "gbm_p05_ret_5d": 0.03611725568771362,
+        "rel_momentum_5d": 0.03307117521762848,
+        "regime_vix_medium": 0.032033637166023254,
+        "cpi": 0.030303392559289932,
+        "atr_14": 0.02817484922707081,
+        "vol_20d": 0.027792830020189285,
+        "gbm_exp_ret_5d": 0.027225449681282043,
+        "macdhist": 0.026815621182322502,
+        "gbm_exp_ret_1d": 0.026387164369225502,
+        "fed_funds": 0.026371588930487633,
+        "regime_bear": 0.026085931807756424,
+        "gbm_prob_up_1d": 0.022713476791977882,
+        "oas": 0.022345304489135742,
+        "vol_10d": 0.02214512601494789
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T18:21:22.493661",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T18:21:22.930638",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 496,
+            "feature_columns": 53,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 0,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "XLK",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.5537863279940147,
+        "direction_accuracy": 0.47317073170731705
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 47.32% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "gbm_p95_ret_1d": 0.0376170389354229,
+        "vix": 0.03400078043341637,
+        "gbm_sig_60d": 0.032853253185749054,
+        "atr_14": 0.03254792466759682,
+        "vol_ratio_10_60": 0.032447461038827896,
+        "fed_funds": 0.03131278231739998,
+        "oas": 0.030639952048659325,
+        "vol_10d": 0.030607840046286583,
+        "atr_pct_14": 0.030091477558016777,
+        "mfi14": 0.02899426594376564,
+        "gbm_prob_up_1d": 0.028654657304286957,
+        "gbm_mu_60d": 0.028260190039873123,
+        "macdsignal": 0.027454840019345284,
+        "unrate": 0.027000853791832924,
+        "ret_20d": 0.025762464851140976
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T18:21:29.518742",
+          "stage": "layer1",
+          "completeness_score": 0.6667,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "tiingo"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 0,
+            "fundamental_total_fields": 3,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T18:21:29.621386",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "tiingo"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 496,
+            "feature_columns": 57,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 0,
+            "headline_feature_columns": 4
+          }
+        }
+      }
+    },
+    {
+      "ticker": "JPM",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.42295418958756625,
+        "direction_accuracy": 0.47560975609756095
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 47.56% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "gbm_exp_ret_5d": 0.037744734436273575,
+        "gbm_mu_60d": 0.035190045833587646,
+        "macdsignal": 0.033528413623571396,
+        "gbm_p05_ret_5d": 0.030827688053250313,
+        "beta_60_spx": 0.030554229393601418,
+        "t10y": 0.02974669076502323,
+        "cpi": 0.02947215549647808,
+        "atr_14": 0.028969665989279747,
+        "regime_bull": 0.028959477320313454,
+        "gbm_exp_ret_1d": 0.028913067653775215,
+        "fed_funds": 0.026896966621279716,
+        "gbm_prob_up_1d": 0.026876211166381836,
+        "corr_20_spx": 0.026418406516313553,
+        "unrate": 0.025144897401332855,
+        "gbm_p95_ret_5d": 0.024744555354118347
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T18:21:34.915776",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 15,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T18:21:35.087741",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 496,
+            "feature_columns": 53,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 0,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "XOM",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.38960401811701856,
+        "direction_accuracy": 0.5048780487804878
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 50.49% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "gbm_exp_ret_5d": 0.03452049195766449,
+        "beta_60_spx": 0.03397724777460098,
+        "cpi": 0.03231150656938553,
+        "rsi14": 0.02895152010023594,
+        "vol_60d": 0.02814774587750435,
+        "atr_14": 0.028102895244956017,
+        "oas": 0.027780765667557716,
+        "ret_5d": 0.027083201333880424,
+        "gbm_exp_ret_1d": 0.026716338470578194,
+        "macdhist": 0.026358431205153465,
+        "ret_20d": 0.02631361223757267,
+        "fed_funds": 0.025941917672753334,
+        "bb_width": 0.024720679968595505,
+        "regime_bear": 0.024419499561190605,
+        "gbm_p95_ret_1d": 0.024110503494739532
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T18:21:40.514257",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T18:21:40.658545",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 496,
+            "feature_columns": 53,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 0,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "UNH",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.2420348028061709,
+        "direction_accuracy": 0.4414634146341464
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 44.15% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "regime_bull": 0.09275997430086136,
+        "bb_width": 0.0475265271961689,
+        "gbm_p05_ret_1d": 0.03715650364756584,
+        "oas": 0.0339365229010582,
+        "atr_14": 0.03117481619119644,
+        "beta_60_spx": 0.030984394252300262,
+        "gbm_sig_60d": 0.028367478400468826,
+        "mfi14": 0.026818567886948586,
+        "cumret_10d": 0.02679966576397419,
+        "corr_20_spx": 0.025727925822138786,
+        "atr_pct_14": 0.023551110178232193,
+        "macd": 0.022404788061976433,
+        "gbm_p95_ret_1d": 0.021909276023507118,
+        "adx_14": 0.021418390795588493,
+        "ret_20d": 0.020557457581162453
+      },
+      "data_quality": {
+        "layer1": {
+          "as_of_timestamp": "2026-04-14T18:21:46.459000",
+          "stage": "layer1",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "price_rows": 500,
+            "price_start": "2024-04-15 00:00:00+00:00",
+            "price_end": "2026-04-13 00:00:00+00:00",
+            "fundamental_numeric_fields": 17,
+            "fundamental_total_fields": 19,
+            "headline_count": 25,
+            "headline_provider_count": 1,
+            "headline_with_sentiment": 25
+          }
+        },
+        "layer2_features": {
+          "as_of_timestamp": "2026-04-14T18:21:46.565192",
+          "stage": "layer2_features",
+          "completeness_score": 1.0,
+          "source_summary": {
+            "price_source": "tiingo",
+            "fundamental_sources": [
+              "finnhub"
+            ],
+            "headline_sources": [
+              "finnhub"
+            ]
+          },
+          "metrics": {
+            "feature_rows": 496,
+            "feature_columns": 53,
+            "feature_missing_pct": 0.0,
+            "zero_variance_features": 0,
+            "fundamental_feature_columns": 0,
+            "headline_feature_columns": 0
+          }
+        }
+      }
+    }
+  ]
+}
