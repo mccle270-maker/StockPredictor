@@ -21,3 +21,6 @@ stock_predictor.db
 .claude/settings.local.json
 .tmp_requirements.txt
 .pandas_constraints.txt
+
+# Local Netlify folder
+.netlify
