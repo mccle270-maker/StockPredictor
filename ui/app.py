@@ -754,6 +754,29 @@ def render_app() -> None:
         s_cols[3].metric("Short", bearish)
         s_cols[4].metric("Deployed", f"${deployed:,.0f}")
 
+        # ── Volatility-scaled exits (shared with the paper trader) ───────────
+        from portfolio.risk_levels import default_multipliers, price_levels, risk_levels
+
+        _def_stop, _def_take = default_multipliers(port_mode)
+        exit_cols = st.columns([2, 2, 6])
+        with exit_cols[0]:
+            stop_mult = st.number_input(
+                "Stop-loss (× typical move)", min_value=0.5, max_value=6.0,
+                value=float(_def_stop), step=0.25, key=f"stop_mult_{port_mode}",
+            )
+        with exit_cols[1]:
+            take_mult = st.number_input(
+                "Take-profit (× typical move)", min_value=0.5, max_value=10.0,
+                value=float(_def_take), step=0.25, key=f"take_mult_{port_mode}",
+            )
+        with exit_cols[2]:
+            st.caption(
+                "Each stock gets its own exits, sized to how much it normally moves: "
+                "**typical move** = its last 20 days' daily volatility × √5 (the model's 5-day horizon). "
+                f"{port_mode} defaults: stop at {_def_stop:g}×, take profit at {_def_take:g}×. "
+                "The paper trader uses these same levels."
+            )
+
         st.divider()
 
         if recommendations.empty:
@@ -798,8 +821,31 @@ def render_app() -> None:
                 # Compute dollar allocation for display
                 display_df["$ allocation"] = display_df["target_weight"] * capital
 
+                def _exit_text(row, which: str) -> str:
+                    if str(row.get("action")) not in ("Buy", "Short"):
+                        return "—"
+                    lv = risk_levels(row["ticker"], stop_mult, take_mult)
+                    last = row.get("last_close")
+                    if not last and isinstance(row.get("payload"), dict):
+                        last = row["payload"].get("last_close")
+                    stop_px, take_px = price_levels(float(last or 0), row["action"], lv)
+                    pct = lv["stop_pct"] if which == "stop" else lv["take_pct"]
+                    px = stop_px if which == "stop" else take_px
+                    sign = "−" if which == "stop" else "+"
+                    txt = f"{sign}{pct:.1%}"
+                    if px:
+                        txt += f" · ${px:,.2f}"
+                    return txt + (" (est.)" if lv["estimated"] else "")
+
+                display_df["stop"] = display_df.apply(lambda r: _exit_text(r, "stop"), axis=1)
+                display_df["target"] = display_df.apply(lambda r: _exit_text(r, "take"), axis=1)
+                display_df["typical_move"] = display_df["ticker"].map(
+                    lambda t: risk_levels(t, stop_mult, take_mult)["typical_move"]
+                )
+
                 display_cols = ["ticker", "action", "target_weight", "$ allocation",
-                                "confidence_score", "equity_strategy", "options_strategy", "key_signals"]
+                                "confidence_score", "typical_move", "stop", "target",
+                                "equity_strategy", "options_strategy", "key_signals"]
                 display_df = display_df[[c for c in display_cols if c in display_df.columns]]
 
                 st.dataframe(
@@ -815,6 +861,16 @@ def render_app() -> None:
                         ),
                         "confidence_score": st.column_config.ProgressColumn(
                             "Confidence", format="%.0%", min_value=0, max_value=1
+                        ),
+                        "typical_move": st.column_config.NumberColumn(
+                            "Typical 5-day move", format="percent",
+                            help="Standard deviation of the last 20 daily returns × √5.",
+                        ),
+                        "stop": st.column_config.TextColumn(
+                            "Stop-loss", help="Loss from entry that closes the position, and the price it corresponds to from the last close.",
+                        ),
+                        "target": st.column_config.TextColumn(
+                            "Take-profit", help="Gain from entry that closes the position, and the price it corresponds to from the last close.",
                         ),
                         "equity_strategy": st.column_config.TextColumn("Equity", width="medium"),
                         "options_strategy": st.column_config.TextColumn("Options", width="medium"),
@@ -895,13 +951,38 @@ def render_app() -> None:
             "without sending them to Alpaca. Turn off dry run to place real paper orders."
         )
 
-        pt_risk_cols = st.columns([2, 2, 6])
-        with pt_risk_cols[0]:
-            pt_stop_loss = st.number_input("Stop-loss %", min_value=1, max_value=30, value=8, step=1, key="pt_stop_loss")
-        with pt_risk_cols[1]:
-            pt_take_profit = st.number_input("Take-profit %", min_value=1, max_value=60, value=15, step=1, key="pt_take_profit")
-        with pt_risk_cols[2]:
-            st.caption("Stop-loss and take-profit override the mode defaults and apply to all held positions on every cycle.")
+        st.caption(
+            f"Exits: each held stock closes at **{stop_mult:g}×** its typical 5-day move down "
+            f"(stop-loss) or **{take_mult:g}×** up (take-profit), as listed in Position Details. "
+            "Change the multipliers above the table. Stocks you already hold that aren't in this "
+            "portfolio use the same rule with their own volatility."
+        )
+
+        from config import SETTINGS as _S
+
+        _oc = _S.options
+        opt_cols = st.columns([5, 2, 3])
+        with opt_cols[1]:
+            pt_option_budget = st.number_input(
+                "Max $ per option trade", min_value=100, max_value=10_000,
+                value=int(_oc.per_trade_budget), step=100, key="pt_option_budget",
+            )
+        with opt_cols[2]:
+            st.caption("ATM 30-day calls on $100+ stocks often cost $500–$1,500 per contract.")
+        pt_trade_options = opt_cols[0].toggle(
+            "Also trade options (≈30-day at-the-money calls on Buy, puts on Short)",
+            value=False,
+            key="pt_trade_options",
+            help=(
+                f"Buys only, so the most any trade can lose is its premium. "
+                f"Each trade is capped at your \"Max $ per option trade\" and {_oc.max_contracts} contracts; all option premium "
+                f"capped at {_oc.max_total_premium_pct:.0%} of account equity; one option per stock; "
+                f"skips spreads over {_oc.max_spread_pct:.0%}, open interest under {_oc.min_open_interest}, "
+                f"and stocks with earnings within {_oc.earnings_blackout_days} days. Exits at "
+                f"+{_oc.take_profit_pct:.0%} / −{_oc.stop_loss_pct:.0%} on premium, when the signal changes, "
+                f"or with {_oc.close_at_dte} days left."
+            ),
+        )
 
         pt_ctrl_cols = st.columns([2, 2, 2, 4])
         with pt_ctrl_cols[0]:
@@ -924,8 +1005,10 @@ def render_app() -> None:
                     capital=float(capital),
                     mode=port_mode,
                     paper=True,
-                    stop_loss_pct=pt_stop_loss / 100,
-                    take_profit_pct=pt_take_profit / 100,
+                    stop_mult=float(stop_mult),
+                    take_mult=float(take_mult),
+                    trade_options=pt_trade_options,
+                    option_budget=float(pt_option_budget),
                 )
                 trader.start(dry_run=pt_dry_run)
                 st.session_state["portfolio_paper_trader"] = trader
@@ -955,6 +1038,7 @@ def render_app() -> None:
                 st.success(
                     f"Paper trading active — {', '.join(pt_tickers)}  ·  {pt_mode} mode  ·  "
                     f"${capital:,.0f} capital  ·  {pt_order_mode}"
+                    + ("  ·  stocks + options" if getattr(pt, "trade_options", False) else "  ·  stocks only")
                 )
             elif pt is not None:
                 st.info("Paper trader idle — thread has stopped.")

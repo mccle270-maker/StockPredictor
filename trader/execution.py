@@ -30,6 +30,10 @@ import pandas as pd
 
 _log = logging.getLogger(__name__)
 
+# Names trading at least this much per day (20-day avg) have real spreads of a few
+# bps; a wide IEX-only quote for them is treated as a data artifact.
+_LIQUID_DOLLAR_VOLUME = 50_000_000.0
+
 _ET = ZoneInfo("America/New_York")
 _MARKET_OPEN  = dtime(9, 30)
 _MARKET_CLOSE = dtime(16, 0)
@@ -257,6 +261,26 @@ def evaluate_order(
 
     # ── Fetch quote (needed for all remaining checks) ─────────────────────────
     quote = fetch_market_quote(trading_client, ticker, recommendation)
+
+    # Alpaca's free data feed is IEX-only, so its "latest quote" is often a stale or
+    # one-sided IEX book (we've seen JPM at 5.5%, AAPL at 0.66%). For names this
+    # liquid the real spread is a few bps, so a wide IEX quote is a feed artifact,
+    # not a reason to skip. Fall back to the estimated spread instead.
+    if (
+        quote.source == "live"
+        and quote.spread_pct > max_spread_pct
+        and quote.dollar_volume >= _LIQUID_DOLLAR_VOLUME
+    ):
+        _log.info(
+            "[exec] %s IEX quote spread %.2f%% looks stale for a $%.0fM/day name — using estimate",
+            ticker, quote.spread_pct * 100, quote.dollar_volume / 1e6,
+        )
+        last = float(recommendation.get("last_close") or 0.0) or quote.mid
+        half = last * 0.0005
+        quote = MarketQuote(
+            ticker=ticker, bid=max(0.01, last - half), ask=last + half, last=last,
+            dollar_volume=quote.dollar_volume, source="estimated_iex_wide",
+        )
 
     # ── Check 5: bid-ask spread ───────────────────────────────────────────────
     if quote.spread_pct > max_spread_pct:

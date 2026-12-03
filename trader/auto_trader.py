@@ -68,7 +68,9 @@ from trader.broker import (
     get_order_status,
     submit_recommendation,
 )
-from trader.execution import evaluate_order
+from trader.execution import evaluate_order, is_within_trading_window
+from trader.options import is_option_symbol, run_options_cycle
+from portfolio.risk_levels import risk_levels
 from trader.log import log_trade
 
 _log = logging.getLogger(__name__)
@@ -84,10 +86,14 @@ class AutoTrader:
     mode:              Portfolio mode (Conservative / Risky / Model-Driven).
     interval_seconds:  How often to re-run (default from config).
     paper:             True = Alpaca paper endpoint; False = live.
-    stop_loss_pct:     Override stop-loss fraction (e.g. 0.07 = 7%).
-                       Defaults to STOP_LOSS_BY_MODE[mode].
-    take_profit_pct:   Override take-profit fraction (e.g. 0.15 = 15%).
-                       Defaults to TAKE_PROFIT_BY_MODE[mode].
+    stop_mult / take_mult:
+                       Volatility-scaled exits: each position's stop-loss and
+                       take-profit = multiplier × that stock's typical 5-day move
+                       (portfolio/risk_levels.py). Takes priority over the flat %.
+    stop_loss_pct:     Flat stop-loss fraction for every stock (legacy; used only
+                       when stop_mult is None). Defaults to STOP_LOSS_BY_MODE[mode].
+    take_profit_pct:   Flat take-profit fraction (legacy; used only when take_mult
+                       is None). Defaults to TAKE_PROFIT_BY_MODE[mode].
     """
 
     def __init__(
@@ -99,6 +105,10 @@ class AutoTrader:
         paper: bool = True,
         stop_loss_pct: float | None = None,
         take_profit_pct: float | None = None,
+        trade_options: bool = False,
+        option_budget: float | None = None,
+        stop_mult: float | None = None,
+        take_mult: float | None = None,
     ):
         self.tickers         = [t.upper() for t in tickers]
         self.capital         = capital
@@ -113,7 +123,11 @@ class AutoTrader:
             take_profit_pct if take_profit_pct is not None
             else TAKE_PROFIT_BY_MODE.get(mode, 0.15)
         )
+        self.stop_mult       = stop_mult
+        self.take_mult       = take_mult
         self.min_hold_confidence = MIN_HOLD_CONFIDENCE_BY_MODE.get(mode, 0.40)
+        self.trade_options   = trade_options
+        self.option_budget   = option_budget
 
         self._stop_requested = False
         self._thread: threading.Thread | None = None
@@ -144,6 +158,14 @@ class AutoTrader:
     def stop(self) -> None:
         self._stop_requested = True
 
+    def exit_levels(self, ticker: str) -> tuple[float, float]:
+        """(stop_pct, take_pct) for one stock: volatility-scaled when multipliers
+        are set, otherwise the flat percentages."""
+        if self.stop_mult is None or self.take_mult is None:
+            return self.stop_loss_pct, self.take_profit_pct
+        lv = risk_levels(ticker, self.stop_mult, self.take_mult)
+        return lv["stop_pct"], lv["take_pct"]
+
     @property
     def is_running(self) -> bool:
         return self._thread is not None and self._thread.is_alive()
@@ -161,7 +183,11 @@ class AutoTrader:
         fills = self._reconcile_pending_orders(client, exec_cfg, dry_run=dry_run)
 
         # ── 1. Fetch current open positions from Alpaca ───────────────────────
-        open_positions = get_open_positions(client)
+        all_positions = get_open_positions(client)
+        # Option contracts (OCC symbols like T261231C00023000) are managed by
+        # trader/options.py, never by the stock logic below.
+        option_positions = [p for p in all_positions if is_option_symbol(p["ticker"])]
+        open_positions = [p for p in all_positions if not is_option_symbol(p["ticker"])]
         position_map: dict[str, dict[str, Any]] = {p["ticker"]: p for p in open_positions}
         position_tickers = set(position_map)
 
@@ -197,17 +223,18 @@ class AutoTrader:
             pnl_pct    = (unrealized_pl / cost_basis) if cost_basis else None
 
             close_reason: str | None = None
+            stop_pct, take_pct = self.exit_levels(ticker)
 
             # Priority 1: Stop-loss
-            if pnl_pct is not None and pnl_pct < -self.stop_loss_pct:
+            if pnl_pct is not None and pnl_pct < -stop_pct:
                 close_reason = (
-                    f"stop-loss hit {pnl_pct:.1%} < −{self.stop_loss_pct:.0%}"
+                    f"stop-loss hit {pnl_pct:.1%} < −{stop_pct:.1%}"
                 )
 
             # Priority 2: Take-profit
-            elif pnl_pct is not None and pnl_pct > self.take_profit_pct:
+            elif pnl_pct is not None and pnl_pct > take_pct:
                 close_reason = (
-                    f"take-profit hit {pnl_pct:.1%} > +{self.take_profit_pct:.0%}"
+                    f"take-profit hit {pnl_pct:.1%} > +{take_pct:.1%}"
                 )
 
             # Priority 3: Confidence drop (same direction, conviction fell)
@@ -230,9 +257,9 @@ class AutoTrader:
 
             if close_reason:
                 _log.info(
-                    "[auto-trader] closing %s %s: %s | stop=%.0f%% take=%.0f%%",
+                    "[auto-trader] closing %s %s: %s | stop=%.1f%% take=%.1f%%",
                     side, ticker, close_reason,
-                    self.stop_loss_pct * 100, self.take_profit_pct * 100,
+                    stop_pct * 100, take_pct * 100,
                 )
                 order = close_position(client, ticker, qty, side, dry_run=dry_run)
                 log_trade(
@@ -346,7 +373,26 @@ class AutoTrader:
             )
             executed.append({**order, "execution_decision": log_entry})
 
+        # ── 6. Options: ATM calls on Buy, puts on Short (own risk limits) ─────
+        option_events: list[dict[str, Any]] = []
+        if self.trade_options:
+            window_ok, _ = is_within_trading_window(
+                exec_cfg.avoid_first_minutes_after_open,
+                exec_cfg.avoid_last_minutes_before_close,
+            )
+            try:
+                option_events = run_options_cycle(
+                    client, rec_map, option_positions,
+                    mode=self.mode, dry_run=dry_run,
+                    opens_blocked=opens_blocked, within_trading_window=window_ok,
+                    per_trade_budget=self.option_budget,
+                )
+            except Exception as exc:
+                _log.error("[auto-trader] options step failed: %s", exc, exc_info=True)
+        executed.extend(option_events)
+
         result["orders"]          = executed + fills
+        result["option_positions"] = option_positions
         result["open_positions"]  = open_positions
         result["pending_orders"]  = dict(self._pending_orders)
         result["in_flight"]       = sorted(self._in_flight_tickers)

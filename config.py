@@ -49,6 +49,21 @@ MIN_HOLD_CONFIDENCE_BY_MODE: dict[str, float] = {
     "Risky":        0.38,
     "Model-Driven": 0.30,
 }
+# Volatility-scaled exits (portfolio/risk_levels.py): each stock's stop-loss and
+# take-profit = multiplier × its typical 5-day move (20-day daily vol × √5).
+# Tighter for Conservative, wider for Model-Driven; target ≈ 1.5–1.6× the stop.
+STOP_MULT_BY_MODE: dict[str, float] = {
+    "Conservative": 1.5,
+    "Risky":        2.0,
+    "Model-Driven": 2.5,
+}
+TAKE_MULT_BY_MODE: dict[str, float] = {
+    "Conservative": 2.25,
+    "Risky":        3.0,
+    "Model-Driven": 4.0,
+}
+
+# Legacy flat exits, used only when an AutoTrader is created without multipliers.
 STOP_LOSS_BY_MODE: dict[str, float] = {
     "Conservative": 0.05,
     "Risky":        0.10,
@@ -204,6 +219,29 @@ class ExecutionConfig:
 
 
 @dataclass(slots=True)
+class OptionsConfig:
+    """Single-leg options traded by the auto-trader (trader/options.py).
+
+    Buy signal → ~30-day at-the-money call; Short signal → ~30-day ATM put.
+    Only long options, so max loss per trade is the premium paid. Turned on per
+    trader with the "Trade options" toggle in the Portfolio tab.
+    """
+    target_dte: int = 30
+    min_dte: int = 21
+    max_dte: int = 45
+    trade_puts: bool = True
+    per_trade_budget: float = 1000.0       # max premium per new position ($)
+    max_total_premium_pct: float = 0.10    # all open option premium ≤ 10% of equity
+    max_contracts: int = 5
+    max_spread_pct: float = 0.15           # skip if (ask-bid)/mid > 15%
+    min_open_interest: int = 100
+    earnings_blackout_days: int = 7        # no new options this close to earnings
+    take_profit_pct: float = 0.50          # close at +50% on premium
+    stop_loss_pct: float = 0.50            # close at −50% on premium
+    close_at_dte: int = 7                  # time stop: close with ≤7 days left
+
+
+@dataclass(slots=True)
 class EnsembleConfig:
     """Which models participate in the ensemble and agreement thresholds.
 
@@ -261,6 +299,7 @@ class AppConfig:
     regime: RegimeConfig = field(default_factory=RegimeConfig)
     portfolio_risk: PortfolioRiskConfig = field(default_factory=PortfolioRiskConfig)
     execution: ExecutionConfig = field(default_factory=ExecutionConfig)
+    options: OptionsConfig = field(default_factory=OptionsConfig)
     ensemble: EnsembleConfig = field(default_factory=EnsembleConfig)
     calibration: CalibrationConfig = field(default_factory=CalibrationConfig)
 

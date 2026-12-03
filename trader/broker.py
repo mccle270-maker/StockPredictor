@@ -234,8 +234,24 @@ def close_position(
         return {**base, "status": "no_client"}
 
     whole_qty = int(qty)
-    if whole_qty < 1:
-        return {**base, "status": "skipped_zero_qty"}
+    is_fractional = abs(float(qty) - whole_qty) > 1e-9
+
+    # Fractional positions (from notional buys) can't be closed with a whole-share
+    # order — int(0.89) is 0, which used to skip the close forever, and closing
+    # int(20.93) left 0.93 behind. Alpaca's close-position endpoint liquidates the
+    # exact quantity (fractional included) at market.
+    if is_fractional:
+        try:
+            order = client.close_position(ticker)
+            logger.info("Closed full %s position %s (%.6f sh) — id=%s", side, ticker, qty, order.id)
+            return {
+                **base, "order_type": "market", "limit_price": None,
+                "status": "submitted", "broker_order_id": str(order.id),
+                "order_status": str(order.status),
+            }
+        except Exception as exc:
+            logger.warning("close_position failed for %s (%s): %s", ticker, side, exc)
+            return {**base, "status": "error", "error": str(exc)}
 
     try:
         from alpaca.trading.enums import OrderSide, TimeInForce
