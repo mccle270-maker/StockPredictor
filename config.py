@@ -41,6 +41,10 @@ SIGNAL_FILTER_ENABLED: bool = True
 # The model bundle stores "vol_scaled_target": True so inference can unscale.
 VOL_SCALED_TARGET: bool = True
 
+# Short-selling (FINRA) and analyst-action (Yahoo) features from
+# features/alt_features.py. Off until the walk-forward test shows they help.
+ALT_DATA_FEATURES: bool = False
+
 # Portfolio positions are never opened in stocks trading below this price.
 MIN_PORTFOLIO_PRICE: float = 3.0
 

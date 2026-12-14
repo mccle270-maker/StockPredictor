@@ -52,6 +52,13 @@ def build_feature_frame(ticker: str, period: str = "1y") -> pd.DataFrame:
         frame = _attach_fundamental_features(ticker, frame)
     frame = _attach_headline_features(ticker, frame)
 
+    # Short-selling and analyst-activity features (features/alt_features.py).
+    from features.alt_features import alt_features_enabled, attach_alt_features
+
+    use_alt = alt_features_enabled() and asset_type == "stock"
+    if use_alt:
+        frame = attach_alt_features(ticker, frame)
+
     # ── Sector-relative and SPY-relative features ─────────────────────────────
     # SPY prices are pre-fetched into the DB by refresh_universe() before
     # feature engineering runs. sector ETF is looked up from data.sectors.
@@ -81,16 +88,19 @@ def build_feature_frame(ticker: str, period: str = "1y") -> pd.DataFrame:
         for column in ALL_SECTOR_RELATIVE_COLUMNS
         if column in frame.columns and column not in configured_columns
     ]
+    extra_alt_columns = [c for c in frame.columns if c.startswith("alt_")] if use_alt else []
     available_columns = (
         configured_columns
         + extra_fundamental_columns
         + extra_headline_columns
         + extra_sector_columns
+        + extra_alt_columns
     )
     protected_columns = tuple(
         extra_fundamental_columns
         + extra_headline_columns
         + extra_sector_columns
+        + extra_alt_columns
         + [column for column in configured_columns if column.startswith("fund_")]
     )
     return drop_low_quality_features(frame[available_columns], protected_columns=protected_columns)

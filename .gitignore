@@ -27,3 +27,6 @@ stock_predictor.db
 
 # Local model backups
 models/backup_*/
+
+# FINRA raw daily short-volume files (re-downloadable)
+.cache/finra/

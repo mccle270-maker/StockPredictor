@@ -36,6 +36,8 @@ DEFAULT_FAMILY_CAPS: dict[str, int] = {
     "news_events":      4,
     "regime":           4,
     "sector_specific":  5,
+    "positioning":      2,   # short volume / short interest (features/alt_features.py)
+    "analyst":          2,   # upgrades, downgrades, price-target changes
 }
 
 KNOWN_FAMILIES: frozenset[str] = frozenset(DEFAULT_FAMILY_CAPS)
@@ -57,6 +59,10 @@ def classify_feature(name: str) -> str:
         return "fundamentals"
     if n.startswith("headline_"):
         return "news_events"
+    if n.startswith("alt_sv_") or n.startswith("alt_si_"):
+        return "positioning"
+    if n.startswith("alt_an_"):
+        return "analyst"
     # GBM features are probabilistic regime signals derived from a GBM model
     if n.startswith("gbm_") or n.startswith("hmm_") or n.startswith("regime_"):
         return "regime"
