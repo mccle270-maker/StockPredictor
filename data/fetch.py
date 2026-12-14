@@ -175,9 +175,22 @@ def refresh_universe(tickers: list[str], period: str = "1y", headline_limit: int
     workers = max(1, min(REFRESH_WORKERS, len(tickers) + len(etfs)))
     with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(_etf, etfs))
-        return list(pool.map(
+        datasets = list(pool.map(
             lambda t: refresh_ticker_dataset(t, period=period, headline_limit=headline_limit), tickers
         ))
+
+    # Short-selling + analyst data (features/alt_features.py). A failure here must
+    # never block the price refresh; features fall back to the last stored values.
+    try:
+        from features.alt_features import alt_features_enabled
+
+        if alt_features_enabled():
+            from data.alt_data import refresh_alt_data
+
+            refresh_alt_data(tickers)
+    except Exception as exc:
+        _log.warning("Alt data refresh failed: %s", exc)
+    return datasets
 
 
 def fetch_quarterly_fundamentals(ticker: str, quarters: int = 8) -> int:

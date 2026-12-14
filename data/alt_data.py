@@ -71,16 +71,25 @@ def _daily_path(d: date) -> Path:
     return FINRA_DIR / f"{d:%Y%m%d}.txt.gz"
 
 
+def _missing_marker(d: date) -> Path:
+    return FINRA_DIR / f"{d:%Y%m%d}.none"
+
+
 def _download_day(d: date) -> bool:
     path = _daily_path(d)
-    if path.exists():
-        return True
+    if path.exists() or _missing_marker(d).exists():
+        return False
     try:
         r = requests.get(FINRA_DAILY_URL.format(ymd=f"{d:%Y%m%d}"), headers=_HEADERS, timeout=30)
     except Exception as exc:
         _log.debug("FINRA %s failed: %s", d, exc)
         return False
     if r.status_code != 200 or not r.content.startswith(b"Date|"):
+        # Holiday or not yet published. Remember old misses so daily refreshes
+        # don't re-request every holiday of the last five years.
+        if r.status_code in (403, 404) and (date.today() - d).days > 7:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            _missing_marker(d).touch()
         return False  # weekend / holiday / not yet published
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(gzip.compress(r.content))
@@ -91,7 +100,7 @@ def download_finra_daily(start: date, end: date | None = None, workers: int = 8)
     """Download (and cache) FINRA daily short-volume files for weekdays in range."""
     end = end or date.today()
     days = [start + timedelta(n) for n in range((end - start).days + 1)]
-    days = [d for d in days if d.weekday() < 5 and not _daily_path(d).exists()]
+    days = [d for d in days if d.weekday() < 5 and not _daily_path(d).exists() and not _missing_marker(d).exists()]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         return sum(pool.map(_download_day, days))
 
@@ -122,8 +131,13 @@ def backfill_short_volume(tickers: list[str], start: date) -> int:
     with connect() as conn:
         conn.executemany("INSERT OR REPLACE INTO alt_short_volume VALUES (?, ?, ?, ?)", rows)
         for t in tickers:
+            # Keep the EARLIEST start ever backfilled, so a recent-days update
+            # doesn't make the ticker look like it lacks history.
             conn.execute(
-                "INSERT OR REPLACE INTO alt_short_volume_backfill VALUES (?, ?, ?)",
+                """INSERT INTO alt_short_volume_backfill VALUES (?, ?, ?)
+                   ON CONFLICT(ticker) DO UPDATE SET
+                     first_date = MIN(first_date, excluded.first_date),
+                     last_date  = excluded.last_date""",
                 (t, f"{start:%Y-%m-%d}", files[-1].name[:8] if files else None),
             )
     return len(rows)
@@ -227,10 +241,11 @@ def _num(v) -> float | None:
 
 def refresh_alt_data(tickers: list[str], *, history_start: date | None = None) -> dict[str, int]:
     """Bring all three sources up to date for these tickers."""
-    history_start = history_start or (date.today() - timedelta(days=5 * 365 + 30))
+    # 5y of prices plus ~6 months so 60-day rolling stats never need back-filling.
+    history_start = history_start or (date.today() - timedelta(days=5 * 365 + 180))
     init_alt_schema()
     downloaded = download_finra_daily(history_start)
-    sv_rows = backfill_short_volume(tickers, history_start if downloaded > 50 else date.today() - timedelta(days=30))
+    sv_rows = backfill_short_volume(tickers, history_start if downloaded > 50 else date.today() - timedelta(days=14))
     with connect() as conn:
         have = {r[0] for r in conn.execute("SELECT ticker FROM alt_short_volume_backfill WHERE first_date <= ?",
                                            (f"{history_start + timedelta(days=7):%Y-%m-%d}",))}

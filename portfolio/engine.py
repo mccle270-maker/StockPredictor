@@ -31,11 +31,14 @@ def generate_portfolio_plan(
     rules = get_mode_rules(mode)
     frame = inference_df.copy()
     frame["confidence_score"] = pd.to_numeric(frame["confidence_score"], errors="coerce").fillna(0.0)
-    frame = frame[frame["confidence_score"] >= rules["min_confidence"]].copy()
-    if frame.empty:
-        return frame
+    # Below the mode's confidence bar → Hold (kept, not dropped), so every run is
+    # stored and the Portfolio tab shows today's "all cash" instead of an old run.
+    _below_bar = frame["confidence_score"] < rules["min_confidence"]
 
     frame["action"] = frame["predicted_direction"].map({"up": "Buy", "down": "Short"}).fillna("Hold")
+    if _below_bar.any():
+        frame.loc[_below_bar, "action"] = "Hold"
+        frame.loc[_below_bar, "filter_reason"] = f"below_min_confidence_{rules['min_confidence']:.0%}"
     if not rules["allow_shorts"]:
         frame.loc[frame["action"] == "Short", "action"] = "Hold"
 
@@ -292,8 +295,12 @@ def _kelly_fraction(row: pd.Series) -> float:
     return float(row.get("confidence_score") or 0.0) * 0.5
 
 
-def load_latest_portfolio_recommendations(limit: int = 100) -> pd.DataFrame:
+def load_latest_portfolio_recommendations(limit: int | None = None) -> pd.DataFrame:
     """Rows from the most recent pipeline run of each portfolio mode.
+
+    `limit` is accepted for backward compatibility but no longer caps the result:
+    it used to be a total across all modes, so with 86 tickers × 3 modes it cut
+    off tickers late in the alphabet and silently dropped their positions.
 
     Every run stamps all of its rows with one as_of_timestamp, so matching on the
     latest timestamp per mode returns exactly that run. (Taking the latest row per
@@ -313,11 +320,9 @@ def load_latest_portfolio_recommendations(limit: int = 100) -> pd.DataFrame:
             ) latest
               ON latest.portfolio_mode = pr.portfolio_mode
              AND latest.max_ts = pr.as_of_timestamp
-            ORDER BY pr.ticker
-            LIMIT ?
+            ORDER BY pr.portfolio_mode, pr.ticker
             """,
             conn,
-            params=[limit],
         )
     return frame
 

@@ -42,8 +42,9 @@ SIGNAL_FILTER_ENABLED: bool = True
 VOL_SCALED_TARGET: bool = True
 
 # Short-selling (FINRA) and analyst-action (Yahoo) features from
-# features/alt_features.py. Off until the walk-forward test shows they help.
-ALT_DATA_FEATURES: bool = False
+# features/alt_features.py. On since 2026-12-14: 5y walk-forward on 37 tickers
+# went 50.94% -> 51.45% accuracy (95% CI +0.01 to +1.06 pt).
+ALT_DATA_FEATURES: bool = True
 
 # Portfolio positions are never opened in stocks trading below this price.
 MIN_PORTFOLIO_PRICE: float = 3.0
