@@ -24,3 +24,6 @@ stock_predictor.db
 
 # Local Netlify folder
 .netlify
+
+# Local model backups
+models/backup_*/

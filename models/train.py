@@ -43,8 +43,12 @@ def train_ticker_model(
     period: str = "5y",
     model_type: str = "xgb",
     horizon: int = 5,
+    refresh: bool = True,
 ) -> dict[str, Any]:
-    refresh_universe([ticker.upper()], period=period)
+    # refresh=False when the caller already refreshed this ticker's data (parallel
+    # training refreshes once up front instead of once per horizon).
+    if refresh:
+        refresh_universe([ticker.upper()], period=period)
     feature_frame, target, _raw_target, target_metadata = build_training_dataset(ticker, period=period, horizon=horizon)
     asset_type = detect_asset_type(ticker)
     task = target_metadata.get("task", "reg")

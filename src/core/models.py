@@ -144,6 +144,11 @@ def make_model(
     elif model_type == "xgb":
         if not HAS_XGB:
             raise ImportError("XGBoost not installed")
+        # Our datasets are small (hundreds to ~1,200 rows × ≤20 features). At this size
+        # XGBoost's default of using every core costs more in thread coordination than
+        # it saves: 1 thread fits ~9× faster (49 ms vs 427 ms), and it frees the other
+        # cores to train several tickers in parallel (pipeline._auto_train_missing).
+        defaults.setdefault("n_jobs", XGB_N_JOBS)
         if task == "clf":
             return XGBClassifier(**defaults, eval_metric="logloss")
         return XGBRegressor(**defaults)
@@ -319,6 +324,9 @@ def train_model(
         }
     
     return model, metrics
+
+
+XGB_N_JOBS = 1  # see make_model; set to None to let XGBoost use every core
 
 
 def train_on_full_data(

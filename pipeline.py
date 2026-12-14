@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from config import MODEL_DIR
+from config import DEFAULT_TRAIN_PERIOD, MODEL_DIR
 from data.db import connect, initialize_schema
 from data.fetch import refresh_universe
 from models.infer import run_batch_inference, run_multi_horizon_batch
@@ -104,6 +104,59 @@ def run_pipeline(
         raise
 
 
+TRAIN_WORKERS = 6  # parallel training processes (this Mac has 10 cores)
+
+
+def _train_job(ticker: str, horizon: int, period: str, model_type: str) -> tuple[str, int, str | None]:
+    """One (ticker, horizon) training job. Runs in a worker process."""
+    try:
+        from models.train import train_ticker_model
+
+        train_ticker_model(ticker, period=period, model_type=model_type, horizon=horizon, refresh=False)
+        return ticker, horizon, None
+    except Exception as exc:  # reported, not raised: one bad ticker can't stop the rest
+        return ticker, horizon, f"{type(exc).__name__}: {exc}"
+
+
+def train_models(
+    jobs: list[tuple[str, int]],
+    *,
+    period: str = DEFAULT_TRAIN_PERIOD,
+    model_type: str = "xgb",
+    workers: int = TRAIN_WORKERS,
+) -> dict[tuple[str, int], str | None]:
+    """Train (ticker, horizon) models, refreshing each ticker's data once, then
+    training in parallel worker processes. Returns {(ticker, h): error or None}.
+
+    Falls back to training one at a time if worker processes can't start.
+    """
+    jobs = [(t.upper(), int(h)) for t, h in jobs]
+    if not jobs:
+        return {}
+    refresh_universe(sorted({t for t, _ in jobs}), period=period)
+
+    results: dict[tuple[str, int], str | None] = {}
+    if workers > 1 and len(jobs) > 1:
+        import multiprocessing as mp
+        from concurrent.futures import ProcessPoolExecutor
+
+        try:
+            with ProcessPoolExecutor(max_workers=min(workers, len(jobs)), mp_context=mp.get_context("spawn")) as pool:
+                futures = [pool.submit(_train_job, t, h, period, model_type) for t, h in jobs]
+                for f in futures:
+                    t, h, err = f.result()
+                    results[(t, h)] = err
+            return results
+        except Exception as exc:  # e.g. BrokenProcessPool: finish whatever is left serially
+            import logging
+
+            logging.getLogger(__name__).warning("Parallel training failed (%s); continuing serially", exc)
+    for t, h in jobs:
+        if (t, h) not in results:
+            results[(t, h)] = _train_job(t, h, period, model_type)[2]
+    return results
+
+
 def _auto_train_missing(
     tickers: list[str],
     *,
@@ -111,29 +164,18 @@ def _auto_train_missing(
     model_type: str,
     horizons: list[int],
 ) -> list[str]:
-    """Train missing horizons for every ticker, one horizon at a time.
+    """Train missing horizons for every ticker (in parallel).
 
-    Iterates every ticker × every horizon so a ticker that already has h=5 but
-    is missing h=1 and h=10 will still get those trained without touching h=5.
-    Training failures are swallowed per-horizon so one bad ticker doesn't block the rest.
+    Always trains on DEFAULT_TRAIN_PERIOD (5y), the same history the existing models
+    were trained on, regardless of the 1y display period passed in. Training on 1y
+    gave ~250 rows and wild extrapolations (a $3 stock predicted at +208% in 5 days).
     """
-    from models.train import train_ticker_model
-
-    trained: list[str] = []
-    for ticker in tickers:
-        success = False
-        for h in horizons:
-            if (MODEL_DIR / f"{ticker.upper()}_h{h}.pkl").exists():
-                continue
-            try:
-                train_ticker_model(ticker, period=period, model_type=model_type, horizon=h)
-                success = True
-            except Exception:
-                pass
-        if success:
-            trained.append(ticker)
-
-    return trained
+    jobs = [
+        (t.upper(), h) for t in tickers for h in horizons
+        if not (MODEL_DIR / f"{t.upper()}_h{h}.pkl").exists()
+    ]
+    results = train_models(jobs, period=DEFAULT_TRAIN_PERIOD, model_type=model_type)
+    return sorted({t for (t, _h), err in results.items() if err is None})
 
 
 def run_predictions_only(

@@ -151,18 +151,33 @@ def refresh_ticker_dataset(ticker: str, period: str = "1y", headline_limit: int 
     return dataset
 
 
+REFRESH_WORKERS = 5
+
+
 def refresh_universe(tickers: list[str], period: str = "1y", headline_limit: int = 25) -> list[dict[str, Any]]:
     fetch_macro_data(period=period)
     # Pre-fetch all sector and industry ETF price histories so they are in the
     # DB before feature engineering reads them for beta / relative-return features.
     required_etfs = get_all_required_etfs(tickers)
-    for etf in required_etfs:
-        if etf.upper() not in [t.upper() for t in tickers]:
-            try:
-                fetch_price_data(etf, period=period)
-            except Exception as exc:
-                _log.warning("ETF pre-fetch failed for %s: %s", etf, exc)
-    return [refresh_ticker_dataset(ticker, period=period, headline_limit=headline_limit) for ticker in tickers]
+    wanted = {t.upper() for t in tickers}
+    etfs = [e for e in required_etfs if e.upper() not in wanted]
+
+    def _etf(etf: str) -> None:
+        try:
+            fetch_price_data(etf, period=period)
+        except Exception as exc:
+            _log.warning("ETF pre-fetch failed for %s: %s", etf, exc)
+
+    # Downloads are mostly network waits, so a few at a time is much faster. Kept
+    # small so Yahoo / Finnhub / FMP don't rate-limit us.
+    from concurrent.futures import ThreadPoolExecutor
+
+    workers = max(1, min(REFRESH_WORKERS, len(tickers) + len(etfs)))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(_etf, etfs))
+        return list(pool.map(
+            lambda t: refresh_ticker_dataset(t, period=period, headline_limit=headline_limit), tickers
+        ))
 
 
 def fetch_quarterly_fundamentals(ticker: str, quarters: int = 8) -> int:

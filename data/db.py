@@ -191,7 +191,7 @@ CREATE INDEX IF NOT EXISTS idx_ts_entry_date    ON trade_scorecard(entry_date DE
 @contextmanager
 def connect(db_path: Path | None = None):
     path = db_path or DATABASE_PATH
-    conn = sqlite3.connect(path)
+    conn = sqlite3.connect(path, timeout=30)  # parallel refresh/training share the DB
     conn.row_factory = sqlite3.Row
     try:
         yield conn
