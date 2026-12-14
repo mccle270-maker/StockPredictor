@@ -134,3 +134,52 @@ def _auto_train_missing(
             trained.append(ticker)
 
     return trained
+
+
+def run_predictions_only(
+    tickers: list[str],
+    *,
+    period: str = "1y",
+    model_type: str = "xgb",
+) -> dict[str, Any]:
+    """Fresh data + model predictions for tickers, without building a portfolio.
+
+    Used by the Cheaper peers tab: it trains models for tickers that don't have
+    one yet and stores 1/5/10-day predictions (so they show in the Stock tab and
+    are included in "Refresh all"), but never writes a portfolio run, so the
+    Portfolio tab and the paper trader keep using your real portfolio.
+
+    Returns {"predictions": {TICKER: {...}}, "auto_trained": [...], "errors": {...}}.
+    """
+    tickers = sorted({t.strip().upper() for t in tickers if t and t.strip()})
+    if not tickers:
+        return {"predictions": {}, "auto_trained": [], "errors": {}}
+    refresh_universe(tickers, period=period)
+    auto_trained = _auto_train_missing(tickers, period=period, model_type=model_type, horizons=_ALL_HORIZONS)
+    frames = run_multi_horizon_batch(tickers, period=period, model_type=model_type)
+
+    predictions: dict[str, dict[str, Any]] = {}
+    errors: dict[str, str] = {}
+    primary = frames.get(_PRIMARY_HORIZON)
+    for _, row in (primary.iterrows() if primary is not None else []):
+        tk = str(row.get("ticker", "")).upper()
+        err = row.get("error")
+        if isinstance(err, str) and err:
+            errors[tk] = err
+            continue
+        payload = row.get("payload") if isinstance(row.get("payload"), dict) else {}
+        out = {
+            "direction": row.get("predicted_direction"),
+            "pred_return_5d": payload.get("pred_next_ret"),
+            "confidence": row.get("confidence_score"),
+            "price_target_5d": row.get("predicted_price_target"),
+            "out_of_range": bool(payload.get("prediction_out_of_range")),
+        }
+        for h, df in frames.items():
+            if h == _PRIMARY_HORIZON or df is None or df.empty or "ticker" not in df:
+                continue
+            match = df[df["ticker"].astype(str).str.upper() == tk]
+            if not match.empty and isinstance(match.iloc[0].get("payload"), dict):
+                out[f"pred_return_{h}d"] = match.iloc[0]["payload"].get("pred_next_ret")
+        predictions[tk] = out
+    return {"predictions": predictions, "auto_trained": auto_trained, "errors": errors}

@@ -99,6 +99,13 @@ def run_inference_for_ticker(
     )
     raw_return_for_display = unscaled["pred_return"]
 
+    # Out-of-range guard. A vol-scaled target is the h-day return divided by daily
+    # vol, so its natural spread is about sqrt(h). Regression outputs past 3·sqrt(h)
+    # are the model extrapolating (e.g. a freshly trained model on a $3 stock said
+    # z=13, i.e. +208% in 5 days). Flag them; the portfolio engine won't trade them.
+    z_limit = 3.0 * float(np.sqrt(horizon)) if target_type == "vol_scaled_forward_return" else None
+    prediction_out_of_range = bool(z_limit is not None and abs(pred_z_score) > z_limit)
+
     prediction = {
         "ticker": ticker.upper(),
         "model_type": bundle.get("model_type", model_type),
@@ -120,6 +127,8 @@ def run_inference_for_ticker(
         "feature_selection": bundle.get("feature_selection", {}),
         "target_type": target_type,
         "target_metadata": target_metadata,
+        "prediction_out_of_range": prediction_out_of_range,
+        "z_limit": z_limit,
     }
     accuracy_stats = get_accuracy_stats(ticker=ticker, model_type=model_type, days_back=90)
     payload = _normalize_prediction_payload(ticker, prediction, metadata, accuracy_stats, horizon=horizon)

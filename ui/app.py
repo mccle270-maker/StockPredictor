@@ -1528,6 +1528,23 @@ def _cached_peer_search(ticker: str, max_price: float, min_oi: int, max_spread: 
     )
 
 
+def _run_peer_predictions(tickers: list[str]) -> None:
+    """Fresh predictions (training missing models) without touching the saved portfolio."""
+    from config import MODEL_DIR
+    from pipeline import run_predictions_only
+
+    tickers = list(dict.fromkeys(t.upper() for t in tickers if t))
+    new = [t for t in tickers if not (MODEL_DIR / f"{t}_h5.pkl").exists()]
+    label = f"Running the model on {len(tickers)} tickers"
+    if new:
+        label += f" and training new models for {len(new)} ({', '.join(new)}), about {30 * len(new) // 60 + 1} min"
+    with st.spinner(label + "…"):
+        try:
+            st.session_state["peer_predictions"] = run_predictions_only(tickers)
+        except Exception as exc:
+            st.session_state["peer_predictions"] = {"predictions": {}, "auto_trained": [], "errors": {"all": str(exc)}}
+
+
 def _render_peers_tab() -> None:
     st.markdown("### Cheaper peers for options")
     st.caption(
@@ -1546,7 +1563,17 @@ def _render_peers_tab() -> None:
             peer_min_oi = st.number_input("Min ATM open interest", 0, 10_000, 100, 50)
         with f4:
             peer_max_spread = st.slider("Max bid/ask spread", 0.05, 0.40, 0.15, 0.05, format="%.2f")
-        peer_smaller = st.toggle("Only smaller market cap than the source", value=True)
+        t1, t2 = st.columns(2)
+        with t1:
+            peer_smaller = st.toggle("Only smaller market cap than the source", value=True)
+        with t2:
+            peer_predict = st.toggle(
+                "Run fresh model predictions for the peers",
+                value=True,
+                help="Refreshes prices and runs the 1/5/10-day models for every peer that passes. "
+                "Peers without a model get one trained first (about 30 seconds each). "
+                "Your saved portfolio is not changed.",
+            )
         peer_go = st.form_submit_button("Find peers", type="primary")
 
     if peer_go and peer_source:
@@ -1555,6 +1582,10 @@ def _render_peers_tab() -> None:
                 peer_source, float(peer_max_price), int(peer_min_oi), float(peer_max_spread), bool(peer_smaller)
             )
             st.session_state["peer_result_source"] = peer_source
+            st.session_state.pop("peer_predictions", None)
+        _res = st.session_state["peer_result"]
+        if peer_predict and not _res.get("error") and not _res["results"].empty:
+            _run_peer_predictions([peer_source] + _res["results"]["ticker"].tolist())
 
     res = st.session_state.get("peer_result")
     if not res:
@@ -1583,17 +1614,43 @@ def _render_peers_tab() -> None:
     if results.empty:
         st.warning("No peers passed every filter. Try a higher max price, lower open interest or wider spread.")
     else:
-        # Attach this app's own model call where one exists
-        try:
-            from ui.stock_tab import list_available_tickers as _lat
-            _modeled = set(_lat())
-        except Exception:
-            _modeled = set()
+        preds = st.session_state.get("peer_predictions") or {}
+        pred_map = preds.get("predictions") or {}
+        if not pred_map:
+            if st.button("Run model predictions for these peers", icon=":material/model_training:", key="peer_predict_btn"):
+                _run_peer_predictions([src_name] + results["ticker"].tolist())
+                preds = st.session_state.get("peer_predictions") or {}
+                pred_map = preds.get("predictions") or {}
+        else:
+            _src_pred = pred_map.get(src_name)
+            _msg = f"Fresh model predictions for {len(pred_map)} tickers"
+            if preds.get("auto_trained"):
+                _msg += f"; trained new models for {', '.join(preds['auto_trained'])}"
+            if _src_pred and _src_pred.get("pred_return_5d") is not None:
+                _msg += f". {src_name} itself: {_src_pred['pred_return_5d']:+.1%} over 5 days"
+            st.caption(_msg + ".")
+            if preds.get("errors"):
+                st.warning("No prediction for: " + ", ".join(f"{k} ({v[:60]})" for k, v in preds["errors"].items()))
+
+        def _call(tk: str) -> str:
+            p = pred_map.get(tk)
+            if not p or p.get("pred_return_5d") is None:
+                return "—"
+            if p.get("out_of_range"):
+                return "Unreliable"
+            return "Up" if p["pred_return_5d"] > 0 else "Down"
+
         view = results.copy()
         view["market_cap_b"] = view["market_cap"] / 1e9
-        view["has_model"] = view["ticker"].isin(_modeled)
-        cols = ["ticker", "price", "market_cap_b", "strength_score", "atm_call_cost", "iv",
-                "open_interest", "spread_pct", "expiry", "rs_1m", "rs_3m", "rsi14", "has_model"]
+        view["model_call"] = view["ticker"].map(_call)
+        view["pred_5d"] = view["ticker"].map(
+            lambda t: None if _call(t) in ("—", "Unreliable") else pred_map[t]["pred_return_5d"]
+        )
+        view["model_conf"] = view["ticker"].map(
+            lambda t: None if _call(t) in ("—", "Unreliable") else pred_map[t].get("confidence")
+        )
+        cols = ["ticker", "price", "market_cap_b", "strength_score", "model_call", "pred_5d", "model_conf",
+                "atm_call_cost", "iv", "open_interest", "spread_pct", "expiry", "rs_1m", "rs_3m", "rsi14"]
         st.dataframe(
             view[[c for c in cols if c in view.columns]],
             column_config={
@@ -1614,7 +1671,16 @@ def _render_peers_tab() -> None:
                 "rs_1m": st.column_config.NumberColumn("vs SPY 1M", format="percent"),
                 "rs_3m": st.column_config.NumberColumn("vs SPY 3M", format="percent"),
                 "rsi14": st.column_config.NumberColumn("RSI", format="%.0f"),
-                "has_model": st.column_config.CheckboxColumn("Has model", help="Already tracked by this app"),
+                "model_call": st.column_config.TextColumn(
+                    "Model 5D call",
+                    help="This app's model, run fresh. 'Unreliable' = the prediction is far outside "
+                    "what the model was trained on (usually a brand-new model on a volatile stock).",
+                ),
+                "pred_5d": st.column_config.NumberColumn("Model 5D move", format="percent"),
+                "model_conf": st.column_config.ProgressColumn(
+                    "Confidence", min_value=0, max_value=1, format="percent",
+                    help="Calibrated: how often past predictions this strong were right (≈47–55%).",
+                ),
             },
             hide_index=True,
         )
@@ -1630,7 +1696,8 @@ def _render_peers_tab() -> None:
         st.caption(
             "Strength ≥ 60 is a solid uptrend with relative strength; under 40 means the stock is lagging. "
             "A low score is information too: it means nothing in this space is set up well right now. "
-            "Add a ticker to the input at the top and run the pipeline to get the model's prediction for it."
+            "Model calls come from models trained on each stock's own history; new ones have no track "
+            "record yet, so check the Stock tab's walk-forward accuracy before relying on them."
         )
 
     rejected = res.get("rejected")

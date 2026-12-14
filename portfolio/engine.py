@@ -52,6 +52,19 @@ def generate_portfolio_plan(
         frame.loc[frame["ticker"].isin(_penny), "action"] = "Hold"
         frame.loc[frame["ticker"].isin(_penny), "filter_reason"] = f"price_below_${MIN_PORTFOLIO_PRICE:g}"
 
+    # ── Prediction outside the model's believable range (models/infer.py) ─────
+    def _out_of_range(row: pd.Series) -> bool:
+        payload = row.get("payload") if isinstance(row.get("payload"), dict) else {}
+        flag = row.get("prediction_out_of_range")
+        if flag is None or flag != flag:
+            flag = payload.get("prediction_out_of_range")
+        return bool(flag)
+
+    _oor = frame[frame.apply(_out_of_range, axis=1)]["ticker"].tolist()
+    if _oor:
+        frame.loc[frame["ticker"].isin(_oor), "action"] = "Hold"
+        frame.loc[frame["ticker"].isin(_oor), "filter_reason"] = "prediction_out_of_range"
+
     # ── Exclude tickers where model has demonstrated below-random accuracy ─────
     # Only applied when ≥ 30 scored predictions exist (enough to be statistically meaningful).
     _no_edge = _below_random_tickers(frame["ticker"].tolist())
