@@ -4,6 +4,8 @@ LSTM Neural Network for Stock Prediction.
 Uses TensorFlow/Keras to build a recurrent neural network that learns
 temporal patterns in stock returns and features.
 """
+
+from __future__ import annotations
 import numpy as np
 import pandas as pd
 from typing import Optional, Tuple, Dict, Any, List

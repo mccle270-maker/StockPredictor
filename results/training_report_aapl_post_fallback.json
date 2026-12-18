@@ -1,0 +1,34 @@
+{
+  "tickers_evaluated": 1,
+  "tickers_degrading": [],
+  "results": [
+    {
+      "ticker": "AAPL",
+      "baseline": {},
+      "candidate_metrics": {
+        "r2": -0.3106658070995755,
+        "direction_accuracy": 0.47317073170731705
+      },
+      "improved": true,
+      "recommendation": "overwrite_saved_model",
+      "notes": "Candidate accuracy 47.32% vs baseline 0.00%; baseline Sharpe 0.00",
+      "top_features": {
+        "regime_vix_high": 0.051116570830345154,
+        "gbm_p05_ret_5d": 0.035323843359947205,
+        "rel_momentum_5d": 0.033170588314533234,
+        "regime_vix_medium": 0.03195566684007645,
+        "cpi": 0.029784873127937317,
+        "atr_14": 0.028205187991261482,
+        "vol_20d": 0.028193287551403046,
+        "gbm_exp_ret_5d": 0.027187995612621307,
+        "macdhist": 0.02680639922618866,
+        "fed_funds": 0.02633366547524929,
+        "gbm_exp_ret_1d": 0.02598959021270275,
+        "regime_bear": 0.025928445160388947,
+        "macd": 0.022705597802996635,
+        "gbm_prob_up_1d": 0.022433631122112274,
+        "ret_5d": 0.022364409640431404
+      }
+    }
+  ]
+}

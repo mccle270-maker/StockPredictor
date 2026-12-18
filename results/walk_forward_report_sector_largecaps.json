@@ -1,0 +1,3478 @@
+{
+  "tickers_evaluated": 12,
+  "model_type": "xgb",
+  "period": "2y",
+  "horizon": 5,
+  "train_size": 252,
+  "test_size": 63,
+  "step_size": 63,
+  "results": [
+    {
+      "ticker": "JPM",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.4497354497354497,
+      "sharpe": -1.4147520838547916,
+      "confidence_weighted_sharpe": -1.0568679525185831,
+      "avg_confidence": 0.6798457076482843,
+      "median_confidence": 0.7106654908415231,
+      "high_confidence_rate": 0.582010582010582,
+      "high_confidence_accuracy": 0.4636363636363636,
+      "max_drawdown": -0.565295870102697,
+      "confidence_weighted_max_drawdown": -0.45094694783014677,
+      "latest_top_edge_features": [
+        {
+          "feature": "adx_14",
+          "gain": 0.035636890679597855,
+          "permutation_mse_impact": 0.00011649328648660217,
+          "accuracy_drop": 0.07894736842105265,
+          "r2_drop": 0.2610137013631433,
+          "rmse_increase": 0.002270044525423804,
+          "edge_score": 0.3422311143096197
+        },
+        {
+          "feature": "t10y",
+          "gain": 0.02396203763782978,
+          "permutation_mse_impact": 6.962897809709959e-06,
+          "accuracy_drop": 0.05263157894736842,
+          "r2_drop": 0.04909989062261255,
+          "rmse_increase": 0.00044368953242611073,
+          "edge_score": 0.10217515910240708
+        },
+        {
+          "feature": "macd",
+          "gain": 0.03538386896252632,
+          "permutation_mse_impact": 1.6068527889746072e-05,
+          "accuracy_drop": 0.013157894736842146,
+          "r2_drop": 0.037310966126979705,
+          "rmse_increase": 0.0003379230831079584,
+          "edge_score": 0.05080678394692981
+        },
+        {
+          "feature": "atr_14",
+          "gain": 0.039193980395793915,
+          "permutation_mse_impact": 4.977870312163827e-06,
+          "accuracy_drop": 0.026315789473684237,
+          "r2_drop": 0.013130459795193783,
+          "rmse_increase": 0.0001194807592588068,
+          "edge_score": 0.03956573002813683
+        },
+        {
+          "feature": "rel_momentum_5d",
+          "gain": 0.020761637017130852,
+          "permutation_mse_impact": 1.0154523490089711e-05,
+          "accuracy_drop": -0.01315789473684209,
+          "r2_drop": 0.022288693135068094,
+          "rmse_increase": 0.00020245471736675402,
+          "edge_score": 0.022491147852434848
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_3d",
+            "ret_10d",
+            "vol_10d",
+            "atr_14",
+            "macd",
+            "vix",
+            "regime_vix_low",
+            "macdhist",
+            "t10y",
+            "ret_20d",
+            "beta_60_spx",
+            "term_spread"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "macd",
+              "gain": 0.07838568836450577,
+              "permutation_mse_impact": -2.8083173067675658e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.04432385919438242,
+              "rmse_increase": 0.0009477739102819668,
+              "edge_score": 0.04527163310466439
+            },
+            {
+              "feature": "vol_10d",
+              "gain": 0.0280148983001709,
+              "permutation_mse_impact": 4.894598670038908e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.028033093235056095,
+              "rmse_increase": 0.0006011541339086685,
+              "edge_score": 0.028634247368964763
+            },
+            {
+              "feature": "vix",
+              "gain": 0.06809345632791519,
+              "permutation_mse_impact": -2.578781191969054e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.013301911501884423,
+              "rmse_increase": 0.0002860002180842258,
+              "edge_score": 0.013587911719968648
+            },
+            {
+              "feature": "atr_14",
+              "gain": 0.028486883267760277,
+              "permutation_mse_impact": 4.159029077661393e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.0027042687150178324,
+              "rmse_increase": 5.825403642685523e-05,
+              "edge_score": 0.0027625227514446876
+            },
+            {
+              "feature": "ret_10d",
+              "gain": 0.029813261702656746,
+              "permutation_mse_impact": 1.1571770128887635e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.0025210534115229777,
+              "rmse_increase": 5.430908808113505e-05,
+              "edge_score": 0.0025753624996041127
+            }
+          ],
+          "accuracy": 0.3968253968253968,
+          "sharpe": -1.5134733355648085,
+          "confidence_weighted_sharpe": -0.6169678245620723,
+          "avg_confidence": 0.703075112831321,
+          "high_confidence_rate": 0.6666666666666666,
+          "high_confidence_accuracy": 0.47619047619047616
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_10d",
+            "atr_14",
+            "bb_width",
+            "gbm_mu_60d",
+            "gbm_prob_up_1d",
+            "vix",
+            "t10y",
+            "regime_bull",
+            "bull_streak",
+            "beta_60_spx",
+            "corr_20_spx",
+            "cpi"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "corr_20_spx",
+              "gain": 0.0270431749522686,
+              "permutation_mse_impact": 3.136789756019512e-05,
+              "accuracy_drop": -0.047619047619047616,
+              "r2_drop": 0.06454112101113152,
+              "rmse_increase": 0.0004936111566461315,
+              "edge_score": 0.06503473216777765
+            },
+            {
+              "feature": "gbm_prob_up_1d",
+              "gain": 0.06740883737802505,
+              "permutation_mse_impact": 4.644832460246953e-05,
+              "accuracy_drop": 0.06349206349206349,
+              "r2_drop": -0.03923411999497217,
+              "rmse_increase": -0.00030327502285649316,
+              "edge_score": 0.06349206349206349
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.038742173463106155,
+              "permutation_mse_impact": 5.176780453362058e-07,
+              "accuracy_drop": 0.047619047619047616,
+              "r2_drop": 0.006369364738870065,
+              "rmse_increase": 4.900253357604384e-05,
+              "edge_score": 0.054037414891493725
+            },
+            {
+              "feature": "vol_10d",
+              "gain": 0.027494536712765694,
+              "permutation_mse_impact": 2.8803697222031573e-05,
+              "accuracy_drop": -0.031746031746031744,
+              "r2_drop": 0.04894033319770541,
+              "rmse_increase": 0.0003748877188123542,
+              "edge_score": 0.049315220916517764
+            },
+            {
+              "feature": "t10y",
+              "gain": 0.027089865878224373,
+              "permutation_mse_impact": 1.923226550616412e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.04034385444104105,
+              "rmse_increase": 0.00030930787634322887,
+              "edge_score": 0.04065316231738428
+            }
+          ],
+          "accuracy": 0.6190476190476191,
+          "sharpe": 4.8142698354389,
+          "confidence_weighted_sharpe": 5.86701130312643,
+          "avg_confidence": 0.6795238076472364,
+          "high_confidence_rate": 0.5714285714285714,
+          "high_confidence_accuracy": 0.6666666666666666
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "atr_14",
+            "atr_pct_14",
+            "macd",
+            "adx_14",
+            "gbm_mu_60d",
+            "gbm_prob_up_1d",
+            "t10y",
+            "rel_momentum_5d",
+            "regime_bull",
+            "fund_eps_basic",
+            "cpi"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "adx_14",
+              "gain": 0.035636890679597855,
+              "permutation_mse_impact": 0.00011649328648660217,
+              "accuracy_drop": 0.07894736842105265,
+              "r2_drop": 0.2610137013631433,
+              "rmse_increase": 0.002270044525423804,
+              "edge_score": 0.3422311143096197
+            },
+            {
+              "feature": "t10y",
+              "gain": 0.02396203763782978,
+              "permutation_mse_impact": 6.962897809709959e-06,
+              "accuracy_drop": 0.05263157894736842,
+              "r2_drop": 0.04909989062261255,
+              "rmse_increase": 0.00044368953242611073,
+              "edge_score": 0.10217515910240708
+            },
+            {
+              "feature": "macd",
+              "gain": 0.03538386896252632,
+              "permutation_mse_impact": 1.6068527889746072e-05,
+              "accuracy_drop": 0.013157894736842146,
+              "r2_drop": 0.037310966126979705,
+              "rmse_increase": 0.0003379230831079584,
+              "edge_score": 0.05080678394692981
+            },
+            {
+              "feature": "atr_14",
+              "gain": 0.039193980395793915,
+              "permutation_mse_impact": 4.977870312163827e-06,
+              "accuracy_drop": 0.026315789473684237,
+              "r2_drop": 0.013130459795193783,
+              "rmse_increase": 0.0001194807592588068,
+              "edge_score": 0.03956573002813683
+            },
+            {
+              "feature": "rel_momentum_5d",
+              "gain": 0.020761637017130852,
+              "permutation_mse_impact": 1.0154523490089711e-05,
+              "accuracy_drop": -0.01315789473684209,
+              "r2_drop": 0.022288693135068094,
+              "rmse_increase": 0.00020245471736675402,
+              "edge_score": 0.022491147852434848
+            }
+          ],
+          "accuracy": 0.3333333333333333,
+          "sharpe": -5.637921848926659,
+          "confidence_weighted_sharpe": -6.330056497883187,
+          "avg_confidence": 0.6569382024662954,
+          "high_confidence_rate": 0.5079365079365079,
+          "high_confidence_accuracy": 0.21875
+        }
+      ]
+    },
+    {
+      "ticker": "BAC",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.48677248677248675,
+      "sharpe": -0.8177071808574982,
+      "confidence_weighted_sharpe": -1.5116417355631033,
+      "avg_confidence": 0.6173381080429226,
+      "median_confidence": 0.501574175304655,
+      "high_confidence_rate": 0.4126984126984127,
+      "high_confidence_accuracy": 0.38461538461538464,
+      "max_drawdown": -0.6870352682383656,
+      "confidence_weighted_max_drawdown": -0.49905487456659403,
+      "latest_top_edge_features": [
+        {
+          "feature": "t10y",
+          "gain": 0.025988072156906128,
+          "permutation_mse_impact": 1.6720794444558894e-05,
+          "accuracy_drop": 0.03947368421052633,
+          "r2_drop": 0.03273400378386926,
+          "rmse_increase": 0.0003981872345851373,
+          "edge_score": 0.07260587522898072
+        },
+        {
+          "feature": "macd",
+          "gain": 0.025725483894348145,
+          "permutation_mse_impact": 2.8819132102524645e-05,
+          "accuracy_drop": 0.02631578947368418,
+          "r2_drop": 0.037957290994175885,
+          "rmse_increase": 0.0004613311398687231,
+          "edge_score": 0.06473441160772879
+        },
+        {
+          "feature": "adx_14",
+          "gain": 0.049749087542295456,
+          "permutation_mse_impact": -4.337710711456483e-05,
+          "accuracy_drop": 0.03947368421052633,
+          "r2_drop": -0.004719641040676903,
+          "rmse_increase": -5.7767420673225656e-05,
+          "edge_score": 0.03947368421052633
+        },
+        {
+          "feature": "corr_20_spx",
+          "gain": 0.02861415222287178,
+          "permutation_mse_impact": -2.6449291738356394e-05,
+          "accuracy_drop": 0.03947368421052633,
+          "r2_drop": -0.03386986891417654,
+          "rmse_increase": -0.00041659392665660544,
+          "edge_score": 0.03947368421052633
+        },
+        {
+          "feature": "macdhist",
+          "gain": 0.022107679396867752,
+          "permutation_mse_impact": 1.7973525515869785e-05,
+          "accuracy_drop": -0.01315789473684209,
+          "r2_drop": 0.027502926202046973,
+          "rmse_increase": 0.0003348414813443973,
+          "edge_score": 0.02783776768339137
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_20d",
+            "macdhist",
+            "bb_width",
+            "adx_14",
+            "gbm_p95_ret_1d",
+            "vix",
+            "t10y",
+            "regime_vix_low",
+            "beta_60_spx",
+            "cpi",
+            "macd",
+            "regime_vix_medium"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "vix",
+              "gain": 0.047592174261808395,
+              "permutation_mse_impact": 0.00013084248226460856,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.058712951703908445,
+              "rmse_increase": 0.0012971273243287396,
+              "edge_score": 0.060010079028237184
+            },
+            {
+              "feature": "macdhist",
+              "gain": 0.03585050627589226,
+              "permutation_mse_impact": 7.776823064389324e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.03379935262278155,
+              "rmse_increase": 0.0007500084500724966,
+              "edge_score": 0.03454936107285405
+            },
+            {
+              "feature": "gbm_p95_ret_1d",
+              "gain": 0.06869529187679291,
+              "permutation_mse_impact": 1.9122202524469133e-05,
+              "accuracy_drop": 0.019607843137254943,
+              "r2_drop": -0.00020220974112650225,
+              "rmse_increase": -4.514466905344849e-06,
+              "edge_score": 0.019607843137254943
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.027475416660308838,
+              "permutation_mse_impact": 1.650862305623583e-05,
+              "accuracy_drop": -0.039215686274509776,
+              "r2_drop": 0.004976400114785395,
+              "rmse_increase": 0.00011099756852619991,
+              "edge_score": 0.005087397683311595
+            },
+            {
+              "feature": "vol_20d",
+              "gain": 0.031657423824071884,
+              "permutation_mse_impact": 1.4063722338621045e-05,
+              "accuracy_drop": -0.019607843137254888,
+              "r2_drop": 0.003128919763326632,
+              "rmse_increase": 6.981317537455706e-05,
+              "edge_score": 0.003198732938701189
+            }
+          ],
+          "accuracy": 0.3333333333333333,
+          "sharpe": -5.0973638289385335,
+          "confidence_weighted_sharpe": -5.217939434478134,
+          "avg_confidence": 0.6105329840315948,
+          "high_confidence_rate": 0.38095238095238093,
+          "high_confidence_accuracy": 0.375
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_20d",
+            "atr_14",
+            "bb_width",
+            "vix",
+            "regime_bull",
+            "bear_streak",
+            "beta_60_spx",
+            "corr_20_spx",
+            "regime_vix_low",
+            "adx_14",
+            "fund_stockholders_equity",
+            "cpi"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "regime_bull",
+              "gain": 0.07065792381763458,
+              "permutation_mse_impact": 0.00016571990387761513,
+              "accuracy_drop": -0.047619047619047616,
+              "r2_drop": 0.23555008126527,
+              "rmse_increase": 0.0026148420452940593,
+              "edge_score": 0.23816492331056405
+            },
+            {
+              "feature": "atr_14",
+              "gain": 0.022838635370135307,
+              "permutation_mse_impact": 5.789481001764714e-05,
+              "accuracy_drop": 0.015873015873015872,
+              "r2_drop": 0.06797457037290378,
+              "rmse_increase": 0.0007710422960839,
+              "edge_score": 0.08461862854200355
+            },
+            {
+              "feature": "beta_60_spx",
+              "gain": 0.045466650277376175,
+              "permutation_mse_impact": 8.389598077050185e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.07420171219925065,
+              "rmse_increase": 0.0008409816848152438,
+              "edge_score": 0.0750426938840659
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.023933086544275284,
+              "permutation_mse_impact": 5.20923406095131e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.05724120715706693,
+              "rmse_increase": 0.0006502219040571688,
+              "edge_score": 0.0578914290611241
+            },
+            {
+              "feature": "vol_20d",
+              "gain": 0.03913280740380287,
+              "permutation_mse_impact": 5.479126879077475e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.03350343771804343,
+              "rmse_increase": 0.00038179061497497363,
+              "edge_score": 0.0338852283330184
+            }
+          ],
+          "accuracy": 0.5396825396825397,
+          "sharpe": 0.14938030606358355,
+          "confidence_weighted_sharpe": 0.4044247166204116,
+          "avg_confidence": 0.5956905040819964,
+          "high_confidence_rate": 0.3333333333333333,
+          "high_confidence_accuracy": 0.5238095238095238
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "macd",
+            "macdhist",
+            "adx_14",
+            "vix",
+            "t10y",
+            "oas",
+            "beta_60_spx",
+            "corr_20_spx",
+            "fund_stockholders_equity",
+            "fund_net_income",
+            "fund_total_assets",
+            "fund_long_term_debt"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "t10y",
+              "gain": 0.025988072156906128,
+              "permutation_mse_impact": 1.6720794444558894e-05,
+              "accuracy_drop": 0.03947368421052633,
+              "r2_drop": 0.03273400378386926,
+              "rmse_increase": 0.0003981872345851373,
+              "edge_score": 0.07260587522898072
+            },
+            {
+              "feature": "macd",
+              "gain": 0.025725483894348145,
+              "permutation_mse_impact": 2.8819132102524645e-05,
+              "accuracy_drop": 0.02631578947368418,
+              "r2_drop": 0.037957290994175885,
+              "rmse_increase": 0.0004613311398687231,
+              "edge_score": 0.06473441160772879
+            },
+            {
+              "feature": "adx_14",
+              "gain": 0.049749087542295456,
+              "permutation_mse_impact": -4.337710711456483e-05,
+              "accuracy_drop": 0.03947368421052633,
+              "r2_drop": -0.004719641040676903,
+              "rmse_increase": -5.7767420673225656e-05,
+              "edge_score": 0.03947368421052633
+            },
+            {
+              "feature": "corr_20_spx",
+              "gain": 0.02861415222287178,
+              "permutation_mse_impact": -2.6449291738356394e-05,
+              "accuracy_drop": 0.03947368421052633,
+              "r2_drop": -0.03386986891417654,
+              "rmse_increase": -0.00041659392665660544,
+              "edge_score": 0.03947368421052633
+            },
+            {
+              "feature": "macdhist",
+              "gain": 0.022107679396867752,
+              "permutation_mse_impact": 1.7973525515869785e-05,
+              "accuracy_drop": -0.01315789473684209,
+              "r2_drop": 0.027502926202046973,
+              "rmse_increase": 0.0003348414813443973,
+              "edge_score": 0.02783776768339137
+            }
+          ],
+          "accuracy": 0.5873015873015873,
+          "sharpe": 3.7244368054598773,
+          "confidence_weighted_sharpe": 1.075914617997032,
+          "avg_confidence": 0.6457908360151757,
+          "high_confidence_rate": 0.5238095238095238,
+          "high_confidence_accuracy": 0.30303030303030304
+        }
+      ]
+    },
+    {
+      "ticker": "WFC",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.5079365079365079,
+      "sharpe": 1.4364720783297256,
+      "confidence_weighted_sharpe": 1.1847451609140771,
+      "avg_confidence": 0.6181056001139741,
+      "median_confidence": 0.46284481462582716,
+      "high_confidence_rate": 0.3915343915343915,
+      "high_confidence_accuracy": 0.44594594594594594,
+      "max_drawdown": -0.47192694225844667,
+      "confidence_weighted_max_drawdown": -0.3542378751490387,
+      "latest_top_edge_features": [
+        {
+          "feature": "bb_width",
+          "gain": 0.03250371664762497,
+          "permutation_mse_impact": 9.458594966986876e-05,
+          "accuracy_drop": 0.013157894736842146,
+          "r2_drop": 0.05014414662714706,
+          "rmse_increase": 0.0007382672166090093,
+          "edge_score": 0.06404030858059821
+        },
+        {
+          "feature": "gbm_mu_60d",
+          "gain": 0.0492708645761013,
+          "permutation_mse_impact": 7.157424437306825e-06,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.04027142916449744,
+          "rmse_increase": 0.0005938753165568508,
+          "edge_score": 0.04086530448105429
+        },
+        {
+          "feature": "macdhist",
+          "gain": 0.02333604171872139,
+          "permutation_mse_impact": 3.5084988584498705e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.01666455565335867,
+          "rmse_increase": 0.0002467126678714557,
+          "edge_score": 0.016911268321230126
+        },
+        {
+          "feature": "vix",
+          "gain": 0.03449198976159096,
+          "permutation_mse_impact": 4.6634247003498514e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.016258621096151282,
+          "rmse_increase": 0.00024071924905469388,
+          "edge_score": 0.016499340345205976
+        },
+        {
+          "feature": "rsi14",
+          "gain": 0.020067304372787476,
+          "permutation_mse_impact": 2.0714888432150654e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.015013901401400798,
+          "rmse_increase": 0.00022233654399252817,
+          "edge_score": 0.015236237945393326
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_60d",
+            "macd",
+            "bb_width",
+            "adx_14",
+            "daily_range",
+            "gbm_mu_60d",
+            "vix",
+            "regime_vix_low",
+            "beta_60_spx",
+            "corr_20_spx",
+            "term_spread",
+            "t10y"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "vix",
+              "gain": 0.06018873304128647,
+              "permutation_mse_impact": 0.00012709762811763463,
+              "accuracy_drop": 0.03921568627450983,
+              "r2_drop": 0.09435403561865852,
+              "rmse_increase": 0.0017719893024555622,
+              "edge_score": 0.1353417111956239
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.03520244359970093,
+              "permutation_mse_impact": 1.332978960810506e-05,
+              "accuracy_drop": 0.03921568627450983,
+              "r2_drop": 0.008450512664176069,
+              "rmse_increase": 0.00016054084805186553,
+              "edge_score": 0.047826739786737765
+            },
+            {
+              "feature": "macd",
+              "gain": 0.026528963819146156,
+              "permutation_mse_impact": -1.1618729802028403e-05,
+              "accuracy_drop": 0.03921568627450983,
+              "r2_drop": -0.012485838610449385,
+              "rmse_increase": -0.00023788433527513475,
+              "edge_score": 0.03921568627450983
+            },
+            {
+              "feature": "daily_range",
+              "gain": 0.03626204654574394,
+              "permutation_mse_impact": 3.565166346693009e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.03311925314895614,
+              "rmse_increase": 0.000627088660819411,
+              "edge_score": 0.03374634180977555
+            },
+            {
+              "feature": "regime_vix_low",
+              "gain": 0.07619773596525192,
+              "permutation_mse_impact": 1.5963913312053505e-06,
+              "accuracy_drop": 0.019607843137254943,
+              "r2_drop": 5.707224896234209e-05,
+              "rmse_increase": 1.0854893652822994e-06,
+              "edge_score": 0.019666000875582568
+            }
+          ],
+          "accuracy": 0.5396825396825397,
+          "sharpe": 2.8327475313410067,
+          "confidence_weighted_sharpe": 2.844444464724818,
+          "avg_confidence": 0.5563922866197157,
+          "high_confidence_rate": 0.25396825396825395,
+          "high_confidence_accuracy": 0.4375
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_10d",
+            "vol_ratio_10_60",
+            "atr_14",
+            "macdhist",
+            "bb_width",
+            "adx_14",
+            "gbm_mu_60d",
+            "vix",
+            "unrate",
+            "regime_bull",
+            "corr_20_spx",
+            "cpi"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "vol_10d",
+              "gain": 0.04251250997185707,
+              "permutation_mse_impact": 0.00010993191020505915,
+              "accuracy_drop": 0.1111111111111111,
+              "r2_drop": 0.19171812696425183,
+              "rmse_increase": 0.002513069078980662,
+              "edge_score": 0.30534230715434363
+            },
+            {
+              "feature": "vix",
+              "gain": 0.03268144652247429,
+              "permutation_mse_impact": 0.00013473258304218025,
+              "accuracy_drop": 0.07936507936507936,
+              "r2_drop": 0.07377562161858142,
+              "rmse_increase": 0.000981616076516069,
+              "edge_score": 0.15412231706017684
+            },
+            {
+              "feature": "regime_bull",
+              "gain": 0.06533262133598328,
+              "permutation_mse_impact": 4.173613904164264e-05,
+              "accuracy_drop": 0.015873015873015872,
+              "r2_drop": 0.06791477319364181,
+              "rmse_increase": 0.0009043219163142047,
+              "edge_score": 0.08469211098297189
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.061609767377376556,
+              "permutation_mse_impact": -0.00028347585921213275,
+              "accuracy_drop": 0.07936507936507936,
+              "r2_drop": -0.0943686291692647,
+              "rmse_increase": -0.0012842106345470825,
+              "edge_score": 0.07936507936507936
+            },
+            {
+              "feature": "vol_ratio_10_60",
+              "gain": 0.041888732463121414,
+              "permutation_mse_impact": 5.230644121707153e-05,
+              "accuracy_drop": 0.015873015873015872,
+              "r2_drop": 0.06188185746882913,
+              "rmse_increase": 0.0008246366468268942,
+              "edge_score": 0.07857950998867189
+            }
+          ],
+          "accuracy": 0.5396825396825397,
+          "sharpe": 0.5353152060546272,
+          "confidence_weighted_sharpe": 0.7758483145287908,
+          "avg_confidence": 0.5805716997409439,
+          "high_confidence_rate": 0.30158730158730157,
+          "high_confidence_accuracy": 0.5263157894736842
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_20d",
+            "vol_60d",
+            "vol_ratio_10_60",
+            "rsi14",
+            "macdhist",
+            "bb_width",
+            "gbm_mu_60d",
+            "vix",
+            "unrate",
+            "fund_long_term_debt",
+            "fund_book_value_per_share",
+            "regime_vix_medium"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "bb_width",
+              "gain": 0.03250371664762497,
+              "permutation_mse_impact": 9.458594966986876e-05,
+              "accuracy_drop": 0.013157894736842146,
+              "r2_drop": 0.05014414662714706,
+              "rmse_increase": 0.0007382672166090093,
+              "edge_score": 0.06404030858059821
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.0492708645761013,
+              "permutation_mse_impact": 7.157424437306825e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.04027142916449744,
+              "rmse_increase": 0.0005938753165568508,
+              "edge_score": 0.04086530448105429
+            },
+            {
+              "feature": "macdhist",
+              "gain": 0.02333604171872139,
+              "permutation_mse_impact": 3.5084988584498705e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.01666455565335867,
+              "rmse_increase": 0.0002467126678714557,
+              "edge_score": 0.016911268321230126
+            },
+            {
+              "feature": "vix",
+              "gain": 0.03449198976159096,
+              "permutation_mse_impact": 4.6634247003498514e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.016258621096151282,
+              "rmse_increase": 0.00024071924905469388,
+              "edge_score": 0.016499340345205976
+            },
+            {
+              "feature": "rsi14",
+              "gain": 0.020067304372787476,
+              "permutation_mse_impact": 2.0714888432150654e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.015013901401400798,
+              "rmse_increase": 0.00022233654399252817,
+              "edge_score": 0.015236237945393326
+            }
+          ],
+          "accuracy": 0.4444444444444444,
+          "sharpe": 0.7384003984815868,
+          "confidence_weighted_sharpe": 0.05838520176588479,
+          "avg_confidence": 0.7173528139812626,
+          "high_confidence_rate": 0.6190476190476191,
+          "high_confidence_accuracy": 0.41025641025641024
+        }
+      ]
+    },
+    {
+      "ticker": "GS",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.582010582010582,
+      "sharpe": 2.342299560733251,
+      "confidence_weighted_sharpe": 2.7698574445728013,
+      "avg_confidence": 0.5594128396947655,
+      "median_confidence": 0.46283515684019816,
+      "high_confidence_rate": 0.25925925925925924,
+      "high_confidence_accuracy": 0.673469387755102,
+      "max_drawdown": -0.686101174813315,
+      "confidence_weighted_max_drawdown": -0.3842930876493055,
+      "latest_top_edge_features": [
+        {
+          "feature": "atr_14",
+          "gain": 0.034339215606451035,
+          "permutation_mse_impact": 3.216668706641753e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.06869423644574191,
+          "rmse_increase": 0.0005657057401138726,
+          "edge_score": 0.06925994218585578
+        },
+        {
+          "feature": "ret_20d",
+          "gain": 0.02832251973450184,
+          "permutation_mse_impact": 1.8719130573948685e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.040536836694710754,
+          "rmse_increase": 0.0003348870368629145,
+          "edge_score": 0.04087172373157367
+        },
+        {
+          "feature": "bb_width",
+          "gain": 0.024909092113375664,
+          "permutation_mse_impact": 2.5782888498553524e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.036539091391427636,
+          "rmse_increase": 0.00030199723272982676,
+          "edge_score": 0.03684108862415746
+        },
+        {
+          "feature": "corr_20_spx",
+          "gain": 0.023410212248563766,
+          "permutation_mse_impact": 3.650579106583732e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.030032400555697336,
+          "rmse_increase": 0.00024840254907510656,
+          "edge_score": 0.030280803104772443
+        },
+        {
+          "feature": "macd",
+          "gain": 0.03173590451478958,
+          "permutation_mse_impact": 6.772165637235206e-06,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.018385970534346985,
+          "rmse_increase": 0.00015227496481138442,
+          "edge_score": 0.01853824549915837
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_10d",
+            "vol_10d",
+            "vol_20d",
+            "vol_60d",
+            "vol_ratio_10_60",
+            "macd",
+            "macdhist",
+            "bb_width",
+            "mfi14",
+            "adx_14",
+            "gbm_prob_up_1d",
+            "vix",
+            "t10y",
+            "oas",
+            "beta_60_spx"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "vix",
+              "gain": 0.08527747541666031,
+              "permutation_mse_impact": 0.0003119679335233282,
+              "accuracy_drop": 0.11764705882352938,
+              "r2_drop": 0.15768572430856564,
+              "rmse_increase": 0.0032542770065049492,
+              "edge_score": 0.27858706013859996
+            },
+            {
+              "feature": "macd",
+              "gain": 0.069614477455616,
+              "permutation_mse_impact": 7.432905460682174e-05,
+              "accuracy_drop": 0.11764705882352938,
+              "r2_drop": 0.06906339595658983,
+              "rmse_increase": 0.0014423467171945509,
+              "edge_score": 0.18815280149731378
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.029550105333328247,
+              "permutation_mse_impact": 5.203470253276246e-05,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": 0.019134100876337046,
+              "rmse_increase": 0.0004023640315519855,
+              "edge_score": 0.05875215118239881
+            },
+            {
+              "feature": "adx_14",
+              "gain": 0.03742573782801628,
+              "permutation_mse_impact": 6.567367918275408e-05,
+              "accuracy_drop": 0.019607843137254888,
+              "r2_drop": 0.02885419985069526,
+              "rmse_increase": 0.0006059451682508404,
+              "edge_score": 0.04906798815620099
+            },
+            {
+              "feature": "macdhist",
+              "gain": 0.03152245283126831,
+              "permutation_mse_impact": 3.9830128646532734e-05,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": 0.009003989774707621,
+              "rmse_increase": 0.00018960953575745954,
+              "edge_score": 0.04840928558497486
+            }
+          ],
+          "accuracy": 0.8095238095238095,
+          "sharpe": 12.59231558640101,
+          "confidence_weighted_sharpe": 11.97214147273251,
+          "avg_confidence": 0.5525774106164594,
+          "high_confidence_rate": 0.2857142857142857,
+          "high_confidence_accuracy": 0.7222222222222222
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_10d",
+            "ret_20d",
+            "vol_10d",
+            "vol_60d",
+            "vol_ratio_10_60",
+            "atr_14",
+            "rsi14",
+            "adx_14",
+            "gbm_mu_60d",
+            "vix",
+            "t10y",
+            "term_spread",
+            "regime_bull"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "regime_bull",
+              "gain": 0.09693063795566559,
+              "permutation_mse_impact": 1.010746511170388e-05,
+              "accuracy_drop": -0.06349206349206349,
+              "r2_drop": 0.07666082895912818,
+              "rmse_increase": 0.0011429729816719858,
+              "edge_score": 0.07780380194080017
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.03185931593179703,
+              "permutation_mse_impact": -5.817115926865044e-05,
+              "accuracy_drop": 0.015873015873015928,
+              "r2_drop": 0.03849007685929129,
+              "rmse_increase": 0.0005775761099317753,
+              "edge_score": 0.05494066884223899
+            },
+            {
+              "feature": "vix",
+              "gain": 0.04420936480164528,
+              "permutation_mse_impact": 7.666707718104117e-05,
+              "accuracy_drop": -0.04761904761904756,
+              "r2_drop": 0.046977005358489476,
+              "rmse_increase": 0.0007039130225535706,
+              "edge_score": 0.04768091838104305
+            },
+            {
+              "feature": "adx_14",
+              "gain": 0.027931857854127884,
+              "permutation_mse_impact": 1.5938213565953742e-05,
+              "accuracy_drop": 0.015873015873015928,
+              "r2_drop": 0.01348706775844044,
+              "rmse_increase": 0.0002032545899219168,
+              "edge_score": 0.029563338221378285
+            },
+            {
+              "feature": "t10y",
+              "gain": 0.02655876986682415,
+              "permutation_mse_impact": 1.23997145061297e-05,
+              "accuracy_drop": 0.015873015873015928,
+              "r2_drop": 0.004547934348300808,
+              "rmse_increase": 6.864496624516686e-05,
+              "edge_score": 0.020489595187561903
+            }
+          ],
+          "accuracy": 0.6031746031746031,
+          "sharpe": 1.5324306255442273,
+          "confidence_weighted_sharpe": 2.4973533226223976,
+          "avg_confidence": 0.6077457047711503,
+          "high_confidence_rate": 0.36507936507936506,
+          "high_confidence_accuracy": 0.6521739130434783
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "atr_14",
+            "macd",
+            "bb_width",
+            "gbm_prob_up_1d",
+            "vix",
+            "bear_streak",
+            "corr_20_spx",
+            "beta_60_spx",
+            "regime_bull",
+            "fund_net_income",
+            "unrate"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "atr_14",
+              "gain": 0.034339215606451035,
+              "permutation_mse_impact": 3.216668706641753e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.06869423644574191,
+              "rmse_increase": 0.0005657057401138726,
+              "edge_score": 0.06925994218585578
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.02832251973450184,
+              "permutation_mse_impact": 1.8719130573948685e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.040536836694710754,
+              "rmse_increase": 0.0003348870368629145,
+              "edge_score": 0.04087172373157367
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.024909092113375664,
+              "permutation_mse_impact": 2.5782888498553524e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.036539091391427636,
+              "rmse_increase": 0.00030199723272982676,
+              "edge_score": 0.03684108862415746
+            },
+            {
+              "feature": "corr_20_spx",
+              "gain": 0.023410212248563766,
+              "permutation_mse_impact": 3.650579106583732e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.030032400555697336,
+              "rmse_increase": 0.00024840254907510656,
+              "edge_score": 0.030280803104772443
+            },
+            {
+              "feature": "macd",
+              "gain": 0.03173590451478958,
+              "permutation_mse_impact": 6.772165637235206e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.018385970534346985,
+              "rmse_increase": 0.00015227496481138442,
+              "edge_score": 0.01853824549915837
+            }
+          ],
+          "accuracy": 0.3333333333333333,
+          "sharpe": -6.3309496110558765,
+          "confidence_weighted_sharpe": -4.5424545191958074,
+          "avg_confidence": 0.5179154036966868,
+          "high_confidence_rate": 0.12698412698412698,
+          "high_confidence_accuracy": 0.625
+        }
+      ]
+    },
+    {
+      "ticker": "WMT",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.5343915343915344,
+      "sharpe": 1.8463868673303578,
+      "confidence_weighted_sharpe": 1.7117289524290793,
+      "avg_confidence": 0.6285244664297279,
+      "median_confidence": 0.47759252433248367,
+      "high_confidence_rate": 0.42857142857142855,
+      "high_confidence_accuracy": 0.5061728395061729,
+      "max_drawdown": -0.48977757321986737,
+      "confidence_weighted_max_drawdown": -0.35108272233052296,
+      "latest_top_edge_features": [
+        {
+          "feature": "oas",
+          "gain": 0.03841063380241394,
+          "permutation_mse_impact": 1.7681830606742923e-05,
+          "accuracy_drop": -0.02631578947368418,
+          "r2_drop": 0.027360955149149824,
+          "rmse_increase": 0.0003699592002635345,
+          "edge_score": 0.027730914349413358
+        },
+        {
+          "feature": "macd",
+          "gain": 0.04751423001289368,
+          "permutation_mse_impact": 3.645885117454363e-05,
+          "accuracy_drop": -0.02631578947368418,
+          "r2_drop": 0.019729872829475692,
+          "rmse_increase": 0.00026723278993903005,
+          "edge_score": 0.019997105619414722
+        },
+        {
+          "feature": "gbm_mu_60d",
+          "gain": 0.037929099053144455,
+          "permutation_mse_impact": 9.335653140788966e-06,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.01879644461921437,
+          "rmse_increase": 0.0002546433267311861,
+          "edge_score": 0.019051087945945556
+        },
+        {
+          "feature": "rel_momentum_5d",
+          "gain": 0.02287261374294758,
+          "permutation_mse_impact": -1.590667895614692e-05,
+          "accuracy_drop": 0.013157894736842146,
+          "r2_drop": -0.028500492941170297,
+          "rmse_increase": -0.00039030422285812535,
+          "edge_score": 0.013157894736842146
+        },
+        {
+          "feature": "ret_20d",
+          "gain": 0.03623656928539276,
+          "permutation_mse_impact": 1.100984184036855e-05,
+          "accuracy_drop": -0.02631578947368418,
+          "r2_drop": 0.011087773164394576,
+          "rmse_increase": 0.00015047200641318814,
+          "edge_score": 0.011238245170807765
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "vol_10d",
+            "vol_60d",
+            "vol_ratio_10_60",
+            "macd",
+            "adx_14",
+            "gbm_mu_60d",
+            "gbm_p95_ret_5d",
+            "rel_momentum_5d",
+            "oas",
+            "term_spread",
+            "fund_net_income"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "macd",
+              "gain": 0.05580835044384003,
+              "permutation_mse_impact": 0.00014145305884084562,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.12630527201394348,
+              "rmse_increase": 0.0024417071298717327,
+              "edge_score": 0.12874697914381522
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.055828534066677094,
+              "permutation_mse_impact": 0.0001176802892673,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.07147778552927675,
+              "rmse_increase": 0.001394502547846413,
+              "edge_score": 0.07287228807712316
+            },
+            {
+              "feature": "adx_14",
+              "gain": 0.035169605165719986,
+              "permutation_mse_impact": 4.453397021960031e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.02696716259238885,
+              "rmse_increase": 0.0005301429743296213,
+              "edge_score": 0.02749730556671847
+            },
+            {
+              "feature": "vol_ratio_10_60",
+              "gain": 0.02567470818758011,
+              "permutation_mse_impact": 6.35887790846821e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.023636137212204034,
+              "rmse_increase": 0.0004649272365837148,
+              "edge_score": 0.02410106444878775
+            },
+            {
+              "feature": "vol_10d",
+              "gain": 0.03091101534664631,
+              "permutation_mse_impact": 1.1370797971011447e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.008229279177700999,
+              "rmse_increase": 0.00016230639920118695,
+              "edge_score": 0.008391585576902186
+            }
+          ],
+          "accuracy": 0.49206349206349204,
+          "sharpe": -0.7944518351943405,
+          "confidence_weighted_sharpe": -1.0731893301758153,
+          "avg_confidence": 0.5150535185613481,
+          "high_confidence_rate": 0.1111111111111111,
+          "high_confidence_accuracy": 0.42857142857142855
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "vol_60d",
+            "macd",
+            "macdhist",
+            "adx_14",
+            "gbm_mu_60d",
+            "oas",
+            "corr_20_spx",
+            "fund_revenue",
+            "regime_bull",
+            "cpi",
+            "bb_width"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "macdhist",
+              "gain": 0.03322450816631317,
+              "permutation_mse_impact": 7.441434958376811e-05,
+              "accuracy_drop": 0.047619047619047616,
+              "r2_drop": 0.20846514225268065,
+              "rmse_increase": 0.0017044054525093139,
+              "edge_score": 0.2577885953242376
+            },
+            {
+              "feature": "oas",
+              "gain": 0.032664019614458084,
+              "permutation_mse_impact": 4.1002593115452224e-05,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": 0.08228326702547428,
+              "rmse_increase": 0.0006836470513243778,
+              "edge_score": 0.09883992994981447
+            },
+            {
+              "feature": "macd",
+              "gain": 0.04272743687033653,
+              "permutation_mse_impact": 2.3330847671730408e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.09369044080988287,
+              "rmse_increase": 0.000777267903793899,
+              "edge_score": 0.09446770871367677
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.04958758130669594,
+              "permutation_mse_impact": 6.805216315605296e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.08801457051428718,
+              "rmse_increase": 0.000730719312557554,
+              "edge_score": 0.08874528982684474
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.03537890315055847,
+              "permutation_mse_impact": -3.681789301173473e-05,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": -0.04571270924658988,
+              "rmse_increase": -0.00038636490817803293,
+              "edge_score": 0.015873015873015817
+            }
+          ],
+          "accuracy": 0.47619047619047616,
+          "sharpe": -0.2212835939012802,
+          "confidence_weighted_sharpe": 0.3266764077841666,
+          "avg_confidence": 0.739928692794959,
+          "high_confidence_rate": 0.7619047619047619,
+          "high_confidence_accuracy": 0.4791666666666667
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "vol_60d",
+            "macd",
+            "bb_pctb",
+            "gbm_mu_60d",
+            "term_spread",
+            "oas",
+            "rel_momentum_5d",
+            "fund_net_income",
+            "regime_bull",
+            "cpi",
+            "vol_ratio_10_60"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "oas",
+              "gain": 0.03841063380241394,
+              "permutation_mse_impact": 1.7681830606742923e-05,
+              "accuracy_drop": -0.02631578947368418,
+              "r2_drop": 0.027360955149149824,
+              "rmse_increase": 0.0003699592002635345,
+              "edge_score": 0.027730914349413358
+            },
+            {
+              "feature": "macd",
+              "gain": 0.04751423001289368,
+              "permutation_mse_impact": 3.645885117454363e-05,
+              "accuracy_drop": -0.02631578947368418,
+              "r2_drop": 0.019729872829475692,
+              "rmse_increase": 0.00026723278993903005,
+              "edge_score": 0.019997105619414722
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.037929099053144455,
+              "permutation_mse_impact": 9.335653140788966e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.01879644461921437,
+              "rmse_increase": 0.0002546433267311861,
+              "edge_score": 0.019051087945945556
+            },
+            {
+              "feature": "rel_momentum_5d",
+              "gain": 0.02287261374294758,
+              "permutation_mse_impact": -1.590667895614692e-05,
+              "accuracy_drop": 0.013157894736842146,
+              "r2_drop": -0.028500492941170297,
+              "rmse_increase": -0.00039030422285812535,
+              "edge_score": 0.013157894736842146
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.03623656928539276,
+              "permutation_mse_impact": 1.100984184036855e-05,
+              "accuracy_drop": -0.02631578947368418,
+              "r2_drop": 0.011087773164394576,
+              "rmse_increase": 0.00015047200641318814,
+              "edge_score": 0.011238245170807765
+            }
+          ],
+          "accuracy": 0.6349206349206349,
+          "sharpe": 6.056185529159291,
+          "confidence_weighted_sharpe": 5.1305892652990925,
+          "avg_confidence": 0.6305911879328769,
+          "high_confidence_rate": 0.4126984126984127,
+          "high_confidence_accuracy": 0.5769230769230769
+        }
+      ]
+    },
+    {
+      "ticker": "COST",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.5238095238095238,
+      "sharpe": 1.3406365953292014,
+      "confidence_weighted_sharpe": 1.2951445197592621,
+      "avg_confidence": 0.6021102878428864,
+      "median_confidence": 0.5011566141123027,
+      "high_confidence_rate": 0.37037037037037035,
+      "high_confidence_accuracy": 0.45714285714285713,
+      "max_drawdown": -0.42255950734659,
+      "confidence_weighted_max_drawdown": -0.2732139314393398,
+      "latest_top_edge_features": [
+        {
+          "feature": "bb_width",
+          "gain": 0.04143018275499344,
+          "permutation_mse_impact": 1.3488581593993341e-05,
+          "accuracy_drop": 0.01315789473684209,
+          "r2_drop": 0.042945176828938836,
+          "rmse_increase": 0.00039206902107170524,
+          "edge_score": 0.056495140586852635
+        },
+        {
+          "feature": "vol_60d",
+          "gain": 0.027271054685115814,
+          "permutation_mse_impact": 2.4808646490453978e-05,
+          "accuracy_drop": 0.01315789473684209,
+          "r2_drop": 0.04191700828493139,
+          "rmse_increase": 0.00038274978118748096,
+          "edge_score": 0.05545765280296096
+        },
+        {
+          "feature": "rsi14",
+          "gain": 0.026088589802384377,
+          "permutation_mse_impact": 9.880777936242444e-06,
+          "accuracy_drop": 0.01315789473684209,
+          "r2_drop": 0.02371771842751169,
+          "rmse_increase": 0.00021724965629433754,
+          "edge_score": 0.03709286282064812
+        },
+        {
+          "feature": "regime_bull",
+          "gain": 0.04258229583501816,
+          "permutation_mse_impact": 1.5392445360137818e-05,
+          "accuracy_drop": 0.01315789473684209,
+          "r2_drop": 0.02185353369328391,
+          "rmse_increase": 0.00020023871374705293,
+          "edge_score": 0.035211667143873054
+        },
+        {
+          "feature": "gbm_mu_60d",
+          "gain": 0.038430213928222656,
+          "permutation_mse_impact": 4.2383663022539006e-06,
+          "accuracy_drop": 0.01315789473684209,
+          "r2_drop": 0.021202029862525285,
+          "rmse_increase": 0.00019429107066693332,
+          "edge_score": 0.034554215670034305
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_10d",
+            "vol_60d",
+            "atr_14",
+            "macd",
+            "bb_pctb",
+            "bb_width",
+            "adx_14",
+            "gbm_mu_60d",
+            "t10y",
+            "term_spread",
+            "beta_60_spx",
+            "corr_20_spx"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "macd",
+              "gain": 0.03671438246965408,
+              "permutation_mse_impact": 5.280763808548309e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.06304874300986407,
+              "rmse_increase": 0.001029963154962829,
+              "edge_score": 0.0640787061648269
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.04988399147987366,
+              "permutation_mse_impact": 5.557748460231458e-05,
+              "accuracy_drop": -0.019607843137254943,
+              "r2_drop": 0.045789385501716406,
+              "rmse_increase": 0.0007506698641563184,
+              "edge_score": 0.046540055365872725
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.03948008641600609,
+              "permutation_mse_impact": 2.1649597479515098e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.03878827146951136,
+              "rmse_increase": 0.0006368153167071317,
+              "edge_score": 0.03942508678621849
+            },
+            {
+              "feature": "adx_14",
+              "gain": 0.03722473606467247,
+              "permutation_mse_impact": 4.7261745254391274e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.03494383209380758,
+              "rmse_increase": 0.0005741562648887491,
+              "edge_score": 0.03551798835869633
+            },
+            {
+              "feature": "t10y",
+              "gain": 0.046346135437488556,
+              "permutation_mse_impact": 3.781242393139242e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.03113367884228757,
+              "rmse_increase": 0.0005119579004069022,
+              "edge_score": 0.03164563674269447
+            }
+          ],
+          "accuracy": 0.42857142857142855,
+          "sharpe": -2.2998261243894413,
+          "confidence_weighted_sharpe": -0.7997538666671944,
+          "avg_confidence": 0.6665035431014581,
+          "high_confidence_rate": 0.5238095238095238,
+          "high_confidence_accuracy": 0.5151515151515151
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_10d",
+            "ret_20d",
+            "vol_60d",
+            "vol_ratio_10_60",
+            "bb_width",
+            "gbm_mu_60d",
+            "term_spread",
+            "unrate",
+            "oas",
+            "corr_20_spx",
+            "macd",
+            "atr_14"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "oas",
+              "gain": 0.027232013642787933,
+              "permutation_mse_impact": 1.882309868817872e-05,
+              "accuracy_drop": 0.015873015873015872,
+              "r2_drop": 0.06507303808951659,
+              "rmse_increase": 0.0006103692842308849,
+              "edge_score": 0.08155642324676335
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.025446167215704918,
+              "permutation_mse_impact": 2.036277092308629e-05,
+              "accuracy_drop": -0.031746031746031744,
+              "r2_drop": 0.041360488613228164,
+              "rmse_increase": 0.0003895334478829539,
+              "edge_score": 0.041750022061111114
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.035084471106529236,
+              "permutation_mse_impact": 1.5832704923011195e-05,
+              "accuracy_drop": 0.015873015873015872,
+              "r2_drop": 0.022675687648020748,
+              "rmse_increase": 0.00021425333522055376,
+              "edge_score": 0.03876295685625718
+            },
+            {
+              "feature": "vol_ratio_10_60",
+              "gain": 0.03784364089369774,
+              "permutation_mse_impact": 6.919144428174672e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.021573475032107936,
+              "rmse_increase": 0.00020387816632128422,
+              "edge_score": 0.02177735319842922
+            },
+            {
+              "feature": "corr_20_spx",
+              "gain": 0.029356056824326515,
+              "permutation_mse_impact": 8.28250181645221e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.01879264328930841,
+              "rmse_increase": 0.00017768441272668356,
+              "edge_score": 0.018970327702035092
+            }
+          ],
+          "accuracy": 0.4603174603174603,
+          "sharpe": 0.14235644777879636,
+          "confidence_weighted_sharpe": -0.30186058683266764,
+          "avg_confidence": 0.5289313700022265,
+          "high_confidence_rate": 0.19047619047619047,
+          "high_confidence_accuracy": 0.25
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_60d",
+            "atr_14",
+            "rsi14",
+            "macd",
+            "bb_pctb",
+            "bb_width",
+            "adx_14",
+            "gbm_mu_60d",
+            "regime_bull",
+            "corr_20_spx",
+            "unrate",
+            "beta_60_spx"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "bb_width",
+              "gain": 0.04143018275499344,
+              "permutation_mse_impact": 1.3488581593993341e-05,
+              "accuracy_drop": 0.01315789473684209,
+              "r2_drop": 0.042945176828938836,
+              "rmse_increase": 0.00039206902107170524,
+              "edge_score": 0.056495140586852635
+            },
+            {
+              "feature": "vol_60d",
+              "gain": 0.027271054685115814,
+              "permutation_mse_impact": 2.4808646490453978e-05,
+              "accuracy_drop": 0.01315789473684209,
+              "r2_drop": 0.04191700828493139,
+              "rmse_increase": 0.00038274978118748096,
+              "edge_score": 0.05545765280296096
+            },
+            {
+              "feature": "rsi14",
+              "gain": 0.026088589802384377,
+              "permutation_mse_impact": 9.880777936242444e-06,
+              "accuracy_drop": 0.01315789473684209,
+              "r2_drop": 0.02371771842751169,
+              "rmse_increase": 0.00021724965629433754,
+              "edge_score": 0.03709286282064812
+            },
+            {
+              "feature": "regime_bull",
+              "gain": 0.04258229583501816,
+              "permutation_mse_impact": 1.5392445360137818e-05,
+              "accuracy_drop": 0.01315789473684209,
+              "r2_drop": 0.02185353369328391,
+              "rmse_increase": 0.00020023871374705293,
+              "edge_score": 0.035211667143873054
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.038430213928222656,
+              "permutation_mse_impact": 4.2383663022539006e-06,
+              "accuracy_drop": 0.01315789473684209,
+              "r2_drop": 0.021202029862525285,
+              "rmse_increase": 0.00019429107066693332,
+              "edge_score": 0.034554215670034305
+            }
+          ],
+          "accuracy": 0.6825396825396826,
+          "sharpe": 5.228030775925959,
+          "confidence_weighted_sharpe": 4.559620074745748,
+          "avg_confidence": 0.6108959504249748,
+          "high_confidence_rate": 0.3968253968253968,
+          "high_confidence_accuracy": 0.48
+        }
+      ]
+    },
+    {
+      "ticker": "TGT",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.4074074074074074,
+      "sharpe": -4.072883570056297,
+      "confidence_weighted_sharpe": -4.0073653434251595,
+      "avg_confidence": 0.5547363213292522,
+      "median_confidence": 0.46282643547491287,
+      "high_confidence_rate": 0.2751322751322751,
+      "high_confidence_accuracy": 0.36538461538461536,
+      "max_drawdown": -0.8548177989844081,
+      "confidence_weighted_max_drawdown": -0.6386740947334344,
+      "latest_top_edge_features": [
+        {
+          "feature": "atr_14",
+          "gain": 0.020186083391308784,
+          "permutation_mse_impact": 1.5257135338340739e-05,
+          "accuracy_drop": 0.01315789473684209,
+          "r2_drop": 0.03402938021909785,
+          "rmse_increase": 0.0004949735075331849,
+          "edge_score": 0.047682248463473124
+        },
+        {
+          "feature": "gbm_mu_60d",
+          "gain": 0.02002520114183426,
+          "permutation_mse_impact": 3.0087295352151717e-05,
+          "accuracy_drop": 0.01315789473684209,
+          "r2_drop": 0.025979248499740093,
+          "rmse_increase": 0.00037842806080696373,
+          "edge_score": 0.03951557129738915
+        },
+        {
+          "feature": "macd",
+          "gain": 0.0283203087747097,
+          "permutation_mse_impact": 6.6171118526656e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.032182100159032556,
+          "rmse_increase": 0.0004682592408857822,
+          "edge_score": 0.03265035939991834
+        },
+        {
+          "feature": "ret_20d",
+          "gain": 0.026123201474547386,
+          "permutation_mse_impact": -1.6086066372987193e-07,
+          "accuracy_drop": 0.01315789473684209,
+          "r2_drop": 0.013391147577595852,
+          "rmse_increase": 0.00019550746768231403,
+          "edge_score": 0.026744549782120257
+        },
+        {
+          "feature": "vol_20d",
+          "gain": 0.02473682165145874,
+          "permutation_mse_impact": 9.166160953763677e-06,
+          "accuracy_drop": 0.02631578947368418,
+          "r2_drop": -0.00046081056779279095,
+          "rmse_increase": -6.744719887430417e-06,
+          "edge_score": 0.02631578947368418
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_10d",
+            "vol_60d",
+            "atr_14",
+            "rsi14",
+            "macdhist",
+            "bb_pctb",
+            "bb_width",
+            "adx_14",
+            "regime_vix_low",
+            "beta_60_spx",
+            "corr_20_spx",
+            "macd"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "corr_20_spx",
+              "gain": 0.037635937333106995,
+              "permutation_mse_impact": 5.7368895949882166e-05,
+              "accuracy_drop": 0.019607843137254888,
+              "r2_drop": 0.03181388704999222,
+              "rmse_increase": 0.00033223540314676614,
+              "edge_score": 0.05175396559039387
+            },
+            {
+              "feature": "vol_60d",
+              "gain": 0.0375986285507679,
+              "permutation_mse_impact": 3.823786743756569e-05,
+              "accuracy_drop": -0.019607843137254888,
+              "r2_drop": 0.03240545845746601,
+              "rmse_increase": 0.000338399087495167,
+              "edge_score": 0.032743857544961175
+            },
+            {
+              "feature": "macdhist",
+              "gain": 0.04272641986608505,
+              "permutation_mse_impact": 3.452724960559036e-05,
+              "accuracy_drop": 0.019607843137254888,
+              "r2_drop": 0.005568883190389506,
+              "rmse_increase": 5.8264670736649093e-05,
+              "edge_score": 0.025234990998381043
+            },
+            {
+              "feature": "adx_14",
+              "gain": 0.023266397416591644,
+              "permutation_mse_impact": 3.784382559811755e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.021170274051965254,
+              "rmse_increase": 0.00022124975574945582,
+              "edge_score": 0.02139152380771471
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.024099275469779968,
+              "permutation_mse_impact": -1.7482272598197053e-05,
+              "accuracy_drop": 0.019607843137254888,
+              "r2_drop": 0.0004478567972943104,
+              "rmse_increase": 4.687427329050364e-06,
+              "edge_score": 0.02006038736187825
+            }
+          ],
+          "accuracy": 0.4603174603174603,
+          "sharpe": -1.5532228994961226,
+          "confidence_weighted_sharpe": -2.0116343487552957,
+          "avg_confidence": 0.6290512535649548,
+          "high_confidence_rate": 0.49206349206349204,
+          "high_confidence_accuracy": 0.3548387096774194
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_10d",
+            "ret_20d",
+            "vol_10d",
+            "vol_60d",
+            "vol_ratio_10_60",
+            "atr_14",
+            "macdhist",
+            "unrate",
+            "corr_20_spx",
+            "fund_shares_outstanding",
+            "regime_bear",
+            "regime_vix_low"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "atr_14",
+              "gain": 0.023105788975954056,
+              "permutation_mse_impact": 4.239316538215037e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.05793018233355829,
+              "rmse_increase": 0.000608431972318163,
+              "edge_score": 0.05853861430587645
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.024631649255752563,
+              "permutation_mse_impact": 1.5473026767322522e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.045028870695165146,
+              "rmse_increase": 0.0004735650851670353,
+              "edge_score": 0.04550243578033218
+            },
+            {
+              "feature": "vol_ratio_10_60",
+              "gain": 0.03334655612707138,
+              "permutation_mse_impact": 7.927397208006524e-07,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.01552607638007153,
+              "rmse_increase": 0.00016379057530506447,
+              "edge_score": 0.015689866955376594
+            },
+            {
+              "feature": "corr_20_spx",
+              "gain": 0.030369188636541367,
+              "permutation_mse_impact": 2.9070057450959664e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.015323501033968068,
+              "rmse_increase": 0.0001616569668322701,
+              "edge_score": 0.015485158000800338
+            },
+            {
+              "feature": "unrate",
+              "gain": 0.025481505319476128,
+              "permutation_mse_impact": 9.905583238784421e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.01217018185341745,
+              "rmse_increase": 0.00012843320002996206,
+              "edge_score": 0.012298615053447412
+            }
+          ],
+          "accuracy": 0.36507936507936506,
+          "sharpe": -5.891252137621755,
+          "confidence_weighted_sharpe": -5.71968028306681,
+          "avg_confidence": 0.5520577420259556,
+          "high_confidence_rate": 0.2698412698412698,
+          "high_confidence_accuracy": 0.4117647058823529
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "vol_20d",
+            "atr_14",
+            "macd",
+            "gbm_mu_60d",
+            "term_spread",
+            "regime_vix_medium",
+            "beta_60_spx",
+            "corr_20_spx",
+            "regime_bear",
+            "fund_operating_income",
+            "vol_60d"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "atr_14",
+              "gain": 0.020186083391308784,
+              "permutation_mse_impact": 1.5257135338340739e-05,
+              "accuracy_drop": 0.01315789473684209,
+              "r2_drop": 0.03402938021909785,
+              "rmse_increase": 0.0004949735075331849,
+              "edge_score": 0.047682248463473124
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.02002520114183426,
+              "permutation_mse_impact": 3.0087295352151717e-05,
+              "accuracy_drop": 0.01315789473684209,
+              "r2_drop": 0.025979248499740093,
+              "rmse_increase": 0.00037842806080696373,
+              "edge_score": 0.03951557129738915
+            },
+            {
+              "feature": "macd",
+              "gain": 0.0283203087747097,
+              "permutation_mse_impact": 6.6171118526656e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.032182100159032556,
+              "rmse_increase": 0.0004682592408857822,
+              "edge_score": 0.03265035939991834
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.026123201474547386,
+              "permutation_mse_impact": -1.6086066372987193e-07,
+              "accuracy_drop": 0.01315789473684209,
+              "r2_drop": 0.013391147577595852,
+              "rmse_increase": 0.00019550746768231403,
+              "edge_score": 0.026744549782120257
+            },
+            {
+              "feature": "vol_20d",
+              "gain": 0.02473682165145874,
+              "permutation_mse_impact": 9.166160953763677e-06,
+              "accuracy_drop": 0.02631578947368418,
+              "r2_drop": -0.00046081056779279095,
+              "rmse_increase": -6.744719887430417e-06,
+              "edge_score": 0.02631578947368418
+            }
+          ],
+          "accuracy": 0.3968253968253968,
+          "sharpe": -4.778408432453373,
+          "confidence_weighted_sharpe": -5.070078114023502,
+          "avg_confidence": 0.48309996839684605,
+          "high_confidence_rate": 0.06349206349206349,
+          "high_confidence_accuracy": 0.25
+        }
+      ]
+    },
+    {
+      "ticker": "HD",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.4973544973544973,
+      "sharpe": -1.238101833635097,
+      "confidence_weighted_sharpe": -1.3456576240738367,
+      "avg_confidence": 0.624975596485017,
+      "median_confidence": 0.48622967703338416,
+      "high_confidence_rate": 0.42857142857142855,
+      "high_confidence_accuracy": 0.5061728395061729,
+      "max_drawdown": -0.5364246454536457,
+      "confidence_weighted_max_drawdown": -0.38139845009059126,
+      "latest_top_edge_features": [
+        {
+          "feature": "vol_10d",
+          "gain": 0.02238604798913002,
+          "permutation_mse_impact": 2.461161047225763e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.03508208483574515,
+          "rmse_increase": 0.00039681058380433565,
+          "edge_score": 0.03547889541954949
+        },
+        {
+          "feature": "macd",
+          "gain": 0.04257805272936821,
+          "permutation_mse_impact": -4.9360180691347154e-05,
+          "accuracy_drop": 0.026315789473684237,
+          "r2_drop": -0.04580981715061161,
+          "rmse_increase": -0.000525921517324137,
+          "edge_score": 0.026315789473684237
+        },
+        {
+          "feature": "fund_cash",
+          "gain": 0.02724926359951496,
+          "permutation_mse_impact": 1.4105572868499317e-06,
+          "accuracy_drop": 0.013157894736842146,
+          "r2_drop": 0.002662042117021368,
+          "rmse_increase": 3.0287893701047564e-05,
+          "edge_score": 0.015850224747564562
+        },
+        {
+          "feature": "bb_width",
+          "gain": 0.029741020873188972,
+          "permutation_mse_impact": 1.6803352790111708e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.015229168282148597,
+          "rmse_increase": 0.00017287574859127172,
+          "edge_score": 0.01540204403073987
+        },
+        {
+          "feature": "adx_14",
+          "gain": 0.03467317670583725,
+          "permutation_mse_impact": 6.56183380902712e-06,
+          "accuracy_drop": -0.013157894736842035,
+          "r2_drop": 0.004322469198713597,
+          "rmse_increase": 4.916477241884154e-05,
+          "edge_score": 0.004371633971132438
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "vol_ratio_10_60",
+            "atr_14",
+            "macd",
+            "bb_pctb",
+            "bb_width",
+            "gbm_p95_ret_1d",
+            "gbm_p95_ret_5d",
+            "vix",
+            "t10y",
+            "regime_vix_low",
+            "regime_vix_medium",
+            "rel_strength_1d",
+            "beta_60_spx",
+            "corr_20_spx"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "vol_ratio_10_60",
+              "gain": 0.028929904103279114,
+              "permutation_mse_impact": 3.8004026503771045e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.04213377968013088,
+              "rmse_increase": 0.00045732845297329766,
+              "edge_score": 0.042591108133104176
+            },
+            {
+              "feature": "atr_14",
+              "gain": 0.024493718519806862,
+              "permutation_mse_impact": 2.036181732131626e-05,
+              "accuracy_drop": 0.019607843137254888,
+              "r2_drop": 0.01580817288262315,
+              "rmse_increase": 0.00017208135672194813,
+              "edge_score": 0.035588097376599986
+            },
+            {
+              "feature": "macd",
+              "gain": 0.07682489603757858,
+              "permutation_mse_impact": 9.266360231331185e-06,
+              "accuracy_drop": 0.019607843137254888,
+              "r2_drop": 0.008680042926629827,
+              "rmse_increase": 9.456175600127542e-05,
+              "edge_score": 0.02838244781988599
+            },
+            {
+              "feature": "corr_20_spx",
+              "gain": 0.05455010384321213,
+              "permutation_mse_impact": -8.21257731501452e-05,
+              "accuracy_drop": 0.019607843137254888,
+              "r2_drop": -0.024542086469253377,
+              "rmse_increase": -0.00026835366706354224,
+              "edge_score": 0.019607843137254888
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.04503999277949333,
+              "permutation_mse_impact": -1.830462594739051e-05,
+              "accuracy_drop": 0.019607843137254888,
+              "r2_drop": -0.010874830756157028,
+              "rmse_increase": -0.00011872910625734118,
+              "edge_score": 0.019607843137254888
+            }
+          ],
+          "accuracy": 0.5396825396825397,
+          "sharpe": 1.4026548345544294,
+          "confidence_weighted_sharpe": 0.32753229542317985,
+          "avg_confidence": 0.602520083625201,
+          "high_confidence_rate": 0.36507936507936506,
+          "high_confidence_accuracy": 0.43478260869565216
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_10d",
+            "vol_20d",
+            "vol_ratio_10_60",
+            "atr_14",
+            "rsi14",
+            "macd",
+            "bb_width",
+            "mfi14",
+            "t10y",
+            "term_spread",
+            "fund_eps_basic",
+            "fund_stockholders_equity"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "macd",
+              "gain": 0.03619064763188362,
+              "permutation_mse_impact": 6.783795917825574e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.117222438926182,
+              "rmse_increase": 0.0014572184404218202,
+              "edge_score": 0.11867965736660382
+            },
+            {
+              "feature": "atr_14",
+              "gain": 0.03258271887898445,
+              "permutation_mse_impact": -5.839535704047515e-05,
+              "accuracy_drop": 0.06349206349206349,
+              "r2_drop": -0.04036259021213384,
+              "rmse_increase": -0.0005194615157227758,
+              "edge_score": 0.06349206349206349
+            },
+            {
+              "feature": "vol_10d",
+              "gain": 0.027923760935664177,
+              "permutation_mse_impact": 1.8235422481319457e-05,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": 0.044759912024344484,
+              "rmse_increase": 0.0005651133203904667,
+              "edge_score": 0.06119804121775077
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.03355332091450691,
+              "permutation_mse_impact": 2.62199120750318e-05,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": 0.028599820055424052,
+              "rmse_increase": 0.0003623717281437018,
+              "edge_score": 0.04483520765658357
+            },
+            {
+              "feature": "rsi14",
+              "gain": 0.023602304980158806,
+              "permutation_mse_impact": 8.189387402693632e-06,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": 0.007601049551005046,
+              "rmse_increase": 9.67601676401253e-05,
+              "edge_score": 0.023570825591660988
+            }
+          ],
+          "accuracy": 0.5238095238095238,
+          "sharpe": -1.0279257526567671,
+          "confidence_weighted_sharpe": -1.1295853425550642,
+          "avg_confidence": 0.5210017859389211,
+          "high_confidence_rate": 0.14285714285714285,
+          "high_confidence_accuracy": 0.5555555555555556
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_10d",
+            "macd",
+            "bb_width",
+            "adx_14",
+            "fund_cash",
+            "fund_eps_diluted",
+            "fund_net_income",
+            "fund_eps_basic",
+            "fund_current_assets",
+            "t10y",
+            "atr_14",
+            "cpi"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "vol_10d",
+              "gain": 0.02238604798913002,
+              "permutation_mse_impact": 2.461161047225763e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.03508208483574515,
+              "rmse_increase": 0.00039681058380433565,
+              "edge_score": 0.03547889541954949
+            },
+            {
+              "feature": "macd",
+              "gain": 0.04257805272936821,
+              "permutation_mse_impact": -4.9360180691347154e-05,
+              "accuracy_drop": 0.026315789473684237,
+              "r2_drop": -0.04580981715061161,
+              "rmse_increase": -0.000525921517324137,
+              "edge_score": 0.026315789473684237
+            },
+            {
+              "feature": "fund_cash",
+              "gain": 0.02724926359951496,
+              "permutation_mse_impact": 1.4105572868499317e-06,
+              "accuracy_drop": 0.013157894736842146,
+              "r2_drop": 0.002662042117021368,
+              "rmse_increase": 3.0287893701047564e-05,
+              "edge_score": 0.015850224747564562
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.029741020873188972,
+              "permutation_mse_impact": 1.6803352790111708e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.015229168282148597,
+              "rmse_increase": 0.00017287574859127172,
+              "edge_score": 0.01540204403073987
+            },
+            {
+              "feature": "adx_14",
+              "gain": 0.03467317670583725,
+              "permutation_mse_impact": 6.56183380902712e-06,
+              "accuracy_drop": -0.013157894736842035,
+              "r2_drop": 0.004322469198713597,
+              "rmse_increase": 4.916477241884154e-05,
+              "edge_score": 0.004371633971132438
+            }
+          ],
+          "accuracy": 0.42857142857142855,
+          "sharpe": -3.4927095165062383,
+          "confidence_weighted_sharpe": -2.6607050593552155,
+          "avg_confidence": 0.7514049198909285,
+          "high_confidence_rate": 0.7777777777777778,
+          "high_confidence_accuracy": 0.5306122448979592
+        }
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.6243386243386243,
+      "sharpe": 3.9292112733410574,
+      "confidence_weighted_sharpe": 3.578076543675598,
+      "avg_confidence": 0.5849482671123435,
+      "median_confidence": 0.46284253012907517,
+      "high_confidence_rate": 0.3386243386243386,
+      "high_confidence_accuracy": 0.578125,
+      "max_drawdown": -0.29310149909363925,
+      "confidence_weighted_max_drawdown": -0.18093857877914943,
+      "latest_top_edge_features": [
+        {
+          "feature": "gbm_mu_60d",
+          "gain": 0.04067818447947502,
+          "permutation_mse_impact": 3.7347898790278734e-05,
+          "accuracy_drop": 0.03947368421052633,
+          "r2_drop": 0.055319338989605615,
+          "rmse_increase": 0.0008249931348309758,
+          "edge_score": 0.09561801633496292
+        },
+        {
+          "feature": "ret_20d",
+          "gain": 0.047493692487478256,
+          "permutation_mse_impact": 4.737598895049409e-05,
+          "accuracy_drop": 0.03947368421052633,
+          "r2_drop": 0.006893230825309016,
+          "rmse_increase": 0.00010425091909547005,
+          "edge_score": 0.04647116595493081
+        },
+        {
+          "feature": "rsi14",
+          "gain": 0.05674124136567116,
+          "permutation_mse_impact": 6.45940822496748e-06,
+          "accuracy_drop": -0.02631578947368418,
+          "r2_drop": 0.0274926163426642,
+          "rmse_increase": 0.0004132892745432569,
+          "edge_score": 0.027905905617207457
+        },
+        {
+          "feature": "adx_14",
+          "gain": 0.024156035855412483,
+          "permutation_mse_impact": -4.062033245550377e-06,
+          "accuracy_drop": 0.02631578947368418,
+          "r2_drop": -0.01193381061025034,
+          "rmse_increase": -0.00018149805860777357,
+          "edge_score": 0.02631578947368418
+        },
+        {
+          "feature": "ret_5d",
+          "gain": 0.022247685119509697,
+          "permutation_mse_impact": 1.264866783333618e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.02229601111761592,
+          "rmse_increase": 0.0003356769289975005,
+          "edge_score": 0.022631688046613422
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_3d",
+            "ret_5d",
+            "ret_20d",
+            "rsi14",
+            "mfi14",
+            "daily_range",
+            "gbm_mu_60d",
+            "gbm_p05_ret_5d",
+            "oas",
+            "regime_vix_low",
+            "bear_streak",
+            "fund_total_assets"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "ret_20d",
+              "gain": 0.03654493764042854,
+              "permutation_mse_impact": 5.8021553209927675e-05,
+              "accuracy_drop": 0.019607843137254832,
+              "r2_drop": 0.049968782117175925,
+              "rmse_increase": 0.001046752221703258,
+              "edge_score": 0.07062337747613401
+            },
+            {
+              "feature": "daily_range",
+              "gain": 0.02812110260128975,
+              "permutation_mse_impact": 5.6452148865650554e-05,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": 0.025342576940850292,
+              "rmse_increase": 0.0005343446452931652,
+              "edge_score": 0.06509260786065324
+            },
+            {
+              "feature": "ret_3d",
+              "gain": 0.026716168969869614,
+              "permutation_mse_impact": 2.332262101510229e-05,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": 0.009287723837809736,
+              "rmse_increase": 0.0001966763229998697,
+              "edge_score": 0.04870008643531938
+            },
+            {
+              "feature": "gbm_p05_ret_5d",
+              "gain": 0.026834389194846153,
+              "permutation_mse_impact": 4.3667288331340805e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.027980827985802592,
+              "rmse_increase": 0.0005895571448451334,
+              "edge_score": 0.028570385130647726
+            },
+            {
+              "feature": "regime_vix_low",
+              "gain": 0.03719710186123848,
+              "permutation_mse_impact": 4.7545920700301986e-07,
+              "accuracy_drop": 0.019607843137254832,
+              "r2_drop": 0.00010022742085891156,
+              "rmse_increase": 2.1277060693533634e-06,
+              "edge_score": 0.019710198264183097
+            }
+          ],
+          "accuracy": 0.6984126984126984,
+          "sharpe": 6.901575995569712,
+          "confidence_weighted_sharpe": 6.259397553646442,
+          "avg_confidence": 0.5752289808639427,
+          "high_confidence_rate": 0.3492063492063492,
+          "high_confidence_accuracy": 0.5909090909090909
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "rsi14",
+            "bb_width",
+            "daily_range",
+            "gbm_mu_60d",
+            "vix",
+            "t10y",
+            "corr_20_spx",
+            "fund_book_value_per_share",
+            "fund_eps_basic",
+            "fund_cash",
+            "fund_shares_outstanding"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "ret_20d",
+              "gain": 0.03509289026260376,
+              "permutation_mse_impact": 5.522156129997421e-05,
+              "accuracy_drop": 0.0793650793650793,
+              "r2_drop": 0.0060747165103002265,
+              "rmse_increase": 0.00011491168724812872,
+              "edge_score": 0.08555470756262766
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.05720829218626022,
+              "permutation_mse_impact": 5.160544433036921e-05,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": 0.03057909487820032,
+              "rmse_increase": 0.0005746875027959272,
+              "edge_score": 0.04702679825401206
+            },
+            {
+              "feature": "rsi14",
+              "gain": 0.03194837644696236,
+              "permutation_mse_impact": 4.66038610131678e-05,
+              "accuracy_drop": 0.031746031746031744,
+              "r2_drop": 0.003272480213516671,
+              "rmse_increase": 6.195017153092647e-05,
+              "edge_score": 0.03508046213107934
+            },
+            {
+              "feature": "daily_range",
+              "gain": 0.04827076941728592,
+              "permutation_mse_impact": 6.511725912402666e-05,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": 0.010032026808060257,
+              "rmse_increase": 0.00018956838760640637,
+              "edge_score": 0.02609461106868248
+            },
+            {
+              "feature": "t10y",
+              "gain": 0.028828050941228867,
+              "permutation_mse_impact": 5.7141817044349844e-06,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": 0.008617233349162201,
+              "rmse_increase": 0.0001628957354521815,
+              "edge_score": 0.0246531449576302
+            }
+          ],
+          "accuracy": 0.6825396825396826,
+          "sharpe": 7.833917445637033,
+          "confidence_weighted_sharpe": 7.16734171701659,
+          "avg_confidence": 0.5559122547878464,
+          "high_confidence_rate": 0.19047619047619047,
+          "high_confidence_accuracy": 0.6666666666666666
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_5d",
+            "ret_20d",
+            "vol_ratio_10_60",
+            "rsi14",
+            "macd",
+            "bb_width",
+            "adx_14",
+            "daily_range",
+            "gbm_mu_60d",
+            "unrate",
+            "regime_bear",
+            "beta_60_spx"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.04067818447947502,
+              "permutation_mse_impact": 3.7347898790278734e-05,
+              "accuracy_drop": 0.03947368421052633,
+              "r2_drop": 0.055319338989605615,
+              "rmse_increase": 0.0008249931348309758,
+              "edge_score": 0.09561801633496292
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.047493692487478256,
+              "permutation_mse_impact": 4.737598895049409e-05,
+              "accuracy_drop": 0.03947368421052633,
+              "r2_drop": 0.006893230825309016,
+              "rmse_increase": 0.00010425091909547005,
+              "edge_score": 0.04647116595493081
+            },
+            {
+              "feature": "rsi14",
+              "gain": 0.05674124136567116,
+              "permutation_mse_impact": 6.45940822496748e-06,
+              "accuracy_drop": -0.02631578947368418,
+              "r2_drop": 0.0274926163426642,
+              "rmse_increase": 0.0004132892745432569,
+              "edge_score": 0.027905905617207457
+            },
+            {
+              "feature": "adx_14",
+              "gain": 0.024156035855412483,
+              "permutation_mse_impact": -4.062033245550377e-06,
+              "accuracy_drop": 0.02631578947368418,
+              "r2_drop": -0.01193381061025034,
+              "rmse_increase": -0.00018149805860777357,
+              "edge_score": 0.02631578947368418
+            },
+            {
+              "feature": "ret_5d",
+              "gain": 0.022247685119509697,
+              "permutation_mse_impact": 1.264866783333618e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.02229601111761592,
+              "rmse_increase": 0.0003356769289975005,
+              "edge_score": 0.022631688046613422
+            }
+          ],
+          "accuracy": 0.49206349206349204,
+          "sharpe": -2.1317329899297297,
+          "confidence_weighted_sharpe": -1.1183798208596225,
+          "avg_confidence": 0.6237035656852415,
+          "high_confidence_rate": 0.47619047619047616,
+          "high_confidence_accuracy": 0.5333333333333333
+        }
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.49206349206349204,
+      "sharpe": 0.4133509988065748,
+      "confidence_weighted_sharpe": 0.38136384950181174,
+      "avg_confidence": 0.637281780633132,
+      "median_confidence": 0.5919802760151314,
+      "high_confidence_rate": 0.48148148148148145,
+      "high_confidence_accuracy": 0.4725274725274725,
+      "max_drawdown": -0.4274197640573356,
+      "confidence_weighted_max_drawdown": -0.29453770667434365,
+      "latest_top_edge_features": [
+        {
+          "feature": "t10y",
+          "gain": 0.03318626433610916,
+          "permutation_mse_impact": 6.592519156817928e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.0685654083263263,
+          "rmse_increase": 0.0007139798316501793,
+          "edge_score": 0.06927938815797648
+        },
+        {
+          "feature": "beta_60_spx",
+          "gain": 0.029911592602729797,
+          "permutation_mse_impact": 2.67366581627517e-05,
+          "accuracy_drop": -0.013157894736842146,
+          "r2_drop": 0.06616742955927335,
+          "rmse_increase": 0.0006893009323017917,
+          "edge_score": 0.06685673049157514
+        },
+        {
+          "feature": "bb_width",
+          "gain": 0.030278751626610756,
+          "permutation_mse_impact": 1.0080443971470922e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.03753974999087828,
+          "rmse_increase": 0.0003930677440065755,
+          "edge_score": 0.037932817734884855
+        },
+        {
+          "feature": "term_spread",
+          "gain": 0.024964550510048866,
+          "permutation_mse_impact": 1.1773112753655385e-05,
+          "accuracy_drop": 0.02631578947368418,
+          "r2_drop": 0.010601459078225295,
+          "rmse_increase": 0.0001115459390505294,
+          "edge_score": 0.037028794490960006
+        },
+        {
+          "feature": "vol_10d",
+          "gain": 0.025073910132050514,
+          "permutation_mse_impact": 6.713652721111155e-06,
+          "accuracy_drop": -0.013157894736842146,
+          "r2_drop": 0.027212519057806972,
+          "rmse_increase": 0.0002854636760680554,
+          "edge_score": 0.027497982733875027
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "vol_60d",
+            "macd",
+            "mfi14",
+            "gbm_mu_60d",
+            "gbm_p95_ret_5d",
+            "vix",
+            "t10y",
+            "bear_streak",
+            "rel_strength_1d",
+            "beta_60_spx",
+            "cpi"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "gbm_p95_ret_5d",
+              "gain": 0.031731490045785904,
+              "permutation_mse_impact": 2.707301188543806e-05,
+              "accuracy_drop": 0.05882352941176466,
+              "r2_drop": 0.036408778324623414,
+              "rmse_increase": 0.0007704905434276835,
+              "edge_score": 0.09600279827981575
+            },
+            {
+              "feature": "mfi14",
+              "gain": 0.027312511578202248,
+              "permutation_mse_impact": 8.840588270232503e-05,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": 0.054442317365771764,
+              "rmse_increase": 0.0011476257709369941,
+              "edge_score": 0.09480562941121853
+            },
+            {
+              "feature": "t10y",
+              "gain": 0.030515199527144432,
+              "permutation_mse_impact": 4.742982978394638e-05,
+              "accuracy_drop": 0.05882352941176466,
+              "r2_drop": 0.03440632362599749,
+              "rmse_increase": 0.0007284323011466573,
+              "edge_score": 0.09395828533890882
+            },
+            {
+              "feature": "macd",
+              "gain": 0.05790987238287926,
+              "permutation_mse_impact": -2.830663606388107e-05,
+              "accuracy_drop": 0.0784313725490196,
+              "r2_drop": -0.012706507552330937,
+              "rmse_increase": -0.0002718402927000055,
+              "edge_score": 0.0784313725490196
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.04338909313082695,
+              "permutation_mse_impact": -8.889004924950324e-06,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": 0.005728769640139131,
+              "rmse_increase": 0.00012205535197791495,
+              "edge_score": 0.04506651126662682
+            }
+          ],
+          "accuracy": 0.5873015873015873,
+          "sharpe": 2.891842554885724,
+          "confidence_weighted_sharpe": 3.025508096523948,
+          "avg_confidence": 0.6813320153082051,
+          "high_confidence_rate": 0.5873015873015873,
+          "high_confidence_accuracy": 0.5675675675675675
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_5d",
+            "ret_20d",
+            "macd",
+            "bb_width",
+            "mfi14",
+            "adx_14",
+            "gbm_mu_60d",
+            "vix",
+            "t10y",
+            "oas",
+            "regime_vix_medium",
+            "rel_momentum_5d",
+            "beta_60_spx",
+            "fund_net_income",
+            "fund_revenue"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.06770782172679901,
+              "permutation_mse_impact": 2.4009926709757854e-05,
+              "accuracy_drop": 0.07936507936507942,
+              "r2_drop": 0.013362228380931152,
+              "rmse_increase": 0.00017762013862281795,
+              "edge_score": 0.09290492788463339
+            },
+            {
+              "feature": "fund_net_income",
+              "gain": 0.049454983323812485,
+              "permutation_mse_impact": 3.180836529248217e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.07598161335549336,
+              "rmse_increase": 0.0009974178619804736,
+              "edge_score": 0.07697903121747383
+            },
+            {
+              "feature": "oas",
+              "gain": 0.045214589685201645,
+              "permutation_mse_impact": 5.082681576164959e-05,
+              "accuracy_drop": -0.015873015873015817,
+              "r2_drop": 0.06804768366242198,
+              "rmse_increase": 0.000894665471697649,
+              "edge_score": 0.06894234913411962
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.02408093400299549,
+              "permutation_mse_impact": -1.2125973952065292e-05,
+              "accuracy_drop": 0.04761904761904767,
+              "r2_drop": -0.04318817031805411,
+              "rmse_increase": -0.0005808675827738002,
+              "edge_score": 0.04761904761904767
+            },
+            {
+              "feature": "rel_momentum_5d",
+              "gain": 0.02537676878273487,
+              "permutation_mse_impact": -3.034767544210807e-06,
+              "accuracy_drop": 0.0317460317460318,
+              "r2_drop": 0.0035723226928259244,
+              "rmse_increase": 4.7581043056639516e-05,
+              "edge_score": 0.035365935481914364
+            }
+          ],
+          "accuracy": 0.4444444444444444,
+          "sharpe": -1.0811379078597676,
+          "confidence_weighted_sharpe": -1.4705706767101612,
+          "avg_confidence": 0.541697324542561,
+          "high_confidence_rate": 0.20634920634920634,
+          "high_confidence_accuracy": 0.46153846153846156
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "vol_10d",
+            "vol_60d",
+            "atr_14",
+            "macdhist",
+            "bb_width",
+            "t10y",
+            "term_spread",
+            "oas",
+            "rel_momentum_5d",
+            "beta_60_spx",
+            "gbm_mu_60d"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "t10y",
+              "gain": 0.03318626433610916,
+              "permutation_mse_impact": 6.592519156817928e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.0685654083263263,
+              "rmse_increase": 0.0007139798316501793,
+              "edge_score": 0.06927938815797648
+            },
+            {
+              "feature": "beta_60_spx",
+              "gain": 0.029911592602729797,
+              "permutation_mse_impact": 2.67366581627517e-05,
+              "accuracy_drop": -0.013157894736842146,
+              "r2_drop": 0.06616742955927335,
+              "rmse_increase": 0.0006893009323017917,
+              "edge_score": 0.06685673049157514
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.030278751626610756,
+              "permutation_mse_impact": 1.0080443971470922e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.03753974999087828,
+              "rmse_increase": 0.0003930677440065755,
+              "edge_score": 0.037932817734884855
+            },
+            {
+              "feature": "term_spread",
+              "gain": 0.024964550510048866,
+              "permutation_mse_impact": 1.1773112753655385e-05,
+              "accuracy_drop": 0.02631578947368418,
+              "r2_drop": 0.010601459078225295,
+              "rmse_increase": 0.0001115459390505294,
+              "edge_score": 0.037028794490960006
+            },
+            {
+              "feature": "vol_10d",
+              "gain": 0.025073910132050514,
+              "permutation_mse_impact": 6.713652721111155e-06,
+              "accuracy_drop": -0.013157894736842146,
+              "r2_drop": 0.027212519057806972,
+              "rmse_increase": 0.0002854636760680554,
+              "edge_score": 0.027497982733875027
+            }
+          ],
+          "accuracy": 0.4444444444444444,
+          "sharpe": -1.3141977083480259,
+          "confidence_weighted_sharpe": -1.2466287182276088,
+          "avg_confidence": 0.6888160020486299,
+          "high_confidence_rate": 0.6507936507936508,
+          "high_confidence_accuracy": 0.3902439024390244
+        }
+      ]
+    },
+    {
+      "ticker": "COP",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.5238095238095238,
+      "sharpe": 0.6228068100348614,
+      "confidence_weighted_sharpe": -0.2074142412577732,
+      "avg_confidence": 0.5201618704918962,
+      "median_confidence": 0.46282473741905517,
+      "high_confidence_rate": 0.1746031746031746,
+      "high_confidence_accuracy": 0.3939393939393939,
+      "max_drawdown": -0.44231381446053264,
+      "confidence_weighted_max_drawdown": -0.36494434811856113,
+      "latest_top_edge_features": [
+        {
+          "feature": "rel_momentum_5d",
+          "gain": 0.03381199389696121,
+          "permutation_mse_impact": 3.0418916222673278e-05,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.1026210489241357,
+          "rmse_increase": 0.0016060657816424836,
+          "edge_score": 0.1042271147057782
+        },
+        {
+          "feature": "ret_20d",
+          "gain": 0.05244123190641403,
+          "permutation_mse_impact": 2.310486412812644e-05,
+          "accuracy_drop": -0.013157894736842146,
+          "r2_drop": 0.09415287102694547,
+          "rmse_increase": 0.001476057865737554,
+          "edge_score": 0.09562892889268303
+        },
+        {
+          "feature": "gbm_mu_60d",
+          "gain": 0.024027440696954727,
+          "permutation_mse_impact": 2.3755682905165924e-05,
+          "accuracy_drop": 0.013157894736842035,
+          "r2_drop": 0.0210987452992073,
+          "rmse_increase": 0.0003358129676277258,
+          "edge_score": 0.03459245300367706
+        },
+        {
+          "feature": "rel_strength_1d",
+          "gain": 0.023192400112748146,
+          "permutation_mse_impact": 6.3311319164285635e-06,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.03334685806693605,
+          "rmse_increase": 0.0005293869048190736,
+          "edge_score": 0.03387624497175512
+        },
+        {
+          "feature": "ret_5d",
+          "gain": 0.024687591940164566,
+          "permutation_mse_impact": -4.3623614366637005e-06,
+          "accuracy_drop": 0.013157894736842035,
+          "r2_drop": 0.015775826526863934,
+          "rmse_increase": 0.00025137583571050587,
+          "edge_score": 0.029185097099416475
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_10d",
+            "ret_20d",
+            "vol_10d",
+            "macd",
+            "macdsignal",
+            "mfi14",
+            "adx_14",
+            "vix",
+            "oas",
+            "bear_streak",
+            "rel_strength_1d",
+            "rel_momentum_5d",
+            "beta_60_spx"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "vix",
+              "gain": 0.0500183179974556,
+              "permutation_mse_impact": 6.895783917889448e-05,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": 0.031330684022526145,
+              "rmse_increase": 0.0008714196294168502,
+              "edge_score": 0.07141778992645277
+            },
+            {
+              "feature": "oas",
+              "gain": 0.029643148183822632,
+              "permutation_mse_impact": 2.1777984991867318e-05,
+              "accuracy_drop": 0.05882352941176472,
+              "r2_drop": 0.002025632522245302,
+              "rmse_increase": 5.679504630352883e-05,
+              "edge_score": 0.06090595698031355
+            },
+            {
+              "feature": "rel_momentum_5d",
+              "gain": 0.022583957761526108,
+              "permutation_mse_impact": 2.5298983052976422e-05,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": 0.01666876548548879,
+              "rmse_increase": 0.0004654764207602455,
+              "edge_score": 0.05634992818075881
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.07605209201574326,
+              "permutation_mse_impact": 2.185293056002442e-05,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": 0.001141196446806103,
+              "rmse_increase": 3.200493323530368e-05,
+              "edge_score": 0.04038888765455118
+            },
+            {
+              "feature": "macdsignal",
+              "gain": 0.04308256879448891,
+              "permutation_mse_impact": -8.194369540746125e-05,
+              "accuracy_drop": 0.039215686274509776,
+              "r2_drop": -0.044143104178142045,
+              "rmse_increase": -0.0012539830291430562,
+              "edge_score": 0.039215686274509776
+            }
+          ],
+          "accuracy": 0.5396825396825397,
+          "sharpe": 2.2096051148574802,
+          "confidence_weighted_sharpe": 1.0767104980645605,
+          "avg_confidence": 0.5222762295958363,
+          "high_confidence_rate": 0.19047619047619047,
+          "high_confidence_accuracy": 0.4166666666666667
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_5d",
+            "rsi14",
+            "macd",
+            "bb_width",
+            "mfi14",
+            "bull_streak",
+            "rel_momentum_5d",
+            "beta_60_spx",
+            "corr_20_spx",
+            "regime_vix_low",
+            "ret_20d",
+            "vix"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "beta_60_spx",
+              "gain": 0.0433531180024147,
+              "permutation_mse_impact": 3.064318857740117e-05,
+              "accuracy_drop": -0.015873015873015928,
+              "r2_drop": 0.03144835172230187,
+              "rmse_increase": 0.0006874882932856458,
+              "edge_score": 0.032135840015587516
+            },
+            {
+              "feature": "rel_momentum_5d",
+              "gain": 0.023060111328959465,
+              "permutation_mse_impact": 9.934975470785026e-05,
+              "accuracy_drop": -0.031746031746031744,
+              "r2_drop": 0.03140353403592977,
+              "rmse_increase": 0.0006865157687171858,
+              "edge_score": 0.032090049804646956
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.04062997177243233,
+              "permutation_mse_impact": 3.421692637187914e-05,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": 0.014715744037955059,
+              "rmse_increase": 0.00032297365373358533,
+              "edge_score": 0.03091173356470446
+            },
+            {
+              "feature": "macd",
+              "gain": 0.062257472425699234,
+              "permutation_mse_impact": 6.370840980115394e-06,
+              "accuracy_drop": 0.015873015873015817,
+              "r2_drop": -0.037994671871316,
+              "rmse_increase": -0.0008446074956232827,
+              "edge_score": 0.015873015873015817
+            },
+            {
+              "feature": "corr_20_spx",
+              "gain": 0.02658296748995781,
+              "permutation_mse_impact": 7.742893327984927e-06,
+              "accuracy_drop": -0.015873015873015928,
+              "r2_drop": 0.006725965291965785,
+              "rmse_increase": 0.00014789953058070432,
+              "edge_score": 0.00687386482254649
+            }
+          ],
+          "accuracy": 0.5555555555555556,
+          "sharpe": 2.098604039695584,
+          "confidence_weighted_sharpe": 0.8410812796205793,
+          "avg_confidence": 0.5072444746090918,
+          "high_confidence_rate": 0.12698412698412698,
+          "high_confidence_accuracy": 0.25
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_5d",
+            "ret_10d",
+            "ret_20d",
+            "vol_20d",
+            "rsi14",
+            "bb_width",
+            "gbm_mu_60d",
+            "vix",
+            "oas",
+            "rel_strength_1d",
+            "rel_momentum_5d",
+            "beta_60_spx"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "rel_momentum_5d",
+              "gain": 0.03381199389696121,
+              "permutation_mse_impact": 3.0418916222673278e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.1026210489241357,
+              "rmse_increase": 0.0016060657816424836,
+              "edge_score": 0.1042271147057782
+            },
+            {
+              "feature": "ret_20d",
+              "gain": 0.05244123190641403,
+              "permutation_mse_impact": 2.310486412812644e-05,
+              "accuracy_drop": -0.013157894736842146,
+              "r2_drop": 0.09415287102694547,
+              "rmse_increase": 0.001476057865737554,
+              "edge_score": 0.09562892889268303
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.024027440696954727,
+              "permutation_mse_impact": 2.3755682905165924e-05,
+              "accuracy_drop": 0.013157894736842035,
+              "r2_drop": 0.0210987452992073,
+              "rmse_increase": 0.0003358129676277258,
+              "edge_score": 0.03459245300367706
+            },
+            {
+              "feature": "rel_strength_1d",
+              "gain": 0.023192400112748146,
+              "permutation_mse_impact": 6.3311319164285635e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.03334685806693605,
+              "rmse_increase": 0.0005293869048190736,
+              "edge_score": 0.03387624497175512
+            },
+            {
+              "feature": "ret_5d",
+              "gain": 0.024687591940164566,
+              "permutation_mse_impact": -4.3623614366637005e-06,
+              "accuracy_drop": 0.013157894736842035,
+              "r2_drop": 0.015775826526863934,
+              "rmse_increase": 0.00025137583571050587,
+              "edge_score": 0.029185097099416475
+            }
+          ],
+          "accuracy": 0.47619047619047616,
+          "sharpe": -3.2119902370948927,
+          "confidence_weighted_sharpe": -3.2956448669915734,
+          "avg_confidence": 0.5309649072707606,
+          "high_confidence_rate": 0.20634920634920634,
+          "high_confidence_accuracy": 0.46153846153846156
+        }
+      ]
+    },
+    {
+      "ticker": "SLB",
+      "asset_type": "stock",
+      "model_type": "xgb",
+      "period": "2y",
+      "horizon": 5,
+      "train_size": 252,
+      "test_size": 63,
+      "step_size": 63,
+      "fold_count": 3,
+      "accuracy": 0.582010582010582,
+      "sharpe": 2.0009771621637293,
+      "confidence_weighted_sharpe": 1.9849923890947687,
+      "avg_confidence": 0.5441769913584881,
+      "median_confidence": 0.46282596933847187,
+      "high_confidence_rate": 0.2275132275132275,
+      "high_confidence_accuracy": 0.5813953488372093,
+      "max_drawdown": -0.72932797373155,
+      "confidence_weighted_max_drawdown": -0.4571370859248868,
+      "latest_top_edge_features": [
+        {
+          "feature": "bb_width",
+          "gain": 0.03835108503699303,
+          "permutation_mse_impact": 0.00016472528528442432,
+          "accuracy_drop": 0.13157894736842113,
+          "r2_drop": 0.11675372973656728,
+          "rmse_increase": 0.0023258371720173837,
+          "edge_score": 0.2506585142770058
+        },
+        {
+          "feature": "macd",
+          "gain": 0.07223979383707047,
+          "permutation_mse_impact": 0.00013166689891599075,
+          "accuracy_drop": 0.013157894736842146,
+          "r2_drop": 0.051369031016298417,
+          "rmse_increase": 0.001038330580662647,
+          "edge_score": 0.06556525633380321
+        },
+        {
+          "feature": "beta_60_spx",
+          "gain": 0.018941568210721016,
+          "permutation_mse_impact": 3.3870208607724926e-06,
+          "accuracy_drop": 0.013157894736842146,
+          "r2_drop": 0.016912702652831735,
+          "rmse_increase": 0.0003445834100364864,
+          "edge_score": 0.030415180799710367
+        },
+        {
+          "feature": "gbm_mu_60d",
+          "gain": 0.047947339713573456,
+          "permutation_mse_impact": -4.820053524910539e-05,
+          "accuracy_drop": 0.026315789473684292,
+          "r2_drop": -0.02114202149537192,
+          "rmse_increase": -0.00043464288578130145,
+          "edge_score": 0.026315789473684292
+        },
+        {
+          "feature": "oas",
+          "gain": 0.027153482660651207,
+          "permutation_mse_impact": -1.368705458625963e-06,
+          "accuracy_drop": 0.0,
+          "r2_drop": 0.008290485419456761,
+          "rmse_increase": 0.00016925318007525447,
+          "edge_score": 0.008459738599532016
+        }
+      ],
+      "folds": [
+        {
+          "train_end": "2025-04-15 00:00:00",
+          "test_start": "2025-04-16 00:00:00",
+          "test_end": "2025-07-17 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_5d",
+            "vol_20d",
+            "vol_ratio_10_60",
+            "bb_width",
+            "mfi14",
+            "gbm_mu_60d",
+            "term_spread",
+            "macd",
+            "fund_total_liabilities",
+            "macdsignal",
+            "ret_20d",
+            "bb_pctb"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.07273656129837036,
+              "permutation_mse_impact": 0.000179627197936434,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.08054657370680718,
+              "rmse_increase": 0.001806448151957872,
+              "edge_score": 0.08235302185876506
+            },
+            {
+              "feature": "vol_20d",
+              "gain": 0.03231149911880493,
+              "permutation_mse_impact": 6.273838110329002e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.00853854042803004,
+              "rmse_increase": 0.00019484409957506305,
+              "edge_score": 0.008733384527605102
+            },
+            {
+              "feature": "vol_ratio_10_60",
+              "gain": 0.03971007466316223,
+              "permutation_mse_impact": 3.255084381258867e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.007973172925030525,
+              "rmse_increase": 0.0001819681809380122,
+              "edge_score": 0.008155141105968537
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.04215121269226074,
+              "permutation_mse_impact": 8.793204373653638e-05,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.007903247091453292,
+              "rmse_increase": 0.00018037541098724769,
+              "edge_score": 0.00808362250244054
+            },
+            {
+              "feature": "mfi14",
+              "gain": 0.02396599017083645,
+              "permutation_mse_impact": -4.857262606653995e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.006264714353094281,
+              "rmse_increase": 0.00014303719202197335,
+              "edge_score": 0.006407751545116254
+            }
+          ],
+          "accuracy": 0.6825396825396826,
+          "sharpe": 10.085451534653744,
+          "confidence_weighted_sharpe": 9.553122445328148,
+          "avg_confidence": 0.596464293891488,
+          "high_confidence_rate": 0.3968253968253968,
+          "high_confidence_accuracy": 0.76
+        },
+        {
+          "train_end": "2025-07-17 00:00:00",
+          "test_start": "2025-07-18 00:00:00",
+          "test_end": "2025-10-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "vol_20d",
+            "vol_ratio_10_60",
+            "macd",
+            "bb_width",
+            "gbm_mu_60d",
+            "gbm_prob_up_1d",
+            "regime_vix_medium",
+            "bear_streak",
+            "fund_eps_basic",
+            "macdsignal",
+            "unrate",
+            "atr_pct_14"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "macd",
+              "gain": 0.06395596265792847,
+              "permutation_mse_impact": 0.00014250893603169113,
+              "accuracy_drop": 0.11111111111111116,
+              "r2_drop": 0.07388110965960892,
+              "rmse_increase": 0.0017343039635073151,
+              "edge_score": 0.1867265247342274
+            },
+            {
+              "feature": "bb_width",
+              "gain": 0.0339851900935173,
+              "permutation_mse_impact": 7.882532245520446e-05,
+              "accuracy_drop": 0.04761904761904767,
+              "r2_drop": 0.050931490957149994,
+              "rmse_increase": 0.001202849798062254,
+              "edge_score": 0.09975338837425993
+            },
+            {
+              "feature": "gbm_prob_up_1d",
+              "gain": 0.054458461701869965,
+              "permutation_mse_impact": 2.004442646011623e-05,
+              "accuracy_drop": 0.031746031746031744,
+              "r2_drop": 0.01693708015730233,
+              "rmse_increase": 0.0004036950599106137,
+              "edge_score": 0.04908680696324469
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.048859164118766785,
+              "permutation_mse_impact": 1.0737771809160318e-05,
+              "accuracy_drop": 0.015873015873015928,
+              "r2_drop": 0.023646474006487783,
+              "rmse_increase": 0.0005625810504323592,
+              "edge_score": 0.04008207092993607
+            },
+            {
+              "feature": "vol_20d",
+              "gain": 0.027393056079745293,
+              "permutation_mse_impact": -5.4509180638327975e-06,
+              "accuracy_drop": 0.015873015873015928,
+              "r2_drop": -0.007916632320255634,
+              "rmse_increase": -0.00018999551788664165,
+              "edge_score": 0.015873015873015928
+            }
+          ],
+          "accuracy": 0.6349206349206349,
+          "sharpe": 2.089061772756882,
+          "confidence_weighted_sharpe": 0.8457028679008729,
+          "avg_confidence": 0.527100345614375,
+          "high_confidence_rate": 0.14285714285714285,
+          "high_confidence_accuracy": 0.4444444444444444
+        },
+        {
+          "train_end": "2025-10-15 00:00:00",
+          "test_start": "2025-10-16 00:00:00",
+          "test_end": "2026-01-15 00:00:00",
+          "rows": 63,
+          "approved_features": [
+            "ret_20d",
+            "rsi14",
+            "macd",
+            "bb_pctb",
+            "bb_width",
+            "gbm_mu_60d",
+            "oas",
+            "beta_60_spx",
+            "gbm_prob_up_1d",
+            "fund_eps_diluted",
+            "atr_pct_14",
+            "vol_ratio_10_60"
+          ],
+          "top_edge_features": [
+            {
+              "feature": "bb_width",
+              "gain": 0.03835108503699303,
+              "permutation_mse_impact": 0.00016472528528442432,
+              "accuracy_drop": 0.13157894736842113,
+              "r2_drop": 0.11675372973656728,
+              "rmse_increase": 0.0023258371720173837,
+              "edge_score": 0.2506585142770058
+            },
+            {
+              "feature": "macd",
+              "gain": 0.07223979383707047,
+              "permutation_mse_impact": 0.00013166689891599075,
+              "accuracy_drop": 0.013157894736842146,
+              "r2_drop": 0.051369031016298417,
+              "rmse_increase": 0.001038330580662647,
+              "edge_score": 0.06556525633380321
+            },
+            {
+              "feature": "beta_60_spx",
+              "gain": 0.018941568210721016,
+              "permutation_mse_impact": 3.3870208607724926e-06,
+              "accuracy_drop": 0.013157894736842146,
+              "r2_drop": 0.016912702652831735,
+              "rmse_increase": 0.0003445834100364864,
+              "edge_score": 0.030415180799710367
+            },
+            {
+              "feature": "gbm_mu_60d",
+              "gain": 0.047947339713573456,
+              "permutation_mse_impact": -4.820053524910539e-05,
+              "accuracy_drop": 0.026315789473684292,
+              "r2_drop": -0.02114202149537192,
+              "rmse_increase": -0.00043464288578130145,
+              "edge_score": 0.026315789473684292
+            },
+            {
+              "feature": "oas",
+              "gain": 0.027153482660651207,
+              "permutation_mse_impact": -1.368705458625963e-06,
+              "accuracy_drop": 0.0,
+              "r2_drop": 0.008290485419456761,
+              "rmse_increase": 0.00016925318007525447,
+              "edge_score": 0.008459738599532016
+            }
+          ],
+          "accuracy": 0.42857142857142855,
+          "sharpe": -3.6930164149437537,
+          "confidence_weighted_sharpe": -3.259609361346029,
+          "avg_confidence": 0.5089663345696014,
+          "high_confidence_rate": 0.14285714285714285,
+          "high_confidence_accuracy": 0.2222222222222222
+        }
+      ]
+    }
+  ]
+}

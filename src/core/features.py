@@ -184,6 +184,8 @@ def add_all_technicals(df: pd.DataFrame) -> pd.DataFrame:
     df = add_adx(df)
     df = add_price_patterns(df)
     df = add_volume_features(df)
+    df = add_parabolic_sar(df)
+    df = add_ichimoku(df)
     return df
 
 
@@ -350,34 +352,37 @@ def add_regime_features(df: pd.DataFrame, vix_series: Optional[pd.Series] = None
 def add_momentum_indicators(df: pd.DataFrame) -> pd.DataFrame:
     """Add momentum indicators needed for optimized feature set."""
     close = df["Close"]
-    
+    high = df["High"]
+    low = df["Low"]
+
     # OBV (On-Balance Volume)
     if "Volume" in df.columns:
         obv = (np.sign(close.diff()) * df["Volume"]).fillna(0).cumsum()
         df["obv"] = obv.shift(1)
     else:
         df["obv"] = 0.0
-    
-    # Momentum (rate of change)
+
+    # Momentum (rate of change 10D)
     df["momentum"] = close.pct_change(10).shift(1)
-    
+
     # Williams %R
-    high_14 = df["High"].rolling(14).max()
-    low_14 = df["Low"].rolling(14).min()
+    high_14 = high.rolling(14).max()
+    low_14 = low.rolling(14).min()
     df["williams_r"] = (-100 * (high_14 - close) / (high_14 - low_14).replace(0, np.nan)).shift(1)
-    
-    # CCI (Commodity Channel Index)
-    typical_price = (df["High"] + df["Low"] + close) / 3
+
+    # CCI (Commodity Channel Index, 20-period)
+    typical_price = (high + low + close) / 3
     sma_tp = typical_price.rolling(20).mean()
     mad = typical_price.rolling(20).apply(lambda x: np.abs(x - x.mean()).mean(), raw=True)
     df["cci"] = ((typical_price - sma_tp) / (0.015 * mad.replace(0, np.nan))).shift(1)
-    
-    # Stochastic %K
-    df["stoch_k"] = (100 * (close - low_14) / (high_14 - low_14).replace(0, np.nan)).shift(1)
-    
-    # MFI (Money Flow Index) - already exists but ensure it's named correctly
+
+    # Stochastic %K and %D (signal line = 3-period SMA of %K)
+    stoch_k_raw = 100 * (close - low_14) / (high_14 - low_14).replace(0, np.nan)
+    df["stoch_k"] = stoch_k_raw.shift(1)
+    df["stoch_d"] = stoch_k_raw.rolling(3).mean().shift(1)
+
+    # MFI (Money Flow Index)
     if "mfi14" not in df.columns and "mfi" not in df.columns:
-        typical_price = (df["High"] + df["Low"] + close) / 3
         raw_mf = typical_price * df["Volume"]
         positive_mf = raw_mf.where(typical_price > typical_price.shift(1), 0)
         negative_mf = raw_mf.where(typical_price < typical_price.shift(1), 0)
@@ -385,7 +390,98 @@ def add_momentum_indicators(df: pd.DataFrame) -> pd.DataFrame:
         df["mfi"] = (100 - (100 / (1 + mfr))).shift(1)
     elif "mfi14" in df.columns:
         df["mfi"] = df["mfi14"]
-    
+
+    return df
+
+
+def add_parabolic_sar(df: pd.DataFrame, af_init: float = 0.02, af_max: float = 0.20) -> pd.DataFrame:
+    """Add Parabolic SAR trend-following indicator."""
+    close = df["Close"].values
+    high = df["High"].values
+    low = df["Low"].values
+    n = len(close)
+
+    sar = np.zeros(n)
+    is_bullish = np.zeros(n)
+
+    # Initialize with first bar
+    uptrend = close[1] > close[0] if n > 1 else True
+    ep = high[0] if uptrend else low[0]
+    af = af_init
+    sar[0] = low[0] if uptrend else high[0]
+    is_bullish[0] = 1.0 if uptrend else 0.0
+
+    for i in range(1, n):
+        prev_sar = sar[i - 1]
+        new_sar = prev_sar + af * (ep - prev_sar)
+
+        if uptrend:
+            # SAR must not be above the prior two lows
+            new_sar = min(new_sar, low[i - 1], low[max(0, i - 2)])
+            if low[i] < new_sar:
+                # Reversal to downtrend
+                uptrend = False
+                new_sar = ep
+                ep = low[i]
+                af = af_init
+            else:
+                if high[i] > ep:
+                    ep = high[i]
+                    af = min(af + af_init, af_max)
+        else:
+            # SAR must not be below the prior two highs
+            new_sar = max(new_sar, high[i - 1], high[max(0, i - 2)])
+            if high[i] > new_sar:
+                # Reversal to uptrend
+                uptrend = True
+                new_sar = ep
+                ep = high[i]
+                af = af_init
+            else:
+                if low[i] < ep:
+                    ep = low[i]
+                    af = min(af + af_init, af_max)
+
+        sar[i] = new_sar
+        is_bullish[i] = 1.0 if uptrend else 0.0
+
+    idx = df.index
+    df["psar"] = pd.Series(sar, index=idx).shift(1)
+    df["psar_bullish"] = pd.Series(is_bullish, index=idx).shift(1)
+    return df
+
+
+def add_ichimoku(df: pd.DataFrame, tenkan: int = 9, kijun: int = 26, senkou_b_period: int = 52) -> pd.DataFrame:
+    """Add Ichimoku Cloud signals as binary/continuous features.
+
+    Uses current-state signals only (no forward-shifted plotting) to avoid
+    look-ahead bias in the training set.
+    """
+    high = df["High"]
+    low = df["Low"]
+    close = df["Close"]
+
+    tenkan_sen = (high.rolling(tenkan).max() + low.rolling(tenkan).min()) / 2
+    kijun_sen = (high.rolling(kijun).max() + low.rolling(kijun).min()) / 2
+    span_a = (tenkan_sen + kijun_sen) / 2
+    span_b = (high.rolling(senkou_b_period).max() + low.rolling(senkou_b_period).min()) / 2
+
+    cloud_top = span_a.combine(span_b, max)
+    cloud_bot = span_a.combine(span_b, min)
+
+    # Price position: above cloud, inside cloud, below cloud
+    df["ichimoku_above_cloud"] = (close > cloud_top).astype(float).shift(1)
+    df["ichimoku_below_cloud"] = (close < cloud_bot).astype(float).shift(1)
+
+    # Cloud color: bullish (green) when Span A > Span B
+    df["ichimoku_cloud_green"] = (span_a > span_b).astype(float).shift(1)
+
+    # TK cross: tenkan above kijun = bullish momentum
+    df["ichimoku_tk_bull"] = (tenkan_sen > kijun_sen).astype(float).shift(1)
+
+    # Price vs Kijun (base line acts as dynamic support/resistance)
+    df["ichimoku_above_kijun"] = (close > kijun_sen).astype(float).shift(1)
+
     return df
 
 

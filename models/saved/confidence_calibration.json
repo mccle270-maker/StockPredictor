@@ -1,0 +1,285 @@
+{
+  "horizon": 5,
+  "built_at": "2026-12-14T21:36:42+00:00",
+  "n_predictions": 84378,
+  "n_tickers": 37,
+  "overall_accuracy": 0.5145417051838157,
+  "curve_z": [
+    0.07,
+    0.2115,
+    0.3574,
+    0.5083,
+    0.6734,
+    0.8488,
+    1.0568,
+    1.3283,
+    1.7314,
+    2.6112
+  ],
+  "curve_p": [
+    0.5056,
+    0.5056,
+    0.5056,
+    0.5124,
+    0.5165,
+    0.518,
+    0.5202,
+    0.5202,
+    0.5202,
+    0.5202
+  ],
+  "bins": [
+    {
+      "z_lo": 0.0,
+      "z_hi": 0.1401,
+      "z_mid": 0.07,
+      "hits": 4297,
+      "n": 8438,
+      "raw_hit_rate": 0.5092,
+      "shrunk": 0.5092,
+      "calibrated": 0.5056
+    },
+    {
+      "z_lo": 0.1402,
+      "z_hi": 0.2842,
+      "z_mid": 0.2115,
+      "hits": 4269,
+      "n": 8438,
+      "raw_hit_rate": 0.5059,
+      "shrunk": 0.5059,
+      "calibrated": 0.5056
+    },
+    {
+      "z_lo": 0.2843,
+      "z_hi": 0.4321,
+      "z_mid": 0.3574,
+      "hits": 4233,
+      "n": 8438,
+      "raw_hit_rate": 0.5017,
+      "shrunk": 0.5016,
+      "calibrated": 0.5056
+    },
+    {
+      "z_lo": 0.4321,
+      "z_hi": 0.5886,
+      "z_mid": 0.5083,
+      "hits": 4324,
+      "n": 8437,
+      "raw_hit_rate": 0.5125,
+      "shrunk": 0.5124,
+      "calibrated": 0.5124
+    },
+    {
+      "z_lo": 0.5886,
+      "z_hi": 0.7585,
+      "z_mid": 0.6734,
+      "hits": 4359,
+      "n": 8438,
+      "raw_hit_rate": 0.5166,
+      "shrunk": 0.5165,
+      "calibrated": 0.5165
+    },
+    {
+      "z_lo": 0.7585,
+      "z_hi": 0.9481,
+      "z_mid": 0.8488,
+      "hits": 4372,
+      "n": 8438,
+      "raw_hit_rate": 0.5181,
+      "shrunk": 0.518,
+      "calibrated": 0.518
+    },
+    {
+      "z_lo": 0.9481,
+      "z_hi": 1.1832,
+      "z_mid": 1.0568,
+      "hits": 4462,
+      "n": 8437,
+      "raw_hit_rate": 0.5289,
+      "shrunk": 0.5287,
+      "calibrated": 0.5202
+    },
+    {
+      "z_lo": 1.1834,
+      "z_hi": 1.5017,
+      "z_mid": 1.3283,
+      "hits": 4357,
+      "n": 8438,
+      "raw_hit_rate": 0.5164,
+      "shrunk": 0.5163,
+      "calibrated": 0.5202
+    },
+    {
+      "z_lo": 1.5018,
+      "z_hi": 2.0548,
+      "z_mid": 1.7314,
+      "hits": 4418,
+      "n": 8438,
+      "raw_hit_rate": 0.5236,
+      "shrunk": 0.5234,
+      "calibrated": 0.5202
+    },
+    {
+      "z_lo": 2.0549,
+      "z_hi": 11.6898,
+      "z_mid": 2.6112,
+      "hits": 4325,
+      "n": 8438,
+      "raw_hit_rate": 0.5126,
+      "shrunk": 0.5125,
+      "calibrated": 0.5202
+    }
+  ],
+  "tickers": {
+    "AAPL": {
+      "accuracy": 0.496,
+      "n": 2226
+    },
+    "AI": {
+      "accuracy": 0.4906,
+      "n": 2226
+    },
+    "AMZN": {
+      "accuracy": 0.5126,
+      "n": 2226
+    },
+    "AR": {
+      "accuracy": 0.4969,
+      "n": 2226
+    },
+    "CME": {
+      "accuracy": 0.5234,
+      "n": 2226
+    },
+    "COP": {
+      "accuracy": 0.5166,
+      "n": 2226
+    },
+    "COST": {
+      "accuracy": 0.5454,
+      "n": 2226
+    },
+    "CRC": {
+      "accuracy": 0.4937,
+      "n": 2226
+    },
+    "CVX": {
+      "accuracy": 0.5157,
+      "n": 2226
+    },
+    "DG": {
+      "accuracy": 0.5081,
+      "n": 2226
+    },
+    "EOG": {
+      "accuracy": 0.5422,
+      "n": 2226
+    },
+    "FANG": {
+      "accuracy": 0.5094,
+      "n": 2226
+    },
+    "GS": {
+      "accuracy": 0.5192,
+      "n": 2184
+    },
+    "IREN": {
+      "accuracy": 0.5036,
+      "n": 1932
+    },
+    "JPM": {
+      "accuracy": 0.4861,
+      "n": 2226
+    },
+    "LLY": {
+      "accuracy": 0.5265,
+      "n": 2226
+    },
+    "LQDA": {
+      "accuracy": 0.5449,
+      "n": 2226
+    },
+    "MPC": {
+      "accuracy": 0.5633,
+      "n": 2226
+    },
+    "MS": {
+      "accuracy": 0.5201,
+      "n": 2184
+    },
+    "MSFT": {
+      "accuracy": 0.5368,
+      "n": 2226
+    },
+    "MTDR": {
+      "accuracy": 0.4946,
+      "n": 2226
+    },
+    "NOG": {
+      "accuracy": 0.5279,
+      "n": 2226
+    },
+    "NVDA": {
+      "accuracy": 0.5467,
+      "n": 2226
+    },
+    "OXY": {
+      "accuracy": 0.5037,
+      "n": 2184
+    },
+    "PBF": {
+      "accuracy": 0.4816,
+      "n": 2226
+    },
+    "PSX": {
+      "accuracy": 0.531,
+      "n": 2226
+    },
+    "RUN": {
+      "accuracy": 0.5454,
+      "n": 2226
+    },
+    "SLB": {
+      "accuracy": 0.5224,
+      "n": 2184
+    },
+    "SM": {
+      "accuracy": 0.496,
+      "n": 2226
+    },
+    "STEM": {
+      "accuracy": 0.5153,
+      "n": 2226
+    },
+    "TJX": {
+      "accuracy": 0.5171,
+      "n": 2226
+    },
+    "UNH": {
+      "accuracy": 0.5247,
+      "n": 2184
+    },
+    "VLO": {
+      "accuracy": 0.4843,
+      "n": 2226
+    },
+    "WFRD": {
+      "accuracy": 0.522,
+      "n": 2226
+    },
+    "WMT": {
+      "accuracy": 0.5247,
+      "n": 2226
+    },
+    "XLK": {
+      "accuracy": 0.4712,
+      "n": 2226
+    },
+    "XOM": {
+      "accuracy": 0.4971,
+      "n": 4746
+    }
+  },
+  "method": "walk-forward OOS hit rate by |z| decile; shrinkage k=50; isotonic; ticker shrink 500",
+  "source": "5y walk-forward with alt-data features, 2026-12-14"
+}

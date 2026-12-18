@@ -37,6 +37,7 @@ MARKETAUX_API_KEY = get_api_key("MARKETAUX_API_KEY")
 ALPHAVANTAGE_API_KEY = get_api_key("ALPHAVANTAGE_API_KEY")
 APCA_API_KEY_ID = get_api_key("APCA_API_KEY_ID")
 APCA_API_SECRET_KEY = get_api_key("APCA_API_SECRET_KEY")
+ANTHROPIC_API_KEY = get_api_key("ANTHROPIC_API_KEY")
 
 # New Data Providers (Added 2026-01-07)
 TIINGO_API_KEY = get_api_key("TIINGO_API_KEY")
@@ -853,9 +854,23 @@ PRICE_FEATURE_COLUMNS = [
 ]
 
 TECHNICAL_COLUMNS = [
+    # RSI + MACD
     "rsi14", "macd", "macdsignal", "macdhist",
-    "bb_pctb", "bb_width", "mfi14", "adx_14",
+    # Bollinger Bands
+    "bb_pctb", "bb_width",
+    # Volume
+    "mfi14", "obv",
+    # Trend strength
+    "adx_14", "plus_di_14", "minus_di_14",
+    # Price patterns
     "close_position", "daily_range", "high_low_ratio",
+    # Momentum oscillators
+    "stoch_k", "stoch_d", "cci", "williams_r", "momentum",
+    # Parabolic SAR
+    "psar_bullish",
+    # Ichimoku Cloud signals
+    "ichimoku_above_cloud", "ichimoku_below_cloud",
+    "ichimoku_cloud_green", "ichimoku_tk_bull", "ichimoku_above_kijun",
 ]
 
 GBM_COLUMNS = [
@@ -890,11 +905,62 @@ REGIME_COLUMNS = [
 
 FUNDAMENTAL_COLUMNS = [
     "fund_pe_trailing", "fund_pb", "fund_marketcap",
+    # Quarterly time-series fundamentals (forward-filled from historical_fundamentals)
+    "fund_eps_surprise",        # (actual - estimate) / |estimate| — strongest earnings signal
+    "fund_revenue_growth_yoy",  # revenue YoY growth rate
+    "fund_gross_margin",        # gross profit / revenue
+    "fund_net_margin",          # net income / revenue
+    "fund_fcf_yield",           # free cash flow / market cap
 ]
 
 RELATIVE_STRENGTH_COLUMNS = [
     "rel_strength_1d", "rel_momentum_5d",
     "beta_60_spx", "corr_20_spx",
+]
+
+# Sector-relative and SPY-relative features (features/relative_features.py)
+# All shift(1) — reflect data through yesterday's close at prediction time.
+SECTOR_RELATIVE_COLUMNS = [
+    # Excess return vs SPY
+    "ret_1d_minus_spy",
+    "ret_5d_minus_spy",
+    "ret_10d_minus_spy",
+    "ret_20d_minus_spy",
+    # Excess return vs primary sector ETF
+    "ret_1d_minus_sector",
+    "ret_5d_minus_sector",
+    "ret_10d_minus_sector",
+    "ret_20d_minus_sector",
+    # Z-scores of daily excess return (20-day rolling)
+    "stock_vs_spy_zscore_20d",
+    "stock_vs_sector_zscore_20d",
+    # Rolling beta (60-day) and correlation (20-day)
+    "beta_to_spy_60d",
+    "beta_to_sector_60d",
+    "corr_to_spy_20d",
+    "corr_to_sector_20d",
+    # Absolute sector ETF return levels (context / regime signal)
+    "sector_ret_1d",
+    "sector_ret_5d",
+    "sector_ret_20d",
+    # Binary: sector ETF above its 20-day MA
+    "sector_momentum_regime",
+]
+
+# Headline features — significant-only (risk_score >= 5 OR is_major=True)
+# headline_count        : total articles on that day (including routine noise)
+# headline_sig_count    : articles that cleared the significance threshold
+# headline_major_count  : articles matching a major-event keyword
+# headline_risk_mean/max: avg and peak risk_score among significant articles
+# headline_positive/negative_count: sentiment breakdown of significant articles
+HEADLINE_COLUMNS = [
+    "headline_risk_mean",
+    "headline_risk_max",
+    "headline_sig_count",
+    "headline_major_count",
+    "headline_positive_count",
+    "headline_negative_count",
+    "headline_count",
 ]
 
 # All features combined
@@ -905,7 +971,9 @@ FEATURE_COLUMNS = (
     MACRO_COLUMNS +
     REGIME_COLUMNS +
     FUNDAMENTAL_COLUMNS +
-    RELATIVE_STRENGTH_COLUMNS
+    RELATIVE_STRENGTH_COLUMNS +
+    SECTOR_RELATIVE_COLUMNS +
+    HEADLINE_COLUMNS
 )
 
 # ============================================================================

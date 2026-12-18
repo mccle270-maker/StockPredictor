@@ -33,21 +33,23 @@ class AggregatorConfig:
     price_providers: List[str] = field(default_factory=lambda: [
         "yfinance",     # Primary - fast, free, reliable
         "tiingo",       # Backup - good data quality, requires key
+        "finnhub",      # Backup - usable daily candles
         "alpaca",       # Demoted - under maintenance, may hang
     ])
     
     # Provider priority for fundamentals
     # Alpha Vantage removed - premium-only
     fundamentals_providers: List[str] = field(default_factory=lambda: [
-        "yfinance",     # Primary - quick fundamentals
-        "finnhub",      # Backup - basic financials + metrics
+        "finnhub",      # Primary fundamentals fallback
         "sec_edgar",    # Official SEC data (slower but free)
         "tiingo",       # Backup - limited fundamentals
+        "yfinance",     # Last resort - often rate limited
     ])
     
     # Provider priority for sentiment
     sentiment_providers: List[str] = field(default_factory=lambda: [
         "finnhub",      # News sentiment, insider, analyst recs
+        "tiingo",       # Backup news source
     ])
     
     # Enable caching
@@ -137,6 +139,10 @@ class DataAggregator:
                     if use_cache and self.config.use_cache:
                         self.cache.set("price", ticker, df, period=period, interval=interval)
                     
+                    try:
+                        df.attrs["source"] = provider_name
+                    except Exception:
+                        pass
                     self._provider_stats[provider_name]["success"] += 1
                     logger.info(f"Got {ticker} prices from {provider_name}")
                     return df
@@ -155,6 +161,7 @@ class DataAggregator:
         self,
         ticker: str,
         use_cache: bool = True,
+        price_history: Optional[pd.DataFrame] = None,
     ) -> Dict[str, Any]:
         """
         Get fundamentals with automatic fallback and merging.
@@ -177,6 +184,7 @@ class DataAggregator:
         
         combined = {}
         sources_used = []
+        last_close = self._extract_last_close(price_history)
         
         # Try providers in order, merging results
         for provider_name in self.config.fundamentals_providers:
@@ -192,12 +200,14 @@ class DataAggregator:
                     for key, value in response.data.items():
                         if key not in combined or combined[key] is None:
                             combined[key] = value
+
+                    combined = self._derive_fundamental_fields(combined, last_close)
                     
                     sources_used.append(provider_name)
                     self._provider_stats[provider_name]["success"] += 1
                     
-                    # If we have the key metrics, we can stop
-                    if self._has_key_fundamentals(combined):
+                    # Stop only when the record is actually reasonably complete.
+                    if self._fundamental_quality_score(combined) >= 6:
                         break
                         
             except Exception as e:
@@ -217,6 +227,55 @@ class DataAggregator:
             logger.error(f"All providers failed for {ticker} fundamentals")
         
         return combined
+
+    def get_news(
+        self,
+        ticker: str,
+        days: int = 7,
+        limit: int = 50,
+        use_cache: bool = True,
+    ) -> List[Dict[str, Any]]:
+        cache_key = f"{ticker.upper()}_{days}_{limit}"
+        if use_cache and self.config.use_cache:
+            cached = self.cache.get("news", cache_key)
+            if cached is not None:
+                return cached
+
+        merged: List[Dict[str, Any]] = []
+        seen = set()
+
+        for provider_name in self.config.sentiment_providers:
+            provider = self._providers.get(provider_name)
+            if not provider or not provider.is_available() or not hasattr(provider, "get_news"):
+                continue
+
+            try:
+                response = provider.get_news(ticker, days=days)
+                if response.success and response.data:
+                    normalized = self._normalize_news_items(response.data, provider_name)
+                    for item in normalized:
+                        dedupe_key = (
+                            str(item.get("headline") or item.get("title") or "").strip().lower(),
+                            str(item.get("published_at") or item.get("datetime") or ""),
+                        )
+                        if dedupe_key in seen:
+                            continue
+                        seen.add(dedupe_key)
+                        merged.append(item)
+                self._provider_stats[provider_name]["success"] += 1
+            except Exception as e:
+                logger.warning(f"News provider {provider_name} failed for {ticker}: {e}")
+                self._provider_stats[provider_name]["failure"] += 1
+
+        merged = sorted(
+            merged,
+            key=lambda item: str(item.get("published_at") or item.get("datetime") or ""),
+            reverse=True,
+        )[:limit]
+
+        if use_cache and self.config.use_cache and merged:
+            self.cache.set("news", cache_key, merged)
+        return merged
     
     def get_sentiment(
         self,
@@ -287,6 +346,98 @@ class DataAggregator:
         """Check if we have the key fundamental metrics."""
         key_metrics = ["fund_pe_trailing", "fund_pb", "fund_marketcap"]
         return all(data.get(m) not in (None, 0, 0.0) for m in key_metrics)
+
+    def _fundamental_quality_score(self, data: Dict[str, Any]) -> int:
+        fields = [
+            "fund_pe_trailing",
+            "fund_pb",
+            "fund_marketcap",
+            "fund_eps_ttm",
+            "fund_revenue",
+            "fund_revenue_growth",
+            "fund_debt_to_equity",
+            "fund_book_value_per_share",
+            "fund_current_ratio",
+        ]
+        return sum(1 for field in fields if data.get(field) not in (None, 0, 0.0, ""))
+
+    def _extract_last_close(self, price_history: Optional[pd.DataFrame]) -> Optional[float]:
+        if price_history is None or price_history.empty or "Close" not in price_history.columns:
+            return None
+        try:
+            return float(pd.to_numeric(price_history["Close"], errors="coerce").dropna().iloc[-1])
+        except Exception:
+            return None
+
+    def _derive_fundamental_fields(self, data: Dict[str, Any], last_close: Optional[float]) -> Dict[str, Any]:
+        out = dict(data)
+
+        eps = out.get("fund_eps_ttm") or out.get("fund_eps_diluted") or out.get("fund_eps_basic")
+        if out.get("fund_pe_trailing") in (None, 0, 0.0) and last_close and eps not in (None, 0, 0.0):
+            try:
+                out["fund_pe_trailing"] = float(last_close) / float(eps)
+            except Exception:
+                pass
+
+        book_value_per_share = out.get("fund_book_value_per_share")
+        if out.get("fund_pb") in (None, 0, 0.0) and last_close and book_value_per_share not in (None, 0, 0.0):
+            try:
+                out["fund_pb"] = float(last_close) / float(book_value_per_share)
+            except Exception:
+                pass
+
+        total_assets = out.get("fund_total_assets")
+        total_liabilities = out.get("fund_total_liabilities")
+        stockholders_equity = out.get("fund_stockholders_equity")
+        long_term_debt = out.get("fund_long_term_debt")
+        revenue = out.get("fund_revenue")
+        shares = out.get("fund_shares_outstanding")
+
+        if out.get("fund_marketcap") in (None, 0, 0.0) and last_close and shares not in (None, 0, 0.0):
+            try:
+                out["fund_marketcap"] = float(last_close) * float(shares)
+            except Exception:
+                pass
+
+        if out.get("fund_debt_to_equity") in (None, 0, 0.0) and long_term_debt not in (None, 0, 0.0):
+            equity_base = stockholders_equity or (total_assets - total_liabilities if total_assets and total_liabilities else None)
+            if equity_base not in (None, 0, 0.0):
+                try:
+                    out["fund_debt_to_equity"] = float(long_term_debt) / float(equity_base)
+                except Exception:
+                    pass
+
+        if out.get("fund_current_ratio") in (None, 0, 0.0):
+            current_assets = out.get("fund_current_assets")
+            current_liabilities = out.get("fund_current_liabilities")
+            if current_assets not in (None, 0, 0.0) and current_liabilities not in (None, 0, 0.0):
+                try:
+                    out["fund_current_ratio"] = float(current_assets) / float(current_liabilities)
+                except Exception:
+                    pass
+
+        if out.get("fund_revenue_per_share") in (None, 0, 0.0) and revenue not in (None, 0, 0.0) and shares not in (None, 0, 0.0):
+            try:
+                out["fund_revenue_per_share"] = float(revenue) / float(shares)
+            except Exception:
+                pass
+
+        return out
+
+    def _normalize_news_items(self, items: List[Dict[str, Any]], provider_name: str) -> List[Dict[str, Any]]:
+        normalized: List[Dict[str, Any]] = []
+        for item in items:
+            normalized.append({
+                "headline": item.get("headline") or item.get("title"),
+                "summary": item.get("summary"),
+                "source": item.get("source") or provider_name,
+                "url": item.get("url"),
+                "published_at": item.get("published_at") or item.get("datetime"),
+                "category": item.get("category"),
+                "provider": provider_name,
+                "sentiment": item.get("sentiment"),
+            })
+        return normalized
     
     def get_provider_health(self) -> Dict[str, Dict[str, Any]]:
         """Get health status of all providers."""
@@ -333,19 +484,24 @@ def get_aggregator() -> DataAggregator:
 
 
 # Convenience functions
-def fetch_prices(ticker: str, period: str = "2y", interval: str = "1d") -> Optional[pd.DataFrame]:
+def fetch_prices(ticker: str, period: str = "2y", interval: str = "1d", use_cache: bool = True) -> Optional[pd.DataFrame]:
     """Fetch price history using the global aggregator."""
-    return get_aggregator().get_price_history(ticker, period=period, interval=interval)
+    return get_aggregator().get_price_history(ticker, period=period, interval=interval, use_cache=use_cache)
 
 
-def fetch_fundamentals(ticker: str) -> Dict[str, Any]:
+def fetch_fundamentals(ticker: str, price_history: Optional[pd.DataFrame] = None, use_cache: bool = True) -> Dict[str, Any]:
     """Fetch fundamentals using the global aggregator."""
-    return get_aggregator().get_fundamentals(ticker)
+    return get_aggregator().get_fundamentals(ticker, price_history=price_history, use_cache=use_cache)
 
 
 def fetch_sentiment(ticker: str) -> Dict[str, Any]:
     """Fetch sentiment using the global aggregator."""
     return get_aggregator().get_sentiment(ticker)
+
+
+def fetch_news(ticker: str, days: int = 7, limit: int = 50, use_cache: bool = True) -> List[Dict[str, Any]]:
+    """Fetch news using the global aggregator."""
+    return get_aggregator().get_news(ticker, days=days, limit=limit, use_cache=use_cache)
 
 
 def fetch_earnings_warning(ticker: str) -> Dict[str, Any]:
@@ -381,3 +537,15 @@ def fetch_earnings_warnings_batch(tickers: List[str]) -> Dict[str, Dict[str, Any
     for ticker in tickers:
         results[ticker] = fetch_earnings_warning(ticker)
     return results
+
+
+def fetch_historical_fundamentals(ticker: str) -> List[Dict[str, Any]]:
+    """Fetch historical fundamentals, using SEC EDGAR when available."""
+    try:
+        provider = SECEdgarProvider()
+        result = provider.get_fundamental_history(ticker)
+        if result.success and result.data:
+            return result.data
+    except Exception:
+        pass
+    return []

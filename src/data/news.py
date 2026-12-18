@@ -2,6 +2,8 @@
 News and sentiment data from Marketaux and Alpha Vantage.
 """
 import os
+import time
+
 import requests
 from typing import List, Dict, Optional
 
@@ -21,6 +23,9 @@ def _get_api_key(name: str) -> str:
 # ============================================================================
 # MARKETAUX
 # ============================================================================
+
+_MARKETAUX_BLOCKED_UNTIL = 0.0
+
 
 def get_news_marketaux(ticker: str, limit: int = 5) -> List[Dict]:
     """
@@ -42,8 +47,17 @@ def get_news_marketaux(ticker: str, limit: int = 5) -> List[Dict]:
         "limit": limit,
     }
     
+    global _MARKETAUX_BLOCKED_UNTIL
+    if time.time() < _MARKETAUX_BLOCKED_UNTIL:
+        return []  # daily quota used up; don't spend a request per ticker finding out
+
     try:
         resp = requests.get(url, params=params, timeout=10)
+        if resp.status_code in (402, 429):
+            # Free plan quota exhausted (402) or rate-limited (429): pause for an hour.
+            _MARKETAUX_BLOCKED_UNTIL = time.time() + 3600
+            print(f"[get_news_marketaux] quota/rate limit ({resp.status_code}); skipping Marketaux for 1 hour")
+            return []
         resp.raise_for_status()
         data = resp.json()
         
@@ -68,7 +82,9 @@ def get_news_marketaux(ticker: str, limit: int = 5) -> List[Dict]:
         return articles
     
     except Exception as e:
-        print(f"[get_news_marketaux] Failed for {ticker}: {e}")
+        # Never print the exception text: requests errors include the URL, which
+        # carries api_token.
+        print(f"[get_news_marketaux] Failed for {ticker}: {type(e).__name__}")
         return []
 
 
